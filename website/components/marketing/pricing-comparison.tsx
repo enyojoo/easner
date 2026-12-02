@@ -21,7 +21,7 @@ export function PricingComparison() {
       </nav>
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
         <div className="overflow-hidden rounded-xl border border-web-hairline bg-web-canvas lg:overflow-visible">
-          <div className="overflow-x-auto overscroll-x-contain">
+          <div className="overflow-x-auto overscroll-x-contain lg:overflow-visible">
           <table className="w-full min-w-[37rem] border-separate border-spacing-0 text-sm leading-5 lg:min-w-full">
             <thead className="sticky top-0 z-30 lg:top-16">
               <tr>
