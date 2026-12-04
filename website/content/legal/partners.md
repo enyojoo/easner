@@ -1,6 +1,6 @@
 # Partners and service providers
 
-Last updated: November 19, 2026
+Last updated: December 4, 2026
 
 Easner works with licensed financial partners, infrastructure providers, and technology subprocessors to deliver the Services. This page is the **maintained register** of entities that typically process personal information or provide regulated services for Easner products. Your experience may include only a subset, depending on product, jurisdiction, and features enabled.
 
@@ -17,7 +17,7 @@ We may update this page when partners change. Material changes to subprocessors 
 | **Bridge Building Inc.** and Bridge-group entities | Licensed money transmission and payments – virtual accounts, fiat pay-in and pay-out | U.S. NMLS ID 2450917 (Bridge Building Inc.) | Many **Easner Personal Banking** flows; eligible **Easner Business Banking** EUR and multi-currency accounts where Bridge is enabled |
 | **Noah US, Inc.** and Noah-group entities | Licensed money transmission and payments – KYC, virtual accounts, fiat pay-in and pay-out | U.S. NMLS ID 2696057 (Noah US, Inc.) | Certain **Easner Personal Banking** and corridor flows where Noah is enabled |
 | **Yellowcard** (operating entities per corridor) | Licensed payments / money movement – local and cross-border corridors | Per entity and jurisdiction | Corridor pay-in and pay-out where Yellowcard is enabled |
-| **Stripe, Inc.** and Stripe affiliates | Payment processing – card acceptance (Stripe Connect), platform billing (Easner plans, Easner Checkout) | Money transmitter / PI licenses as applicable | Online payments on invoices; card and wallet pay on hosted checkout; Easner membership and merchant subscriptions |
+| **Stripe, Inc.** and Stripe affiliates | Payment processing – card acceptance, platform billing, and instant deposits by card, wallets, and ACH | Money transmitter / PI licenses as applicable | Online payments on invoices; card and wallet pay on hosted checkout; Easner membership and merchant subscriptions; Express deposits |
 | **Turnkey Global Inc.** (Turnkey) | Wallet and key-management infrastructure – deposit addresses, transaction signing (self-custody model) | Infrastructure; not a money transmitter for user signing | Wallet and stablecoin features where enabled; see [Digital assets disclosure](/legal/disclosures/digital-assets) |
 | **Sumsub** | Identity verification technology | Service provider to partners and Easner | Certain hosted KYC/KYB flows |
 | **Relay** | Cross-chain bridging / routing | Infrastructure | Certain wallet sends where enabled |

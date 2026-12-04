@@ -6,6 +6,7 @@
     "build": "next build --webpack",
     "dev": "next dev --port 3000",
     "lint": "eslint .",
+    "test:fees": "node --experimental-strip-types --test lib/marketing/fees.test.ts",
     "check:seo": "python3 scripts/check-seo.py",
     "build:fixtures": "BLOG_FIXTURES=1 next build --webpack",
     "check:seo:fixtures": "npm run build:fixtures && python3 scripts/check-seo.py",

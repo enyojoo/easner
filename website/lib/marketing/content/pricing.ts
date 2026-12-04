@@ -1,10 +1,27 @@
+import { GOLD_PUBLIC } from "@easner/shared/fees"
 import type { AnswerDefinition, FaqItem } from "../types"
 import { BUSINESS_SIGNUP_URL, CONTACT_PATH } from "../constants"
+import {
+  businessPlanPricesSentence,
+  checkoutFeeFaqAnswer,
+  comparisonFeeCells,
+  connectFeeFaqAnswer,
+  feeChangeNotice,
+  plusAndProFaqAnswer,
+  pricingDefinitionAnswer,
+  pricingDefinitionFacts,
+  pricingPlanPriceCopy,
+  publicFeeLabels,
+  underCardsParagraph,
+  whichPlanFaqAnswer,
+} from "../public-fee-copy"
+
+const { ease, plus, pro } = pricingPlanPriceCopy
 
 export const pricingMetadata = {
   title: "Pricing | Accounts, Payouts, Invoicing & Payroll",
   description:
-    "Banking services and essential business tools are always $0 a month – with more plans available as your business grows.",
+    "Banking services and essential business tools are always $0 a month – with more plans available as your business grows. Transfer, deposit, Checkout and Easner Connect fees are priced by plan.",
   keywords: [
     "Easner business pricing",
     "Ease plan",
@@ -23,33 +40,27 @@ export const pricingMetadata = {
 export const pricingDefinition: AnswerDefinition = {
   term: "Easner business plans",
   question: "How much does Easner Business cost?",
-  answer:
-    "Banking services and essential business tools are always $0 a month, with more plans available as the business grows. Ease Plus is $39 a month billed yearly, or $49 a month, and saves $120 a year on annual billing. Ease Pro is $159 a month billed yearly, or $199 a month, and saves $480 a year. Ease Gold is agreed in a contract.",
+  answer: pricingDefinitionAnswer,
   facts: [
     {
       term: "Ease",
-      definition:
-        "$0 a month. Transfer fee 1%, deposit fee 0.50%, express deposit 4.04%, checkout card payments 3.50% + $1.00, checkout bank payments 1.40% + $1.00, standard support, USD, EUR, GBP, and Stablecoin, 1 virtual card, a team of 1, 10 invoices a month, and API keys and webhooks.",
+      definition: pricingDefinitionFacts.ease,
     },
     {
       term: "Ease Plus",
-      definition:
-        "$39 a month, billed yearly, or $49 a month. Saves $120 a year on annual billing. Transfer fee 0.5%, deposit fee 0.40%, everything in Ease, a team of 5 with approvals, 5 cards, and unlimited invoices.",
+      definition: pricingDefinitionFacts.plus,
     },
     {
       term: "Ease Pro",
-      definition:
-        "$159 a month, billed yearly, or $199 a month. Saves $480 a year on annual billing. Transfer fee 0.25%, deposit fee 0.35%, checkout card payments 3.30% + $1.00, checkout bank payments 1.20% + $0.70, Connect at $0.50 + 0.50% capped at $15, priority support, a relationship with Easner, an unlimited team, a card for each person, and unlimited payroll.",
+      definition: pricingDefinitionFacts.pro,
     },
     {
       term: "Ease Gold",
-      definition:
-        "Talk to us. Including pricing for Banking API, Connect, Checkout, and White-label. Transfer fee and deposit fee are Contract. Higher limits for API and webhooks.",
+      definition: pricingDefinitionFacts.gold,
     },
     {
       term: "Easner Connect",
-      definition:
-        "The live fee for paying a payee. Ease and Ease Plus do not include it. On Ease Pro each payment costs $0.50 plus 0.50%, capped at $15. On Ease Gold the fee is Contract.",
+      definition: pricingDefinitionFacts.connect,
     },
   ],
 }
@@ -57,18 +68,15 @@ export const pricingDefinition: AnswerDefinition = {
 export const pricingFaq: FaqItem[] = [
   {
     question: "How much does an Easner business plan cost?",
-    answer:
-      "Ease is $0 a month. Ease Plus is $39 a month billed yearly, or $49 a month. Ease Pro is $159 a month billed yearly, or $199 a month. Ease Gold is agreed in a contract.",
+    answer: businessPlanPricesSentence,
   },
   {
     question: "What does Ease include?",
-    answer:
-      "Transfer fee 1%, deposit fee 0.50%, express deposit 4.04%, checkout card payments 3.50% + $1.00, checkout bank payments 1.40% + $1.00, standard support, USD, EUR, GBP, and Stablecoin, 1 virtual card, a team of 1, 10 invoices a month, and API keys and webhooks.",
+    answer: pricingDefinitionFacts.ease,
   },
   {
     question: "What do Ease Plus and Ease Pro add?",
-    answer:
-      "Ease Plus is for a business that invoices and pays a team: transfer fee 0.5%, deposit fee 0.40%, everything in Ease, a team of 5 with approvals, 5 cards, and unlimited invoices. Ease Pro is for a larger team: transfer fee 0.25%, deposit fee 0.35%, checkout card payments 3.30% + $1.00, checkout bank payments 1.20% + $0.70, Connect at $0.50 + 0.50% capped at $15, priority support, a relationship with Easner, an unlimited team, a card for each person, and unlimited payroll.",
+    answer: plusAndProFaqAnswer,
   },
   {
     question: "How do I choose Ease Gold?",
@@ -78,19 +86,16 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     question: "What is the checkout fee?",
-    answer:
-      "Card payments are 3.50% + $1.00 on Ease and Ease Plus, and 3.30% + $1.00 on Ease Pro. Bank payments are 1.40% + $1.00 on Ease and Ease Plus, and 1.20% + $0.70 on Ease Pro. On those plans, 0.80% of the bank rate is capped at $5. Ease Gold is Contract. Customers pay the listed price. The fee comes out of what the business receives.",
+    answer: checkoutFeeFaqAnswer,
   },
   {
     question: "What does Easner Connect cost?",
-    answer:
-      "Connect fee is the live fee for paying a payee. Ease and Ease Plus do not include it. On Ease Pro each payment costs $0.50 plus 0.50%, capped at $15. Ease Gold is Contract.",
+    answer: connectFeeFaqAnswer,
     links: [{ label: "Easner Connect", href: "/connect" }, { label: "Talk to us", href: "/contact" }],
   },
   {
     question: "Which plan should I choose?",
-    answer:
-      "Ease is for accounts, payouts, and collections to get started. Ease Plus is for a business that invoices and pays a team. Ease Pro is for a larger team. Choose Ease Gold when you need terms agreed in a contract.",
+    answer: whichPlanFaqAnswer,
   },
   {
     question: "Can I change plans?",
@@ -110,6 +115,9 @@ export const pricingHero = {
   subhead:
     "Banking services and essential business tools are always $0 a month – with more plans available as your business grows.",
 }
+
+export const pricingUnderCards = underCardsParagraph
+export const pricingFeeChangeNotice = feeChangeNotice()
 
 export type PricingInterval = "annual" | "monthly"
 
@@ -145,11 +153,11 @@ const openAccount = (id: string): PricingPlan["cta"] => ({
 export const pricingPlans: PricingPlan[] = [
   {
     id: "ease",
-    name: "Ease",
+    name: ease.name,
     sentence: "Accounts, payouts, and collections to get started.",
     features: [
-      "Transfer fee 1%",
-      "Deposit fee 0.50%*",
+      publicFeeLabels.transfer(ease),
+      publicFeeLabels.deposit(ease),
       "1 virtual card",
       "Team of 1",
       "10 invoices a month",
@@ -160,27 +168,31 @@ export const pricingPlans: PricingPlan[] = [
   },
   {
     id: "ease_plus",
-    name: "Ease Plus",
+    name: plus.name,
     sentence: "For a business that invoices and pays a team.",
     features: [
-      "Transfer fee 0.5%",
-      "Deposit fee 0.40%*",
+      publicFeeLabels.transfer(plus),
+      publicFeeLabels.deposit(plus),
       "Team of 5, with approvals",
       "5 cards, virtual or physical",
       "Unlimited invoices",
     ],
     highlighted: true,
     cta: openAccount("ease_plus"),
-    annual: { amount: 39, interval: "a month, billed yearly", save: "Saves $120 a year" },
-    monthly: { amount: 49, interval: "a month" },
+    annual: {
+      amount: pricingPlanPriceCopy.plusAnnualAmount,
+      interval: "a month, billed yearly",
+      save: pricingPlanPriceCopy.yearlySavePlus,
+    },
+    monthly: { amount: pricingPlanPriceCopy.plusMonthlyAmount, interval: "a month" },
   },
   {
     id: "ease_pro",
-    name: "Ease Pro",
+    name: pro.name,
     sentence: "For a larger team.",
     features: [
-      "Transfer fee 0.25%",
-      "Deposit fee 0.35%*",
+      publicFeeLabels.transfer(pro),
+      publicFeeLabels.deposit(pro),
       "Unlimited team, with approvals",
       "Unlimited payroll",
       "Priority support",
@@ -188,20 +200,19 @@ export const pricingPlans: PricingPlan[] = [
     ],
     cta: openAccount("ease_pro"),
     annual: {
-      amount: 159,
+      amount: pricingPlanPriceCopy.proAnnualAmount,
       interval: "a month, billed yearly",
-      save: "Saves $480 a year",
+      save: pricingPlanPriceCopy.yearlySavePro,
     },
-    monthly: { amount: 199, interval: "a month" },
+    monthly: { amount: pricingPlanPriceCopy.proMonthlyAmount, interval: "a month" },
   },
   {
     id: "ease_gold",
-    name: "Ease Gold",
+    name: GOLD_PUBLIC.name,
     sentence: "A contracted plan for a business that needs its own terms.",
     features: [
       "Everything in Ease Pro",
-      "Including pricing for Banking API, Connect, Checkout, and White-label",
-      "Transfer fee and deposit fee are Contract",
+      "Including Banking API, Connect, Checkout, and White-label",
       "Higher limits for API and webhooks",
     ],
     cta: {
@@ -268,9 +279,9 @@ export const pricingComparison: PricingComparisonGroup[] = [
     label: "Accounts",
     rows: [
       { label: "USD, EUR, GBP, and Stablecoin", cells: ["Yes", "Yes", "Yes", "Yes"] },
-      { label: "Transfer fee", cells: ["1%", "0.5%", "0.25%", "Contract"] },
-      { label: "Deposit fee*", cells: ["0.50%", "0.40%", "0.35%", "Contract"] },
-      { label: "Express deposit**", cells: ["4.04%", "4.04%", "4.04%", "4.04%"] },
+      { label: "Transfer fee", cells: comparisonFeeCells.transfer },
+      { label: "Deposit fee*", cells: comparisonFeeCells.deposit },
+      { label: "Express deposits**", cells: comparisonFeeCells.expressDeposit },
     ],
   },
   {
@@ -287,8 +298,8 @@ export const pricingComparison: PricingComparisonGroup[] = [
       { label: "Payment links a month", cells: ["10", "Unlimited", "Unlimited", "Contract"] },
       { label: "Websites", cells: ["1", "5", "Unlimited", "Unlimited"] },
       { label: "Subscriptions and customer portal", cells: ["No", "Yes", "Yes", "Yes"] },
-      { label: "Checkout, card payments", cells: ["3.50% + $1.00", "3.50% + $1.00", "3.30% + $1.00", "Contract"] },
-      { label: "Checkout, bank payments", cells: ["1.40% + $1.00", "1.40% + $1.00", "1.20% + $0.70", "Contract"] },
+      { label: "Checkout, card payments", cells: comparisonFeeCells.checkoutCard },
+      { label: "Checkout, bank payments", cells: comparisonFeeCells.checkoutBank },
     ],
   },
   {
@@ -305,12 +316,18 @@ export const pricingComparison: PricingComparisonGroup[] = [
     ],
   },
   {
+    id: "connect",
+    label: "Easner Connect",
+    rows: [
+      { label: "Connect, fee on each payment to a payee", cells: comparisonFeeCells.connect },
+    ],
+  },
+  {
     id: "api",
     label: "API",
     rows: [
       { label: "API keys and webhooks", cells: ["Yes", "Yes", "Yes", "Yes"] },
       { label: "Account statements", cells: ["Yes", "Yes", "Yes", "Yes"] },
-      { label: "Connect fee", cells: ["No", "No", "$0.50 + 0.50%, capped at $15", "Contract"] },
     ],
   },
   {
@@ -322,4 +339,3 @@ export const pricingComparison: PricingComparisonGroup[] = [
     ],
   },
 ]
-

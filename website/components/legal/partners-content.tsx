@@ -3,7 +3,7 @@ import { PolicyPageShell, PolicyLink, PolicyExternalLink } from "@/components/le
 
 export function PartnersPolicyPage() {
   return (
-    <PolicyPageShell title="Partners and service providers" lastUpdated="November 19, 2026">
+    <PolicyPageShell title="Partners and service providers" lastUpdated="December 4, 2026">
       <section>
         <p className="text-web-body leading-relaxed mb-4">
           Easner works with licensed financial partners, infrastructure providers, and technology subprocessors to deliver the Services. This page is the <strong>maintained register</strong> of entities that typically process personal information or provide regulated services for Easner products. Your experience may include only a subset, depending on product, jurisdiction, and features enabled.
@@ -84,13 +84,13 @@ export function PartnersPolicyPage() {
                   <strong>Stripe, Inc.</strong> and Stripe affiliates
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Payment processing – card acceptance (Stripe Connect), platform billing (Easner plans, Easner Checkout)
+                  Payment processing – card acceptance, platform billing, and instant deposits by card, wallets, and ACH
                 </td>
                 <td className="px-4 py-3 align-top">
                   Money transmitter / PI licenses as applicable
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Online payments on invoices; card and wallet pay on hosted checkout; Easner membership and merchant subscriptions
+                  Online payments on invoices; card and wallet pay on hosted checkout; Easner membership and merchant subscriptions; Express deposits
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">

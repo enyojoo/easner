@@ -4,6 +4,7 @@ import {
   EASNER_DEVELOPED_MARKET_KEYWORDS,
   EASNER_TRADE_AND_OUTSOURCING_KEYWORDS,
 } from "../constants"
+import { businessPlanPricesSentence } from "../public-fee-copy"
 
 export const businessDefinition: AnswerDefinition = {
   term: "Easner Business Banking",
@@ -178,6 +179,11 @@ export const businessContent: ProductPageContent = {
         "Yes. Invite teammates and give each one the access they need. Ease Plus adds a team of 5 with approvals. Ease Pro adds an unlimited team. Payment history and reports are for the whole team.",
     },
     {
+      question: "How do I add money to the business account?",
+      answer:
+        "Use Express deposits in Add money: card, Apple Pay, Google Pay, or ACH debit (US bank). The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. Only an account owner can set it up. You can also receive a bank transfer to your account details.",
+    },
+    {
       question: "How do customers pay my business?",
       links: [{ label: "Invoicing", href: "/invoicing" }, { label: "Payment Links", href: "/payment-links" }, { label: "Checkout", href: "/checkout" }],
       answer:
@@ -212,7 +218,7 @@ export const businessContent: ProductPageContent = {
     {
       question: "Can my team share one business account?",
       answer:
-        "Yes. Ease includes a team of 1. Ease Plus adds a team of 5 with approvals. Ease Pro adds an unlimited team. Ease is $0 a month. Ease Plus is $39 a month billed yearly, or $49 a month. Ease Pro is $159 a month billed yearly, or $199 a month. Ease Gold is agreed in a contract.",
+        `Yes. Ease includes a team of 1. Ease Plus adds a team of 5 with approvals. Ease Pro adds an unlimited team. ${businessPlanPricesSentence}`,
       links: [{ label: "Pricing", href: "/pricing" }],
     },
     {

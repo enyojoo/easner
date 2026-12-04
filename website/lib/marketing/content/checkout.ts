@@ -1,5 +1,6 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
 import { BUSINESS_SIGNUP_URL } from "../constants"
+import { checkoutFeeFaqAnswer } from "../public-fee-copy"
 
 export const checkoutDefinition: AnswerDefinition = {
   term: "Easner Checkout",
@@ -51,7 +52,7 @@ export const checkoutContent: ProductPageContent = {
     { label: "No website?", value: "Use Payment Links", href: "/payment-links" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-04",
   hero: {
     h1: "Accept payments on your website",
     subhead:
@@ -135,7 +136,7 @@ export const checkoutContent: ProductPageContent = {
     {
       question: "What is the Easner checkout fee?",
       answer:
-        "Card payments are 3.50% + $1.00 on Ease and Ease Plus, and 3.30% + $1.00 on Ease Pro. Bank payments are 1.40% + $1.00 on Ease and Ease Plus, and 1.20% + $0.70 on Ease Pro. On those plans, 0.80% of the bank rate is capped at $5. Ease Gold is Contract. The customer pays the listed price. The fee comes out of what the business receives.",
+        checkoutFeeFaqAnswer,
       links: [{ label: "Pricing", href: "/pricing" }],
     },
     {

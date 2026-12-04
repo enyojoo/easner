@@ -12,7 +12,7 @@ Policies that apply to all Easner products unless a product-specific notice says
 
 | Document | Description |
 |----------|-------------|
-| [Terms of Service](/terms) | Your agreement with Easner, including membership, Easner Checkout, and partner terms accepted in the flow. |
+| [Terms of Service](/terms) | Your agreement with Easner, including membership, Express deposits, Easner Checkout, and partner terms accepted in the flow. |
 | [Privacy Policy](/privacy) | How we collect, use, share, and protect information. |
 | [KYC/KYB and AML Policy](/compliance) | Who may use Easner, verification, and anti-money laundering program. |
 | [Partners and service providers](/legal/partners) | Named financial partners and technology subprocessors (maintained register). |

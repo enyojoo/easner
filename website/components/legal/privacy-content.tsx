@@ -19,6 +19,7 @@ export function PrivacyPolicyPage() {
           <li><strong>Easner Business Banking</strong> (via our web dashboard)</li>
           <li>Public invoice and payment experiences we host for business users (including card checkout where enabled)</li>
           <li><strong>Easner Checkout</strong> (hosted checkout, payment links, embed, customer portal, and subscriptions) for merchants and payers</li>
+          <li><strong>Express deposits</strong> (Add money in the app and Business, and hosted or embed checkout for Platform merchants)</li>
           <li><strong>Membership and plan billing</strong> (Ease and paid plans for Personal and Business)</li>
           <li>Related support and communications channels</li>
         </ul>
@@ -38,15 +39,16 @@ export function PrivacyPolicyPage() {
           <li>Financial and transaction data (accounts, payment instructions, amounts, currencies, counterparties, source of funds, payment or transfer notes, payroll run details)</li>
           <li>Recipients, customers, employees/contractors, and collections data (invoice recipients, Terminal and QR Pay payer references, payroll payees, wallet addresses)</li>
           <li><strong>Membership and billing</strong> data (plan, billing period, payment status, trial or offer metadata) when you subscribe to a paid plan</li>
-          <li>Online-payment / merchant data when you enable Stripe Connect or Easner Checkout (business profile details our payment processor requires, bank or settlement preferences, dispute or refund context)</li>
+          <li>Online-payment / merchant data when you enable invoice card payments or Easner Checkout (business profile details a payment partner requires, bank or settlement preferences, dispute or refund context)</li>
+          <li><strong>Express deposits</strong> setup and extra identity checks where required (details, ID, selfie, and sometimes a Social Security number). Saved cards are stored by the payment partner; Easner does not see card details</li>
           <li>Support communications (email, phone, in-app live chat, including voice messages you choose to send)</li>
           <li>Files you upload (for example transfer receipts or compliance documents)</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
-          <strong>Payers and other end customers may provide</strong> (via hosted invoice or pay pages):
+          <strong>Payers and other end customers may provide</strong> (via hosted invoice, pay pages, or Express deposits checkout):
         </p>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
-          <li>Name, email, billing details, and payment-method information processed by our payments partner (for example card details handled by Stripe; Easner does not store full card numbers)</li>
+          <li>Name, email, billing details, and payment-method information processed by the payment partner. Card details go to the payment partner; Easner does not see or store full card numbers</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
           <strong>We collect automatically:</strong>
@@ -100,7 +102,7 @@ export function PrivacyPolicyPage() {
         </p>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
           <li>Provide, operate, and improve the Services</li>
-          <li>Process payments, payouts, payroll disbursements, collections, and online card payments through partners</li>
+          <li>Process payments, payouts, Express deposits, payroll disbursements, collections, and online card payments through partners</li>
           <li>Verify identity and business eligibility (KYC/KYB)</li>
           <li>Detect, prevent, and investigate fraud and financial crime</li>
           <li>Meet legal and regulatory obligations (KYC, KYB, AML, sanctions, card-network rules)</li>
@@ -120,7 +122,7 @@ export function PrivacyPolicyPage() {
         </p>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
           <li>With your direction or consent</li>
-          <li>With <strong>licensed financial and infrastructure partners</strong> to provide verification, accounts, money transmission, payments, wallet services, card acceptance, and compliance screening</li>
+          <li>With <strong>licensed financial and infrastructure partners</strong> and the <strong>payment partner</strong> to provide verification, accounts, money transmission, payments, Express deposits, wallet services, card acceptance, and compliance screening</li>
           <li>With service providers (hosting, email delivery, analytics, support tools, push notification delivery) under contract</li>
           <li>To comply with law, regulation, legal process, or government request</li>
           <li>To protect Easner, users, or the public</li>
@@ -143,7 +145,7 @@ export function PrivacyPolicyPage() {
         <h3 className="text-lg font-semibold text-web-ink mb-2">Categories we use</h3>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
           <li><strong>Licensed money transmission and payments partners</strong> – verification, accounts, pay-in, pay-out, and corridor settlement</li>
-          <li><strong>Card acceptance and payment processing</strong> – <strong>Stripe, Inc.</strong> and Stripe affiliates process card payments for invoice online payments (Stripe Connect), Easner Checkout, and Easner membership billing; card numbers are collected and processed by Stripe; Easner does not store full primary account numbers</li>
+          <li><strong>Card acceptance and payment processing</strong> – a <strong>payment partner</strong> processes card, Apple Pay, Google Pay, and ACH for Express deposits, invoice online payments, Easner Checkout, and Easner membership billing; card details go to the payment partner; Easner does not see or store full primary account numbers</li>
           <li><strong>Identity and business verification technology</strong> – hosted KYC/KYB vendors used in verification flows</li>
           <li><strong>Wallet and transaction signing</strong> – <strong>Turnkey Global Inc. (Turnkey)</strong> provides key management, deposit addresses, and transaction signing for wallet features (self-custody model – see Section 12)</li>
           <li><strong>Cross-chain routing</strong> – bridging or routing providers for certain wallet sends where enabled</li>
@@ -237,7 +239,7 @@ export function PrivacyPolicyPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">6. Security</h2>
         <p className="text-web-body leading-relaxed">
-          We use technical and organizational measures – including encryption in transit and at rest where appropriate, access controls, and monitoring – designed to protect personal information. No system is perfectly secure. You are responsible for safeguarding your devices and credentials. Card numbers for online payments are collected and processed by Stripe; Easner does not store full primary account numbers.
+          We use technical and organizational measures – including encryption in transit and at rest where appropriate, access controls, and monitoring – designed to protect personal information. No system is perfectly secure. You are responsible for safeguarding your devices and credentials. Card details for Express deposits and other card payments go to the payment partner; Easner does not see or store full primary account numbers.
         </p>
       </section>
 

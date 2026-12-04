@@ -36,7 +36,7 @@ export function LegalHubPage() {
                   <PolicyLink href="/terms">Terms of Service</PolicyLink>
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Your agreement with Easner, including membership, Easner Checkout, and partner terms accepted in the flow.
+                  Your agreement with Easner, including membership, Express deposits, Easner Checkout, and partner terms accepted in the flow.
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">

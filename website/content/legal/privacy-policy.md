@@ -13,6 +13,7 @@ This Privacy Policy explains how **Easner Group, Inc.** (“**Easner**,” “**
 - **Easner Business Banking** (via our web dashboard)
 - Public invoice and payment experiences we host for business users (including card checkout where enabled)
 - **Easner Checkout** (hosted checkout, payment links, embed, customer portal, and subscriptions) for merchants and payers
+- **Express deposits** (Add money in the app and Business, and hosted or embed checkout for Platform merchants)
 - **Membership and plan billing** (Ease and paid plans for Personal and Business)
 - Related support and communications channels
 
@@ -29,13 +30,14 @@ Easner is a financial technology company. We work with **licensed partners** to 
 - Financial and transaction data (accounts, payment instructions, amounts, currencies, counterparties, source of funds, payment or transfer notes, payroll run details)
 - Recipients, customers, employees/contractors, and collections data (invoice recipients, Terminal and QR Pay payer references, payroll payees, wallet addresses)
 - **Membership and billing** data (plan, billing period, payment status, trial or offer metadata) when you subscribe to a paid plan
-- Online-payment / merchant data when you enable Stripe Connect or Easner Checkout (business profile details our payment processor requires, bank or settlement preferences, dispute or refund context)
+- Online-payment / merchant data when you enable invoice card payments or Easner Checkout (business profile details a payment partner requires, bank or settlement preferences, dispute or refund context)
+- **Express deposits** setup and extra identity checks where required (details, ID, selfie, and sometimes a Social Security number). Saved cards are stored by the payment partner; Easner does not see card details
 - Support communications (email, phone, in-app live chat, including voice messages you choose to send)
 - Files you upload (for example transfer receipts or compliance documents)
 
-**Payers and other end customers may provide** (via hosted invoice or pay pages):
+**Payers and other end customers may provide** (via hosted invoice, pay pages, or Express deposits checkout):
 
-- Name, email, billing details, and payment-method information processed by our payments partner (for example card details handled by Stripe; Easner does not store full card numbers)
+- Name, email, billing details, and payment-method information processed by the payment partner. Card details go to the payment partner; Easner does not see or store full card numbers
 
 **We collect automatically:**
 
@@ -75,7 +77,7 @@ The Easner mobile app does not read your device address book, email or SMS inbox
 We use information to:
 
 - Provide, operate, and improve the Services
-- Process payments, payouts, payroll disbursements, collections, and online card payments through partners
+- Process payments, payouts, Express deposits, payroll disbursements, collections, and online card payments through partners
 - Verify identity and business eligibility (KYC/KYB)
 - Detect, prevent, and investigate fraud and financial crime
 - Meet legal and regulatory obligations (KYC, KYB, AML, sanctions, card-network rules)
@@ -92,7 +94,7 @@ We may use aggregated or de-identified data where appropriate. We **do not sell*
 We may share information:
 
 - With your direction or consent
-- With **licensed financial and infrastructure partners** to provide verification, accounts, money transmission, payments, wallet services, card acceptance, and compliance screening
+- With **licensed financial and infrastructure partners** and the **payment partner** to provide verification, accounts, money transmission, payments, Express deposits, wallet services, card acceptance, and compliance screening
 - With service providers (hosting, email delivery, analytics, support tools, push notification delivery) under contract
 - To comply with law, regulation, legal process, or government request
 - To protect Easner, users, or the public
@@ -112,7 +114,7 @@ When you complete hosted verification or enable a regulated feature, a partner (
 ### Categories we use
 
 - **Licensed money transmission and payments partners** – verification, accounts, pay-in, pay-out, and corridor settlement
-- **Card acceptance and payment processing** – **Stripe, Inc.** and Stripe affiliates process card payments for invoice online payments (Stripe Connect), Easner Checkout, and Easner membership billing; card numbers are collected and processed by Stripe; Easner does not store full primary account numbers
+- **Card acceptance and payment processing** – a **payment partner** processes card, Apple Pay, Google Pay, and ACH for Express deposits, invoice online payments, Easner Checkout, and Easner membership billing; card details go to the payment partner; Easner does not see or store full primary account numbers
 - **Identity and business verification technology** – hosted KYC/KYB vendors used in verification flows
 - **Wallet and transaction signing** – **Turnkey Global Inc. (Turnkey)** provides key management, deposit addresses, and transaction signing for wallet features (self-custody model – see Section 12)
 - **Cross-chain routing** – bridging or routing providers for certain wallet sends where enabled
@@ -142,7 +144,7 @@ Additional partners may be disclosed when you enable a specific feature or durin
 
 ## 6. Security
 
-We use technical and organizational measures – including encryption in transit and at rest where appropriate, access controls, and monitoring – designed to protect personal information. No system is perfectly secure. You are responsible for safeguarding your devices and credentials. Card numbers for online payments are collected and processed by Stripe; Easner does not store full primary account numbers.
+We use technical and organizational measures – including encryption in transit and at rest where appropriate, access controls, and monitoring – designed to protect personal information. No system is perfectly secure. You are responsible for safeguarding your devices and credentials. Card details for Express deposits and other card payments go to the payment partner; Easner does not see or store full primary account numbers.
 
 ---
 

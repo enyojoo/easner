@@ -14,7 +14,7 @@ export const personalDefinition: AnswerDefinition = {
     {
       term: "How to add money",
       definition:
-        "Top up by card, Apple Pay, Google Pay, or ACH. An instant top-up is an express deposit at 4.04%. You can also receive a bank transfer, or use a stablecoin deposit where enabled.",
+        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank). The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. You can also receive a bank transfer, or use a stablecoin deposit where enabled.",
     },
   ],
   stepsHeadline: "How to open an Easner Personal Banking account",
@@ -98,7 +98,7 @@ export const personalContent: ProductPageContent = {
     { label: "Currencies", value: "USD and EUR, and GBP where supported" },
     { label: "Where", value: "iPhone, Android, and the [web](https://app.easner.com)" },
     { label: "Send to", value: "Bank accounts and mobile money in 80+ countries" },
-    { label: "Add money", value: "Card, Apple Pay, Google Pay, ACH, bank transfer, or stablecoin deposit where enabled" },
+    { label: "Add money", value: "Express deposits (card, Apple Pay, Google Pay, or ACH), bank transfer, or stablecoin deposit where enabled" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
   lastReviewed: "2026-11-27",
@@ -204,13 +204,13 @@ export const personalContent: ProductPageContent = {
     {
       question: "What does Ease Plus cost?",
       answer:
-        "Ease Plus is $4.79 a month, billed yearly at $57.48 a year, or $5.99 a month. The transfer fee is 0.5% and the deposit fee is 0.40%. Ease is $0 a month, with a transfer fee of 1% and a deposit fee of 0.50%. Express deposit is 4.04%, an instant deposit by card, Apple Pay, Google Pay, or ACH. An Easner Business account on Ease Plus or above covers that personal subscription. A free Ease business account does not. You choose the plan in the app, including the web app.",
+        "Ease Plus is $4.79 a month, billed yearly at $57.48 a year, or $5.99 a month. The transfer fee is 0.5% and the deposit fee is 0.40%. Ease is $0 a month, with a transfer fee of 1% and a deposit fee of 0.50%. Express deposits is quoted before you pay, by card, Apple Pay, Google Pay, or ACH; rates can change. An Easner Business account on Ease Plus or above covers that personal subscription. A free Ease business account does not. You choose the plan in the app, including the web app.",
       links: [{ label: "Pricing", href: "/pricing" }],
     },
     {
       question: "How do I add money to my account?",
       answer:
-        "Top up by card, Apple Pay, Google Pay or ACH, or receive a bank transfer to your account details. An instant top-up by card, Apple Pay, Google Pay, or ACH is an express deposit at 4.04%. Stablecoin deposits are also supported where enabled. A local currency deposit to your USD balance adds a little fee for that country.",
+        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank), or receive a bank transfer to your account details. The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. Express deposits is not available in every region, and limits apply. Stablecoin deposits are also supported where enabled. A local currency deposit to your USD balance adds a little fee for that country.",
     },
     {
       question: "Where can I send money?",

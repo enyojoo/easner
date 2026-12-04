@@ -34,7 +34,7 @@ const businessFaqs = businessContent.faq ?? []
 const invoicingFaqs = invoicingContent.faq ?? []
 
 const connectSteps = (people: string, earned: string) => [
-  { title: "Turn on Connect", description: "Switch it on in Console. Easner reviews your program first." },
+  { title: "Turn on Connect", description: "Switch it on in Console. Connect is available on every business plan." },
   { title: `Register ${people}`, description: "Add each person with your own user id, using the API." },
   {
     title: "They approve once",
@@ -54,7 +54,7 @@ const connectFacts = (who: string) => [
   { label: "The person paid", value: "Links once in the Easner app and verifies their identity" },
   { label: "Arrives", value: "Typically within seconds, into the person's own Easner account" },
   { label: "Tax forms", value: "Signed once by the person and shared with each platform. The platform stays the filer" },
-  { label: "Getting started", value: "Test mode first. Easner reviews your program before live access" },
+  { label: "Getting started", value: "Available on every business plan. Payees verify their own Easner account first" },
   { label: "Pricing", value: "See plans and fees", href: "/pricing" },
 ]
 

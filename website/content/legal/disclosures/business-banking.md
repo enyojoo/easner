@@ -12,7 +12,7 @@ KYB, virtual accounts, money transmission, corridor payouts, and card acceptance
 
 ## Products and verification
 
-Access depends on successful **business verification**, jurisdiction, and enabled features. Typical products include **global banking**, **more accounts**, **online payments** (card acceptance on invoices via Stripe Connect where enabled), **payroll**, **collections** (invoicing, Terminal, QR Pay), and **wallet / stablecoin** features where enabled. Additional verification may be required for certain corridors or for online payments merchant onboarding.
+Access depends on successful **business verification**, jurisdiction, and enabled features. Typical products include **global banking**, **more accounts**, **Express deposits** (Add money by card, Apple Pay, Google Pay, or ACH where enabled), **online payments** (card acceptance on invoices where enabled), **payroll**, **collections** (invoicing, Terminal, QR Pay), and **wallet / stablecoin** features where enabled. Additional verification may be required for certain corridors or for online payments merchant onboarding.
 
 See the [KYC/KYB and AML Policy](/compliance) for business jurisdiction rules.
 

@@ -1,11 +1,12 @@
 import type { AnswerDefinition, FaqItem, ProductPageContent } from "../types"
 import { BUSINESS_SIGNUP_URL, CONTACT_PATH } from "../constants"
+import { connectFeeFaqAnswer, payeeOnboardingNotice } from "../public-fee-copy"
 
 export const connectDefinition: AnswerDefinition = {
   term: "Easner Connect",
   question: "What is Easner Connect?",
   answer:
-    "Easner Connect lets a platform pay the people it owes into their own Easner accounts. People link once with the Easner app, the platform pays from its Easner Business balance, and tax forms are collected once and shared with each platform. Try it in test mode; talk to Easner to go live.",
+    "Easner Connect lets a platform pay the people who earn on it into their own Easner accounts. People link once with the Easner app, the platform pays from its Easner Business balance, and tax forms are collected once and shared with each platform. Connect is available on every business plan.",
   facts: [
     {
       term: "Who is it for?",
@@ -97,10 +98,10 @@ export const connectContent: ProductPageContent = {
     { label: "The person paid", value: "Links once in the Easner app and verifies their identity" },
     { label: "Arrives", value: "Typically within seconds, into the person's own Easner account" },
     { label: "Tax forms", value: "Signed once by the person and shared with each platform. The platform stays the filer" },
-    { label: "Getting started", value: "Test mode first. Easner reviews your program before live access" },
+    { label: "Getting started", value: "Available on every business plan. Payees verify their own Easner account first" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-04",
   hero: {
     h1: "Pay everyone you owe",
     subhead:
@@ -117,7 +118,7 @@ export const connectContent: ProductPageContent = {
   integrationSteps: [
     {
       title: "Turn on Connect",
-      description: "Switch it on in Console. Easner reviews your program first.",
+      description: "Switch it on in Console. Connect is available on every business plan.",
     },
     {
       title: "Register people",
@@ -244,13 +245,17 @@ export const connectContent: ProductPageContent = {
     {
       question: "Can we try it first?",
       answer:
-        "Yes. Test keys work at once with a virtual balance, and Approve as a test payee finishes a link on a laptop, so you can run every step before going live. Easner reviews your program before live access.",
+        "Yes. Test keys work at once with a virtual balance, and Approve as a test payee finishes a link on a laptop, so you can run every step before going live.",
     },
     {
       question: "How much does Easner Connect cost?",
       answer:
-        "Receiving into Easner is free for the person. Ease and Ease Plus do not include Connect. On Ease Pro each payment costs $0.50 plus 0.50%, capped at $15. On Ease Gold the fee is Contract.",
+        connectFeeFaqAnswer,
       links: [{ label: "Pricing", href: "/pricing" }],
+    },
+    {
+      question: "What do payees see when they are paid?",
+      answer: payeeOnboardingNotice,
     },
     {
       question: "How do I pay marketplace sellers or affiliates into their own accounts?",

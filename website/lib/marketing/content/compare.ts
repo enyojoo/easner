@@ -4,6 +4,7 @@
  * or is left out. Re-check the dates before editing a figure, and update `lastChecked`.
  */
 import type { FaqItem } from "../types"
+import { connectComparePricingCell } from "../public-fee-copy"
 
 export interface CompareRow {
   dimension: string
@@ -97,7 +98,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Platform pricing",
-        easner: "Set by your plan. Receiving into Easner is free for the person. See Pricing.",
+        easner: connectComparePricingCell,
         other:
           "On the pricing where you handle fees: $2 per monthly active account, plus 0.25% + 25¢ per payout. Stripe-handled pricing is also offered.",
         sourceUrl: "https://stripe.com/connect/pricing",
@@ -330,7 +331,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Platform pricing",
-        easner: "Needs Ease Pro or Ease Gold. On Ease Pro each payment costs $0.50 plus 0.5%, capped at $15, and receiving is free for the person. See Pricing.",
+        easner: connectComparePricingCell,
         other: "Mass Payments plans start at $249 a month, plus transaction fees. Per-payment rates are not published, and there is no free tier.",
         sourceUrl: "https://tipalti.com/pricing/",
         easnerHref: "/pricing",
@@ -411,7 +412,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Platform pricing",
-        easner: "Needs Ease Pro or Ease Gold. On Ease Pro each payment costs $0.50 plus 0.5%, capped at $15, and receiving is free for the person. See Pricing.",
+        easner: connectComparePricingCell,
         other: "Published on its pricing page: for example $1.00 per US ACH payout, $4.00 per SEPA payout and 2.00% for currency conversion, plus annual plan and module fees.",
         sourceUrl: "https://trolley.com/pricing",
         easnerHref: "/pricing",
