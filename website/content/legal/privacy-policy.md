@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: November 14, 2026
+Last updated: December 4, 2026
 
 ---
 
@@ -128,10 +128,13 @@ We also use service providers under contract, including:
 | **Expo** | Push notification delivery for the mobile app |
 | **PostHog** | Product analytics, feature usage, and error or diagnostic events |
 | **Intercom** | In-app customer support and live chat |
+| **Cloudflare Turnstile** | Bot detection and abuse prevention on our website and authentication flows (including invisible challenge mode) |
 
 When you use **Sign in with Apple** or **Sign in with Google**, those companies process authentication data under their own privacy policies.
 
 This product includes GeoLite2 data created by MaxMind, available from [https://www.maxmind.com](https://www.maxmind.com).
+
+When we use **Cloudflare Turnstile** (including invisible challenge mode) for bot detection and abuse prevention, **Cloudflare, Inc.** processes limited client-side technical signals (such as IP address, TLS fingerprint, and browser characteristics) solely for that purpose. Cloudflare’s processing is further described in its [Turnstile Privacy Addendum](https://www.cloudflare.com/en-gb/turnstile-privacy-policy/), which supplements Cloudflare’s main privacy policy and applies to your interaction with Turnstile on our properties.
 
 Additional partners may be disclosed when you enable a specific feature or during onboarding. Material changes to subprocessors are reflected on **[Partners and service providers](/legal/partners)** and, where required, in this policy’s “Last updated” date.
 
@@ -181,6 +184,7 @@ We use cookies and similar technologies on our website and dashboard for authent
 - **European Economic Area and United Kingdom.** By default we count visits without analytics cookies or similar storage. Each page load is treated as an anonymous visit and nothing is saved on your device. We only use analytics cookies and local storage if you choose Accept in the prompt on our website. You can change your choice at any time with Cookie settings in the website footer.
 - **Everywhere else.** We use analytics cookies and local storage to recognize returning browsers and understand where visits come from.
 - **Strictly necessary cookies.** We set two cookies that hold no identifier: one records your broad region so we apply the right rules, and one remembers your analytics choice for up to six months.
+- **Bot protection (Cloudflare Turnstile).** Turnstile may use cookies or similar technologies that Cloudflare considers strictly necessary to distinguish human visitors from bots. See Cloudflare’s [Turnstile Privacy Addendum](https://www.cloudflare.com/en-gb/turnstile-privacy-policy/).
 
 You can also manage cookies in your browser settings; disabling them may affect functionality. Where required by law, we obtain consent for non-essential cookies.
 

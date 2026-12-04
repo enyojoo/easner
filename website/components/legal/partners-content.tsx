@@ -198,6 +198,14 @@ export function PartnersPolicyPage() {
                   In-app customer support and live chat
                 </td>
             </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  <strong>Cloudflare Turnstile</strong>
+                </td>
+                <td className="px-4 py-3 align-top">
+                  Bot detection and abuse prevention (website and authentication flows)
+                </td>
+            </tr>
             </tbody>
           </table>
         </div>

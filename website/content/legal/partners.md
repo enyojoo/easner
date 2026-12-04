@@ -35,6 +35,7 @@ Partner privacy policies and terms are linked from hosted verification and payme
 | **Expo** | Push notification delivery (mobile app) |
 | **PostHog** | Product analytics and diagnostics |
 | **Intercom** | In-app customer support and live chat |
+| **Cloudflare Turnstile** | Bot detection and abuse prevention (website and authentication flows) |
 
 **Sign in with Apple** and **Sign in with Google** process authentication data under their own privacy policies when you use those sign-in options.
 

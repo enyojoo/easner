@@ -3,7 +3,7 @@ import { PolicyContactBlock, PolicyPageShell, PolicyLink, PolicyExternalLink } f
 
 export function PrivacyPolicyPage() {
   return (
-    <PolicyPageShell title="Privacy Policy" lastUpdated="November 14, 2026">
+    <PolicyPageShell title="Privacy Policy" lastUpdated="December 4, 2026">
       <section>
 
       </section>
@@ -205,6 +205,14 @@ export function PrivacyPolicyPage() {
                   In-app customer support and live chat
                 </td>
             </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  <strong>Cloudflare Turnstile</strong>
+                </td>
+                <td className="px-4 py-3 align-top">
+                  Bot detection and abuse prevention on our website and authentication flows (including invisible challenge mode)
+                </td>
+            </tr>
             </tbody>
           </table>
         </div>
@@ -213,6 +221,13 @@ export function PrivacyPolicyPage() {
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           This product includes GeoLite2 data created by MaxMind, available from <PolicyExternalLink href="https://www.maxmind.com" analyticsLocation="legal_external_link">https://www.maxmind.com</PolicyExternalLink>.
+        </p>
+        <p className="text-web-body leading-relaxed mb-4">
+          When we use <strong>Cloudflare Turnstile</strong> (including invisible challenge mode) for bot detection and abuse prevention, <strong>Cloudflare, Inc.</strong> processes limited client-side technical signals (such as IP address, TLS fingerprint, and browser characteristics) solely for that purpose. Cloudflare’s processing is further described in its{" "}
+          <PolicyExternalLink href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/" analyticsLocation="legal_external_link">
+            Turnstile Privacy Addendum
+          </PolicyExternalLink>
+          , which supplements Cloudflare’s main privacy policy and applies to your interaction with Turnstile on our properties.
         </p>
         <p className="text-web-body leading-relaxed">
           Additional partners may be disclosed when you enable a specific feature or during onboarding. Material changes to subprocessors are reflected on <strong><PolicyLink href="/legal/partners">Partners and service providers</PolicyLink></strong> and, where required, in this policy’s “Last updated” date.
@@ -272,6 +287,7 @@ export function PrivacyPolicyPage() {
           <li><strong>European Economic Area and United Kingdom.</strong> By default we count visits without analytics cookies or similar storage. Each page load is treated as an anonymous visit and nothing is saved on your device. We only use analytics cookies and local storage if you choose Accept in the prompt on our website. You can change your choice at any time with Cookie settings in the website footer.</li>
           <li><strong>Everywhere else.</strong> We use analytics cookies and local storage to recognize returning browsers and understand where visits come from.</li>
           <li><strong>Strictly necessary cookies.</strong> We set two cookies that hold no identifier: one records your broad region so we apply the right rules, and one remembers your analytics choice for up to six months.</li>
+          <li><strong>Bot protection (Cloudflare Turnstile).</strong> Turnstile may use cookies or similar technologies that Cloudflare considers strictly necessary to distinguish human visitors from bots. See Cloudflare’s <PolicyExternalLink href="https://www.cloudflare.com/en-gb/turnstile-privacy-policy/" analyticsLocation="legal_external_link">Turnstile Privacy Addendum</PolicyExternalLink>.</li>
         </ul>
         <p className="text-web-body leading-relaxed">
           You can also manage cookies in your browser settings; disabling them may affect functionality. Where required by law, we obtain consent for non-essential cookies.
