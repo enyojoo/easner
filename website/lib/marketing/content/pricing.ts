@@ -6,7 +6,6 @@ import {
   checkoutFeeFaqAnswer,
   comparisonFeeCells,
   connectFeeFaqAnswer,
-  feeChangeNotice,
   plusAndProFaqAnswer,
   pricingDefinitionAnswer,
   pricingDefinitionFacts,
@@ -117,7 +116,6 @@ export const pricingHero = {
 }
 
 export const pricingUnderCards = underCardsParagraph
-export const pricingFeeChangeNotice = feeChangeNotice()
 
 export type PricingInterval = "annual" | "monthly"
 

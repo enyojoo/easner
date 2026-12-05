@@ -29,22 +29,6 @@ function planPricePhrase(plan: SelfServePlanFees): string {
   return `${formatMonthlyPlanPrice(plan.yearlyMonthlyCents)} billed yearly, or ${formatMonthlyPlanPrice(plan.monthlyCents)}`
 }
 
-function formatEffectiveDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number)
-  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-}
-
-export function feeChangeNotice(): string | null {
-  const date = PUBLIC_FEE_SCHEDULE.effectiveDate
-  if (!date || PUBLIC_FEE_SCHEDULE.killSwitch || PUBLIC_FEE_SCHEDULE.status !== "live") return null
-  return `Fees change from ${formatEffectiveDate(date)} for new customers, and for existing customers at their next renewal.`
-}
-
 export const publicFeeLabels = {
   transfer: (plan: SelfServePlanFees) => `Transfer fee ${formatRate(plan.transfer.rateBps)}`,
   deposit: (plan: SelfServePlanFees) => `Deposit fee ${formatRate(plan.deposit.rateBps)}*`,

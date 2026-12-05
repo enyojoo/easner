@@ -12,7 +12,6 @@ import {
   checkoutFeeFaqAnswer,
   comparisonFeeCells,
   connectFeeFaqAnswer,
-  feeChangeNotice,
   whichPlanFaqAnswer,
 } from "./public-fee-copy.ts"
 
@@ -62,10 +61,6 @@ test("public schedule is live and never includes Gold, White-label, or API rates
   const json = JSON.stringify(PUBLIC_FEE_SCHEDULE)
   assert.equal(PUBLIC_FEE_SCHEDULE.status, "live")
   assert.equal(PUBLIC_FEE_SCHEDULE.effectiveDate, "2026-12-04")
-  assert.equal(
-    feeChangeNotice(),
-    "Fees change from 4 December 2026 for new customers, and for existing customers at their next renewal.",
-  )
   assert.equal(GOLD_PUBLIC.fee, "Contract")
   assert.equal(GOLD_PUBLIC.planPrice, "Talk to us")
   assert.doesNotMatch(json, /white-label/i)

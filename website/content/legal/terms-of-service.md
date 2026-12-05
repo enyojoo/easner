@@ -113,13 +113,11 @@ When a customer disputes a card payment, the disputed amount may be held until t
 
 Fees for Checkout are published on the [pricing page](/pricing) for self-serve plans. Ease Gold, White-label, and API fees are agreed in a contract. Prices are in USD and exclude taxes.
 
-**Notice of fee changes.** We may change self-serve fees with at least **30 days’ notice**, or **60 days’ notice** where a longer period is stated (including for partners after the initial term). A pass-through change of provider cost may take effect on 30 days’ notice. New customers are charged the fees in force on the effective date. Existing Business customers move at renewal. Signed documents keep their own fees until renewed.
-
 ### Easner Connect
 
 **Easner Connect** is part of the Services covered by these Terms. You accept it when you accept these Terms at signup. There is no separate checkbox, gate, or extra screen when Connect is turned on. Where enabled, businesses use Connect to pay payees into the payee’s own Easner account.
 
-Fees for Connect are published on the [pricing page](/pricing) for self-serve plans. Ease Gold, White-label, and API fees are agreed in a contract. Prices are in USD and exclude taxes. The same notice periods for fee changes apply as for other self-serve Business fees.
+Fees for Connect are published on the [pricing page](/pricing) for self-serve plans. Ease Gold, White-label, and API fees are agreed in a contract. Prices are in USD and exclude taxes.
 
 **Plan limits.** Use of Connect is subject to the day, month, and single-payment limits that apply to your plan, as shown in the product. Payments above a limit are rejected with a message that names the limit and the plan.
 
@@ -223,7 +221,7 @@ We share information with partners and service providers only as needed to deliv
 
 Rates may include a margin relative to reference or partner pricing. Third-party fees (bank charges, network fees, card scheme fees, on-chain gas) may also apply.
 
-We may change fees with notice as described in Section 16.
+Self-serve fees are published on the [pricing page](/pricing). Ease Gold, White-label, and API fees, and any notice periods for those fees, are in the signed contract.
 
 ---
 
