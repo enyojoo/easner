@@ -19,8 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // that comes back at the same address isn't stuck behind a cached redirect.)
   if (!post) redirect("/blog")
   const title = post.seoTitle ?? post.title
+  const keywords = post.focusKeyword
+    ?.split(",")
+    .map((keyword) => keyword.trim())
+    .filter(Boolean)
   return marketingMetadata({
-    metadata: { title, description: postDescription(post), keywords: post.focusKeyword ? [post.focusKeyword] : undefined },
+    metadata: { title, description: postDescription(post), keywords: keywords?.length ? keywords : undefined },
     path: postPath(slug),
     canonical: post.canonicalUrl ?? undefined,
     // A title that already says "Easner" is used as is, so the brand appears once, not "… – Easner" twice.

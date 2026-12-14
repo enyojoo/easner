@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import { AlertTriangle, Lock } from "lucide-react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { AlertTriangle, Lock, X } from "lucide-react"
 import {
   PRODUCT_PAGES,
   headings,
@@ -33,6 +33,20 @@ import { bioToText } from "@/lib/queries-pages"
 import { cn } from "@/lib/utils"
 
 const NONE = "__none"
+
+/** Stored in `blog_posts.focus_keyword`, which the database rejects past 120 characters. */
+const KEYWORD_MAX = 120
+
+function splitKeywords(value: string | null | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+}
+
+function joinKeywords(keywords: string[]): string | null {
+  return keywords.length ? keywords.join(", ") : null
+}
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -333,6 +347,124 @@ export function PostTab({
   )
 }
 
+/**
+ * Keywords commit on comma, Enter, or leaving the field, and show as badges. The half-typed phrase stays in the box
+ * and is not saved, so a too-long value never reaches the 120-character check.
+ */
+function FocusKeywords({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: string | null
+  disabled?: boolean
+  onChange: (value: string | null) => void
+}) {
+  const keywords = splitKeywords(value)
+  const [draft, setDraft] = useState("")
+  const [blocked, setBlocked] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const stored = joinKeywords(keywords) ?? ""
+
+  const commit = (raw: string) => {
+    const incoming = raw
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean)
+    if (!incoming.length) {
+      setDraft("")
+      setBlocked(false)
+      return
+    }
+    const merged = [...keywords]
+    const left: string[] = []
+    for (const word of incoming) {
+      if (merged.some((have) => have.toLowerCase() === word.toLowerCase())) continue
+      const candidate = joinKeywords([...merged, word]) ?? ""
+      if (candidate.length > KEYWORD_MAX) {
+        left.push(word)
+        continue
+      }
+      merged.push(word)
+    }
+    setDraft(left.join(", "))
+    setBlocked(left.length > 0)
+    const next = joinKeywords(merged)
+    if (next !== joinKeywords(keywords)) onChange(next)
+  }
+
+  return (
+    <div>
+      <div
+        className={cn(
+          "flex min-h-12 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2 py-1.5",
+          "shadow-[inset_0_1px_0_0_color-mix(in_srgb,var(--foreground)_2%,transparent)]",
+          "focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/40",
+          disabled && "border-border/60 bg-muted/60",
+        )}
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) {
+            event.preventDefault()
+            inputRef.current?.focus()
+          }
+        }}
+      >
+        {keywords.map((keyword, index) => (
+          <span key={`${keyword}-${index}`} className="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-muted pl-2.5 pr-1 text-xs font-medium text-foreground">
+            <span className="truncate">{keyword}</span>
+            {disabled ? null : (
+              <button
+                type="button"
+                aria-label={`Remove ${keyword}`}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  const next = keywords.filter((_, at) => at !== index)
+                  setBlocked(false)
+                  onChange(joinKeywords(next))
+                }}
+                className="flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
+              >
+                <X className="size-3" aria-hidden />
+              </button>
+            )}
+          </span>
+        ))}
+        {disabled ? null : (
+          <input
+            ref={inputRef}
+            aria-label="Add a keyword"
+            value={draft}
+            disabled={disabled}
+            placeholder={keywords.length ? "" : "Type a keyword, then comma"}
+            onChange={(event) => {
+              const next = event.target.value
+              if (next.includes(",")) commit(next)
+              else {
+                setDraft(next)
+                setBlocked(false)
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault()
+                commit(draft)
+              } else if (event.key === "Backspace" && draft === "" && keywords.length) {
+                event.preventDefault()
+                onChange(joinKeywords(keywords.slice(0, -1)))
+              }
+            }}
+            onBlur={() => commit(draft)}
+            className="h-7 min-w-32 flex-1 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          />
+        )}
+      </div>
+      <p className={cn("text-xs tabular-nums", blocked || stored.length > KEYWORD_MAX ? "font-medium text-warning-text" : "text-muted-foreground")}>
+        {blocked ? `That doesn’t fit. Keywords share ${KEYWORD_MAX} characters.` : `${stored.length} / ${KEYWORD_MAX}`}
+      </p>
+    </div>
+  )
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // SEO
 // ---------------------------------------------------------------------------------------------------------------
@@ -354,7 +486,11 @@ export function SeoTab({
   const norm = (value: string | null | undefined) => (value ?? "").trim().toLowerCase()
   const dupTitle = seoTitle.trim() ? others.find((o) => norm(o.seo_title || o.title) === norm(seoTitle)) : null
   const dupDescription = seoDescription.trim() ? others.find((o) => norm(o.seo_description) === norm(seoDescription)) : null
-  const owner = post.focus_keyword?.trim() ? others.find((o) => norm(o.focus_keyword) === norm(post.focus_keyword)) : null
+  const keywords = splitKeywords(post.focus_keyword)
+  const clashes = keywords.flatMap((keyword) => {
+    const taken = others.find((other) => splitKeywords(other.focus_keyword).some((theirs) => norm(theirs) === norm(keyword)))
+    return taken ? [{ keyword, title: taken.title || taken.slug }] : []
+  })
   const easnerCount = (final.text.match(/easner/gi) ?? []).length
 
   return (
@@ -373,11 +509,13 @@ export function SeoTab({
         ) : null}
       </Section>
 
-      <Section title="Focus keyword" hint="The phrase this post should rank for.">
-        <Input aria-label="Focus keyword" value={post.focus_keyword ?? ""} disabled={readOnly} onChange={(event) => patchSoon({ focus_keyword: event.target.value || null })} />
-        {owner ? (
-          <p className="text-xs font-medium text-warning-text">Already targeted by “{owner.title || owner.slug}”. Posts that share a keyword compete.</p>
-        ) : null}
+      <Section title="Focus keywords" hint="Type a phrase, then comma or Enter. Click the × to remove one. They share 120 characters.">
+        <FocusKeywords value={post.focus_keyword} disabled={readOnly} onChange={(focus_keyword) => patchSoon({ focus_keyword })} />
+        {clashes.map((clash) => (
+          <p key={clash.keyword} className="text-xs font-medium text-warning-text">
+            “{clash.keyword}” is already targeted by “{clash.title}”. Posts that share a keyword compete.
+          </p>
+        ))}
       </Section>
 
       <Section title="Meta title" hint={`Leave blank to use the post title. The site adds “ – Easner”${final.absolute ? " (not added: your title already says Easner)" : ""}.`}>

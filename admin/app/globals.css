@@ -97,6 +97,8 @@
   font-size: 17px;
   line-height: 1.7;
   color: var(--foreground);
+  /* Contain the first block's margin so a table's room for its toolbar stays inside the canvas. */
+  display: flow-root;
 }
 .editor-prose > * + * {
   margin-top: 1rem;
@@ -182,6 +184,10 @@
   border: 0;
   border-top: 1px solid var(--border);
   margin: 2rem 0;
+}
+.editor-prose > table {
+  /* Room for the row and column toolbar, which sits just above the table. */
+  margin-top: 2.75rem;
 }
 .editor-prose table {
   border-collapse: collapse;

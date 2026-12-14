@@ -28,6 +28,7 @@ import { buildExtensions } from "@/components/editor/extensions"
 import { PublishDialog } from "@/components/editor/publish-dialog"
 import { PostTab, SeoTab, SocialTab } from "@/components/editor/settings-tabs"
 import { SlashCommand } from "@/components/editor/slash-menu"
+import { TableMenu } from "@/components/editor/table-menu"
 import { TopBar, type TopBarAction } from "@/components/editor/top-bar"
 import type {
   CommentRow,
@@ -863,6 +864,7 @@ export function PostEditor({
                   />
                 ) : null}
               </div>
+              <div>{editor ? <TableMenu editor={editor} containerRef={canvasRef} /> : null}</div>
               <EditorContent editor={editor} />
             </div>
             <span className="sr-only">{summary ? "Has a summary" : "No summary yet"}</span>
