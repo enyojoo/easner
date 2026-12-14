@@ -45,7 +45,7 @@ export const comparePages: ComparePage[] = [
     easnerName: "Easner Connect",
     easnerHref: "/connect",
     metadata: {
-      title: "Easner Connect vs Stripe Connect | Platform Payouts",
+      title: "Easner Connect vs Stripe Connect | Paying People on a Platform",
       description:
         "Easner Connect and Stripe Connect compared for platforms that pay people: what the person needs, tax forms, countries, and timing. Sourced and dated.",
       keywords: [
@@ -149,7 +149,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Paying suppliers and staff abroad",
-        easner: "Bank accounts, mobile money, and stablecoin wallets in 80+ countries.",
+        easner: "Bank accounts and mobile money in 80+ countries.",
         other: "Wise says you can choose from 70+ countries to pay overseas staff or suppliers.",
         sourceUrl: "https://wise.com/us/send-money/international-business-payments",
         easnerHref: "/answers/business",
@@ -177,7 +177,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Sending fees",
-        easner: "The rate and fees are shown before you confirm. Plan fees are on Pricing.",
+        easner: "The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. Plan fees are on Pricing. No exchange-rate markup. The fees on the Pricing page are the whole cost.",
         other: "Wise says fees vary by currency and start from 0.23%.",
         sourceUrl: "https://wise.com/us/pricing/business",
         easnerHref: "/pricing",
@@ -185,7 +185,7 @@ export const comparePages: ComparePage[] = [
     ],
     chooseEasner: [
       "You want invoices, Checkout, Terminal, QR Pay, payouts, Payroll, and Connect in one account and one ledger.",
-      "You pay suppliers by mobile money or to stablecoin wallets as well as to bank accounts.",
+      "You pay suppliers by mobile money as well as to bank accounts.",
       "You need USD and EUR account details and a dashboard built for a team, with approvals on higher plans.",
     ],
     faq: [
@@ -204,7 +204,7 @@ export const comparePages: ComparePage[] = [
     easnerName: "Easner Connect",
     easnerHref: "/connect",
     metadata: {
-      title: "Easner Connect vs PayPal Payouts | Platform Payouts",
+      title: "Easner Connect vs PayPal Payouts | Paying People on a Platform",
       description:
         "Easner Connect and PayPal Payouts compared for platforms paying people in other countries: recipient account, tax forms, and reach. Sourced and dated.",
       keywords: [
@@ -277,7 +277,7 @@ export const comparePages: ComparePage[] = [
     easnerName: "Easner Connect",
     easnerHref: "/connect",
     metadata: {
-      title: "Easner Connect vs Tipalti | Platform Payouts",
+      title: "Easner Connect vs Tipalti | Paying People on a Platform",
       description:
         "Easner Connect and Tipalti compared for platforms that pay many people: what the person needs, countries, tax forms, access and pricing. Sourced and dated.",
       keywords: [
@@ -358,7 +358,7 @@ export const comparePages: ComparePage[] = [
     easnerName: "Easner Connect",
     easnerHref: "/connect",
     metadata: {
-      title: "Easner Connect vs Trolley | Platform Payouts",
+      title: "Easner Connect vs Trolley | Paying People on a Platform",
       description:
         "Easner Connect and Trolley compared for marketplaces that pay many people: what the person needs, countries, tax forms, access and pricing. Sourced and dated.",
       keywords: [
@@ -534,7 +534,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Paying suppliers",
-        easner: "Bank accounts, mobile money, and stablecoin wallets in 80+ countries. The rate and fees are shown before you confirm.",
+        easner: "Bank accounts and mobile money in 80+ countries. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. No exchange-rate markup. The fees on the Pricing page are the whole cost.",
         other: "Sending from the balance to another country costs up to 1% plus up to 4 USD.",
         sourceUrl: "https://www.payoneer.com/pricing/",
         easnerHref: "/answers/business",
@@ -552,7 +552,7 @@ export const comparePages: ComparePage[] = [
         sourceUrl: "https://www.payoneer.com/pricing/",
       },
     ],
-    chooseEasner: ["You collect with invoices, Payment Links, Checkout, Terminal, and QR Pay and want them on one ledger.", "You pay suppliers by mobile money or to stablecoin wallets as well as to bank accounts.", "You want a $0-a-month plan with team access and payroll on higher plans."],
+    chooseEasner: ["You collect with invoices, Payment Links, Checkout, Terminal, and QR Pay and want them on one ledger.", "You pay suppliers by mobile money as well as to bank accounts.", "You want a $0-a-month plan with team access and payroll on higher plans."],
     faq: [
       {
         question: "Is Easner Business an alternative to Payoneer?",
@@ -596,7 +596,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Payment methods",
-        easner: "Card, bank payment methods, and digital wallets, with stablecoin where enabled.",
+        easner: "Card, bank payment methods, Apple Pay and Google Pay.",
         other: "Paddle lists 18 methods, including cards, Apple Pay, Google Pay, PayPal, Alipay, Pix, and UPI, and shows the ones that fit each customer.",
         sourceUrl: "https://developer.paddle.com/concepts/payment-methods/",
       },
@@ -665,7 +665,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Adding money",
-        easner: "Card, Apple Pay, Google Pay, ACH, bank transfer, or stablecoin deposit where enabled.",
+        easner: "Card, Apple Pay, Google Pay, ACH, bank transfer, or stablecoin deposit on supported networks.",
         other: "Bank transfer (ACH direct debit and wire), debit or credit card, Apple Pay, and Google Pay.",
         sourceUrl: "https://wise.com/us/pricing",
       },
@@ -750,7 +750,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Pricing",
-        easner: "Terms depend on the model, corridors, and volume. Ease Gold includes White-label pricing in the contract.",
+        easner: "Terms depend on the model, corridors, and volume. White-label has its own pricing. Talk to us.",
         other: "No partner price list is published on the Platform page, which points to Wise's sales team.",
         sourceUrl: "https://www.wise.com/platform/contact",
         easnerHref: "/pricing",
@@ -787,7 +787,7 @@ export const comparePages: ComparePage[] = [
     },
     h1: "Easner Business vs Airwallex",
     answer:
-      "Easner Business gives a company USD and EUR account details, ways to collect from customers, and payouts to 80+ countries, including mobile money and stablecoin wallets. Airwallex says it offers local accounts in 20+ currencies and sends to 200+ countries by SWIFT.",
+      "Easner Business gives a company USD and EUR account details, ways to collect from customers, and payouts to 80+ countries, including mobile money. Airwallex says it offers local accounts in 20+ currencies and sends to 200+ countries by SWIFT.",
     lastChecked: CHECKED,
     rows: [
       {
@@ -806,7 +806,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Paying abroad",
-        easner: "Bank accounts, mobile money, and stablecoin wallets in 80+ countries. The rate and fees are shown before you confirm.",
+        easner: "Bank accounts and mobile money in 80+ countries. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. No exchange-rate markup. The fees on the Pricing page are the whole cost.",
         other: "Local transfers to 120+ countries and SWIFT to 200+. SWIFT costs $15–$25 per transfer, and the FX markup is 0.5% above interbank rates for major currencies and 1% for others.",
         sourceUrl: "https://www.airwallex.com/us/pricing",
         easnerHref: "/answers/business",
@@ -836,7 +836,7 @@ export const comparePages: ComparePage[] = [
         sourceUrl: "https://www.airwallex.com/en-us/business-account",
       },
     ],
-    chooseEasner: ["You collect with invoices, Payment Links, Checkout, Terminal, and QR Pay and want them on one ledger.", "You pay suppliers by mobile money or to stablecoin wallets as well as to bank accounts.", "Your company is registered in a country outside Airwallex's list, and Easner can verify it."],
+    chooseEasner: ["You collect with invoices, Payment Links, Checkout, Terminal, and QR Pay and want them on one ledger.", "You pay suppliers by mobile money as well as to bank accounts.", "Your company is registered in a country outside Airwallex's list, and Easner can verify it."],
     faq: [
       {
         question: "Is Easner Business an alternative to Airwallex?",
@@ -941,7 +941,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "How customers pay",
-        easner: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin where enabled, from one hosted invoice page.",
+        easner: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin on supported networks, from one hosted invoice page.",
         other: "Credit card, debit card, Apple Pay, Google Pay, and ACH bank transfer, with ACH available only in the US.",
         sourceUrl: "https://www.freshbooks.com/hub/payments/freshbooks-payments",
       },
@@ -967,7 +967,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "International customers",
-        easner: "Built for customers in the US and abroad, with bank pay-in and stablecoin where enabled.",
+        easner: "Built for customers in the US and abroad, with bank pay-in and stablecoin on supported networks.",
         other: "FreshBooks says it can present invoices in local currencies in 195+ countries. Its payments account is in USD or CAD.",
         sourceUrl: "https://www.freshbooks.com/hub/payments/accept-international-payments",
       },
@@ -1015,13 +1015,13 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "One-time or recurring",
-        easner: "Both, with an optional free trial and a renewal disclosure before customers pay.",
+        easner: "Both, with an optional free trial and automatic renewals.",
         other: "One-time or recurring where available. ACH is not available on subscription links.",
         sourceUrl: "https://squareup.com/help/us/en/article/8364-customize-square-payment-links",
       },
       {
         dimension: "Payment methods",
-        easner: "Card, Apple Pay or Google Pay, a US bank account, or stablecoin where enabled.",
+        easner: "Card, Apple Pay or Google Pay, a US bank account, or stablecoin on supported networks.",
         other: "Apple Pay, Google Pay, Cash App Pay, Afterpay, and credit or debit cards. ACH is available to eligible US sellers on one-time links.",
         sourceUrl: "https://squareup.com/us/en/payment-links",
       },
@@ -1046,7 +1046,7 @@ export const comparePages: ComparePage[] = [
         sourceUrl: "https://squareup.com/help/us/en/article/3807-deposit-options-with-square",
       },
     ],
-    chooseEasner: ["Your business is outside the eight countries where Square accepts cards.", "You want links to settle next to invoices, payouts, and payroll on one ledger.", "You want customers to be able to pay with stablecoin where enabled."],
+    chooseEasner: ["Your business is outside the eight countries where Square accepts cards.", "You want links to settle next to invoices, payouts, and payroll on one ledger.", "You want customers to be able to pay with stablecoin on supported networks."],
     faq: [
       {
         question: "Is Easner Payment Links an alternative to Square Payment Links?",
@@ -1071,7 +1071,7 @@ export const comparePages: ComparePage[] = [
     },
     h1: "Easner stablecoin payments vs BVNK",
     answer:
-      "Easner settles cross-border payments on stablecoin rails behind regular dollar and euro balances, so customers need no crypto wallet. BVNK describes itself as stablecoin infrastructure for builders, with products to send, receive, store, convert, and spend, and states a minimum customer size.",
+      "Easner settles cross-border payments on stablecoin rails behind regular dollar and euro balances, so customers see dollars and euros, not crypto. BVNK describes itself as stablecoin infrastructure for builders, with products to send, receive, store, convert, and spend, and states a minimum customer size.",
     lastChecked: CHECKED,
     rows: [
       {
@@ -1089,13 +1089,13 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Stablecoins",
-        easner: "USDC, USDT, and EURC on supported networks, where enabled.",
+        easner: "USDC, USDT, and EURC on supported networks.",
         other: "BVNK lists USDT, USDC, EURC, and others. Availability depends on the customer's jurisdiction.",
         sourceUrl: "https://docs.bvnk.com/bvnk/references/currencies/",
       },
       {
         dimension: "What customers see",
-        easner: "Ordinary balances. No crypto wallet is required, and wallet send and receive are optional.",
+        easner: "Ordinary balances.",
         other: "Accounts that hold fiat and stablecoins, with virtual accounts in USD, EUR, and GBP.",
         sourceUrl: "https://www.bvnk.com",
       },

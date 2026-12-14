@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { CONTACT_PATH } from "../constants"
+import { BUSINESS_SIGNUP_URL, CONTACT_PATH } from "../constants"
 
 export const developersDefinition: AnswerDefinition = {
   term: "Easner API",
@@ -12,7 +12,7 @@ export const developersDefinition: AnswerDefinition = {
       definition: "Talk to the Easner team. API credentials and sandbox access come with commercial onboarding.",
     },
     {
-      term: "Do customers need a wallet?",
+      term: "Do customers need to understand stablecoins?",
       definition: "No. Settlement runs on stablecoin rails behind the API. Customers see balances and payments in regular currencies.",
     },
   ],
@@ -45,12 +45,12 @@ export const developersContent: ProductPageContent = {
   keyFacts: [
     { label: "What it is", value: "The Banking API: verify customers, open multi-currency accounts, and send payouts" },
     { label: "Access", value: "Credentials and sandbox come with commercial onboarding" },
-    { label: "Crypto wallet needed", value: "No. Customers see regular currencies" },
+    { label: "What customers see", value: "Regular currencies" },
     { label: "Reference", value: "API reference", href: "https://docs.easner.com/" },
     { label: "Not the same as", value: "Connect or White-label" },
     { label: "Pricing", value: "Agreed in a contract", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   hero: {
     h1: "Build international payments into your product",
     subhead:
@@ -59,6 +59,7 @@ export const developersContent: ProductPageContent = {
     altText: "The Easner developer Workbench creating a payout through the API",
     ctas: [
       { label: "Talk to our team", href: CONTACT_PATH, analyticsLocation: "developers_hero_contact" },
+      { label: "Open an account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "developers_hero_signup" },
       { label: "White-label Model", href: "/white-label", analyticsLocation: "developers_hero_partners" },
     ],
   },
@@ -103,7 +104,7 @@ export const developersContent: ProductPageContent = {
     {
       title: "Payouts and FX",
       description:
-        "Quote cross-border payouts before you confirm – global and regional corridors with clear rates and status.",
+        "Create cross-border payouts through one API, across global and regional corridors, with clear status.",
       visualSlot: "mkt-ui-api-payouts",
       altText: "Easner API payout quote response",
     },
@@ -216,7 +217,7 @@ export const developersContent: ProductPageContent = {
         "Every webhook payload is signed, so your backend can verify it came from Easner before acting on it.",
     },
     {
-      question: "Do my customers need a crypto wallet?",
+      question: "Do my customers need to understand stablecoins?",
       answer:
         "No. Settlement runs on stablecoin rails behind the API; your customers see balances and payments in regular currencies.",
     },
@@ -224,7 +225,7 @@ export const developersContent: ProductPageContent = {
       question: "How is the API priced?",
       links: [{ label: "Contact sales", href: "/contact" }],
       answer:
-        "Pricing depends on the use case and volume. Ease Gold is the contract plan that includes Banking API pricing.",
+        "Pricing depends on the use case and volume, and is agreed separately. Talk to us.",
     },
     {
       question: "Is there an embedded payout API?",

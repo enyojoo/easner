@@ -33,7 +33,7 @@ export const homeDefinition: AnswerDefinition = {
 export const homeMetadata = {
   title: "Easner | Stablecoin-Native Banking & Payment Infrastructure",
   description:
-    "Stablecoin-native banking and payment infrastructure for individuals and businesses. Get paid, hold dollars, and pay people in 80+ countries.",
+    "Stablecoin-native banking for businesses that pay people abroad, and payments for apps that pay their users. Get paid, hold dollars, and pay in 80+ countries.",
   keywords: [
     "stablecoin-native banking infrastructure",
     "personal banking app",
@@ -85,7 +85,7 @@ export const whyEasnerPillars: CardItem[] = [
   {
     title: "Dollars or stablecoins",
     description:
-      "Receive USDC, USDT and EURC alongside your currency balances, and send to wallets or local accounts.",
+      "Receive USDC, USDT and EURC alongside your currency balances, and pay out to local bank accounts and mobile money.",
     icon: "pillar-stablecoin",
   },
 ]
@@ -193,7 +193,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "How do I get paid from abroad?",
     answer:
-      "Share the USD or EUR account details in your name – or GBP where supported – and payments land in your balance. You can also receive stablecoins to a deposit address where enabled, and businesses can collect with invoices, Checkout and Payment Links.",
+      "Share the USD or EUR account details in your name – or GBP where supported – and payments land in your balance. You can also receive USDC, USDT or EURC to a deposit address on supported networks, and businesses can collect with invoices, Checkout and Payment Links.",
     links: [
       { label: "Receive with Personal Banking", href: "/personal" },
       { label: "Invoice international customers", href: "/invoicing" },
@@ -202,13 +202,13 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Where can I send money, and how long does it take?",
     answer:
-      "To bank accounts and mobile money in 80+ countries across Africa, Latin America, Asia, the Middle East and Europe. Transfers typically arrive in minutes to hours, same-day where supported, and the fee, the rate and what your recipient gets are shown before you confirm.",
+      "To bank accounts and mobile money in 80+ countries across Africa, Latin America, Asia, the Middle East and Europe. Transfers typically arrive in minutes to hours, same-day where supported. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.",
     links: [{ label: "Check eligibility and restrictions", href: "/compliance" }],
   },
   {
-    question: "Do I need to understand crypto to use Easner?",
+    question: "Do I need to understand stablecoins to use Easner?",
     answer:
-      "No. You see ordinary balances. Settlement uses USDC, USDT, and EURC where enabled. No crypto wallet is required. Wallet send and receive are optional.",
+      "No. You see dollars, euros and normal accounts. Stablecoins do the moving underneath, using USDC, USDT, and EURC on supported networks.",
     links: [{ label: "How stablecoin payments work", href: "/stablecoin" }],
   },
   {

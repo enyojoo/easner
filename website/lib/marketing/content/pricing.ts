@@ -78,9 +78,14 @@ export const pricingFaq: FaqItem[] = [
     answer: plusAndProFaqAnswer,
   },
   {
+    question: "What does a transfer cost?",
+    answer:
+      "A $1,000 transfer costs a $10 transfer fee on Ease, $5 on Ease Plus and $3.50 on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee: see the plan prices above. No exchange-rate markup. The fees on this page are the whole cost.",
+  },
+  {
     question: "How do I choose Ease Gold?",
     answer:
-      "Ease Gold is agreed in a contract. Talk to us from the pricing page. Opening an account does not pre-select Ease Plus, Ease Pro, or Ease Gold.",
+      "Ease Gold is Easner's contracted business plan, for companies that need their own terms. It has everything in Ease Pro, with team, payments, invoicing, payroll and pricing agreed with you in a contract, and you get a named account manager. Talk to us from the pricing page. Opening an account does not pre-select Ease Plus, Ease Pro, or Ease Gold.",
     links: [{ label: "Contact", href: "/contact" }],
   },
   {
@@ -107,6 +112,43 @@ export const pricingFaq: FaqItem[] = [
       "Yes. The Ease Plus subscription ($4.79 a month, billed yearly at $57.48 a year, or $5.99 a month) is covered by an Ease Plus account or above — a free Ease account does not cover it. Ease and Ease Plus for personal banking are chosen in the Easner app.",
     links: [{ label: "Personal Banking", href: "/personal" }],
   },
+]
+
+export const easeGoldIncludes: { label: string; text: string }[] = [
+  { label: "Accounts", text: "USD, EUR and GBP balances with your own account details and stablecoin balances." },
+  { label: "Adding money", text: "Bank transfer, card, local bank, mobile money or stablecoin." },
+  { label: "Sending money", text: "To bank accounts, mobile money and stablecoin addresses." },
+  { label: "Payroll", text: "Unlimited people, with separate preparer and approver." },
+  {
+    label: "Getting paid",
+    text: "Invoices, payment links and Terminal for in-person payments, with volumes set in the contract.",
+  },
+  { label: "Team", text: "Unlimited users, with roles, approvals and limits." },
+  { label: "API keys and webhooks", text: "Included, as on every Business plan." },
+  {
+    label: "Checkout (optional)",
+    text: "Card and bank payments on your own website or app, with the money landing on your Easner balance.",
+  },
+  {
+    label: "Easner Connect (optional)",
+    text: "Pay the people who earn on your platform into their own verified Easner accounts, in US dollars, from your balance. Limits are agreed in the contract.",
+  },
+  { label: "Support", text: "A named account manager." },
+  {
+    label: "Pricing",
+    text: "Agreed in your contract. The plan fee is fixed monthly with no minimum, and fees don't go up during the 12-month initial term, except provider cost changes passed through at cost.",
+  },
+]
+
+export const planFit: { label: string; text: string }[] = [
+  { label: "A business that needs its own terms", text: "Ease Gold, or Ease Pro with custom terms." },
+  {
+    label: "A self-serve business on Ease, Ease Plus or Ease Pro",
+    text: "Sign up online at the published prices.",
+  },
+  { label: "A company that moves only its own money and wants the API", text: "Ease Gold." },
+  { label: "A platform that gives its users accounts", text: "Separate API pricing, through sales." },
+  { label: "A White-label operator", text: "Separate White-label pricing." },
 ]
 
 export const pricingHero = {
@@ -207,11 +249,11 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "ease_gold",
     name: GOLD_PUBLIC.name,
-    sentence: "A contracted plan for a business that needs its own terms.",
+    sentence: "Ease Gold is Easner's contracted business plan, for companies that need their own terms. It has everything in Ease Pro, with team, payments, invoicing, payroll and pricing agreed with you in a contract, and you get a named account manager.",
     features: [
       "Everything in Ease Pro",
-      "Including Banking API, Connect, Checkout, and White-label",
-      "Higher limits for API and webhooks",
+      "Checkout and Easner Connect available as options, agreed in your contract",
+      "API keys and webhooks included, as on every Business plan",
     ],
     cta: {
       label: "Book a call",

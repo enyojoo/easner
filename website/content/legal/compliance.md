@@ -37,6 +37,7 @@ Access to **global banking** – including identity verification, virtual accoun
 - You must be **18 or older** and truthfully represent your country of residence or business registration.
 - All users and transactions are screened against applicable **sanctions and watchlists** (including OFAC, UN, EU, and UK). A match may block onboarding or payments regardless of country.
 - Partners may require **Enhanced Due Diligence** for higher-risk profiles or jurisdictions.
+- Some account services may not be available in every US state yet. Contact support if you are unsure.
 
 ### Easner Business Banking – hard-blocked jurisdictions
 
@@ -191,7 +192,7 @@ Easner’s AML framework includes:
 - **Customer Due Diligence (CDD)** – KYC/KYB before regulated services are used
 - **Enhanced Due Diligence (EDD)** – for PEPs, high-risk geographies, unusual activity, or complex structures
 - **Sanctions screening** – of customers, beneficiaries, and transactions
-- **Transaction monitoring** – across fiat, stablecoin, wallet, payroll, and card-acceptance activity where enabled
+- **Transaction monitoring** – across fiat, stablecoin, wallet, payroll, and card-acceptance activity where supported
 - **Suspicious activity reporting** – to relevant authorities when required
 - **Recordkeeping** – typically **5 to 7 years** after account closure or last activity, or longer where mandated
 - **Training and governance** – for personnel with compliance responsibilities, in coordination with licensed partners
@@ -216,11 +217,11 @@ Access depends on successful verification, your jurisdiction, and which **produc
 
 | Product | What it covers | Typical requirement |
 |---------|----------------|---------------------|
-| **Global banking** | USD and other core accounts, send and receive, regional corridors where enabled, stablecoin receive/send where enabled | Approved account verification (individual or business) |
+| **Global banking** | USD and other core accounts, send and receive, regional corridors where supported, stablecoin receive/send where supported | Approved account verification (individual or business) |
 | **More accounts** | Additional currency accounts (for example EUR, GBP) where offered | Account verification; extra steps where required |
 | **Online payments (Business)** | Card acceptance on invoices; settlement to Easner balance when enabled | Business verification; merchant onboarding for card acceptance |
 | **Cards** | Spend from balance in store or online | Not generally available today; separate approval when launched |
-| **Wallet and stablecoin** | Deposit addresses, wallet-initiated sends where enabled | Account verification; Turnkey-backed signing (see Terms) |
+| **Wallet and stablecoin** | Deposit addresses, wallet-initiated sends where supported | Account verification; Turnkey-backed signing (see Terms) |
 
 Cross-border and local pay-in/pay-out corridors may be offered to eligible users with approved verification. Corridors are a capability under **global banking**, not a separate regional banking account product, unless we expressly launch one.
 

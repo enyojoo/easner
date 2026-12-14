@@ -15,7 +15,7 @@ export default function ConnectPage() {
             name: "Easner Connect",
             description: connectContent.metadata.description,
             path: "/connect",
-            serviceType: "Platform payouts to people with Easner accounts",
+            serviceType: "Paying people on a platform into their own Easner accounts",
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

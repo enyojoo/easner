@@ -25,7 +25,7 @@ function PayoutCard({ guide }: { guide: CorridorGuide }) {
         </span>
       </PField>
       <div className="mt-4">
-        <FieldLabel aside={<RateChip>Rate and fees shown before you confirm</RateChip>}>They receive</FieldLabel>
+        <FieldLabel aside={<RateChip>No exchange-rate markup</RateChip>}>They receive</FieldLabel>
         <PField className="min-h-[72px] border-input/80 text-[40px] font-bold tracking-[-0.02em]">{currency}</PField>
       </div>
       <DetailRows

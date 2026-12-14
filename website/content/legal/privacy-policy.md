@@ -11,7 +11,7 @@ This Privacy Policy explains how **Easner Group, Inc.** (“**Easner**,” “**
 - www.easner.com
 - **Easner Personal Banking** (via our mobile app)
 - **Easner Business Banking** (via our web dashboard)
-- Public invoice and payment experiences we host for business users (including card checkout where enabled)
+- Public invoice and payment experiences we host for business users (including card checkout where supported)
 - **Easner Checkout** (hosted checkout, payment links, embed, customer portal, and subscriptions) for merchants and payers
 - **Express deposits** (Add money in the app and Business, and hosted or embed checkout for Platform merchants)
 - **Membership and plan billing** (Ease and paid plans for Personal and Business)
@@ -105,7 +105,7 @@ We may share information:
 
 ## 5. Service Providers and Partners
 
-We engage **licensed financial and payments partners** and **infrastructure providers** who process data on our behalf or under their own regulatory obligations, including providers of hosted KYC/KYB, virtual accounts, fiat pay-in and pay-out, money transmission, corridor disbursement, card acceptance, wallet signing, and cross-chain routing where enabled.
+We engage **licensed financial and payments partners** and **infrastructure providers** who process data on our behalf or under their own regulatory obligations, including providers of hosted KYC/KYB, virtual accounts, fiat pay-in and pay-out, money transmission, corridor disbursement, card acceptance, wallet signing, and cross-chain routing where supported.
 
 When you complete hosted verification or enable a regulated feature, a partner (and any identity vendor they use) may process documents and share results with Easner. **Partner terms and privacy notices** are presented during onboarding or in the payment flow. Partners may retain data as required by their regulatory duties.
 
@@ -117,7 +117,7 @@ When you complete hosted verification or enable a regulated feature, a partner (
 - **Card acceptance and payment processing** – a **payment partner** processes card, Apple Pay, Google Pay, and ACH for Express deposits, invoice online payments, Easner Checkout, and Easner membership billing; card details go to the payment partner; Easner does not see or store full primary account numbers
 - **Identity and business verification technology** – hosted KYC/KYB vendors used in verification flows
 - **Wallet and transaction signing** – **Turnkey Global Inc. (Turnkey)** provides key management, deposit addresses, and transaction signing for wallet features (self-custody model – see Section 12)
-- **Cross-chain routing** – bridging or routing providers for certain wallet sends where enabled
+- **Cross-chain routing** – bridging or routing providers for certain wallet sends where supported
 
 ### Technology and support service providers
 
@@ -206,7 +206,7 @@ The Services are not directed to anyone under **18**. We do not knowingly collec
 
 ## 12. Digital Assets
 
-Where enabled, we may provision stablecoin capabilities such as **USDC** and **EURC** on supported networks.
+Where supported, we may provision stablecoin capabilities such as **USDC** and **EURC** on supported networks.
 
 Wallet addresses, memos or tags, and transaction hashes may be **publicly visible on blockchain networks**. Easner and our partners do not control public blockchains.
 

@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL } from "../constants"
+import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
 
 export const paymentLinksDefinition: AnswerDefinition = {
   term: "Easner Payment Links",
@@ -13,7 +13,7 @@ export const paymentLinksDefinition: AnswerDefinition = {
     },
     {
       term: "How customers pay",
-      definition: "Card, Apple Pay or Google Pay, a US bank account, or stablecoins where enabled.",
+      definition: "Card, Apple Pay or Google Pay, a US bank account, or stablecoins to a deposit address.",
     },
   ],
 }
@@ -43,17 +43,17 @@ export const paymentLinksContent: ProductPageContent = {
   },
   keyFacts: [
     { label: "Website or code needed", value: "No" },
-    { label: "Payment methods", value: "Card, Apple Pay or Google Pay, a US bank account, or stablecoin where enabled" },
+    { label: "Payment methods", value: "Card, Apple Pay or Google Pay, a US bank account, or stablecoin to a deposit address" },
     { label: "Billing", value: "One-time or recurring" },
     { label: "Settles to", value: "Your Easner Business account" },
     { label: "Have a website?", value: "Use Checkout", href: "/checkout" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
   integrationSteps: [
     { title: "Open Easner Business", description: "Payment Links run on an eligible Easner Business account." },
-    { title: "Create a link", description: "Create a one-time or recurring payment page, with an optional free trial and a renewal disclosure before customers pay." },
+    { title: "Create a link", description: "Create a one-time or recurring payment page, with an optional free trial and automatic renewals." },
     { title: "Share it", description: "Send the link by email, chat, or social media. Payments settle into your Easner Business account." },
   ],
   hero: {
@@ -62,6 +62,7 @@ export const paymentLinksContent: ProductPageContent = {
       "Create a payment page and share it by email, message, or social media. Collect one-time or recurring payments through Easner Business, without a website or code, on stablecoin infrastructure.",
     visualSlot: "mkt-hero-paylinks-01",
     altText: "Easner Payment Links hosted pay page",
+    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Create a payment link", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "paylinks_hero" },
       { label: "See how it works", href: "#features", analyticsLocation: "paylinks_hero_features" },
@@ -72,7 +73,7 @@ export const paymentLinksContent: ProductPageContent = {
     {
       title: "One-time or recurring",
       description:
-        "Charge once, or set a billing interval with an optional free trial – customers see a clear renewal disclosure before they pay.",
+        "Charge once, or set a billing interval with an optional free trial. Easner handles the renewals.",
       visualSlot: "mkt-ui-paylinks-create",
       altText: "Easner Payment Links create link dialog",
     },
@@ -143,7 +144,7 @@ export const paymentLinksContent: ProductPageContent = {
     {
       question: "Can a payment link recur?",
       answer:
-        "Yes. Set a billing interval and an optional free trial – customers see a renewal disclosure before they pay.",
+        "Yes. Set a billing interval and an optional free trial, and Easner handles the renewals.",
     },
     {
       question: "How do Payment Link payouts work?",
@@ -153,7 +154,7 @@ export const paymentLinksContent: ProductPageContent = {
     {
       question: "How can customers pay a link?",
       answer:
-        "By card, Apple Pay or Google Pay, by US bank account, or with stablecoins where enabled.",
+        "By card, Apple Pay or Google Pay, by US bank account, or with stablecoins to a deposit address.",
     },
     {
       question: "Can I limit or close a link?",
@@ -163,12 +164,12 @@ export const paymentLinksContent: ProductPageContent = {
     {
       question: "How do I get paid with a link?",
       answer:
-        "Create a Payment Link in Easner Business and share it. No website or code is required. Customers pay by card, Apple Pay or Google Pay, a US bank account, or stablecoins where enabled. Payments settle into the Easner Business account.",
+        "Create a Payment Link in Easner Business and share it. No website or code is required. Customers pay by card, Apple Pay or Google Pay, a US bank account, or stablecoins to a deposit address. Payments settle into the Easner Business account.",
     },
     {
       question: "Can I charge a subscription without a website?",
       answer:
-        "Yes. A Payment Link can be recurring, with an optional free trial and a renewal disclosure before the customer pays. Use Checkout when the payment should sit on your own website.",
+        "Yes. A Payment Link can be recurring, with an optional free trial and automatic renewals. Use Checkout when the payment should sit on your own website.",
       links: [{ label: "Checkout", href: "/checkout" }],
     },
     {

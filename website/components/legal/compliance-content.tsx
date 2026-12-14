@@ -50,6 +50,7 @@ export function CompliancePolicyPage() {
           <li>You must be <strong>18 or older</strong> and truthfully represent your country of residence or business registration.</li>
           <li>All users and transactions are screened against applicable <strong>sanctions and watchlists</strong> (including OFAC, UN, EU, and UK). A match may block onboarding or payments regardless of country.</li>
           <li>Partners may require <strong>Enhanced Due Diligence</strong> for higher-risk profiles or jurisdictions.</li>
+          <li>Some account services may not be available in every US state yet. Contact support if you are unsure.</li>
         </ul>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Easner Business Banking – hard-blocked jurisdictions</h3>
         <p className="text-web-body leading-relaxed mb-4">
@@ -654,7 +655,7 @@ export function CompliancePolicyPage() {
           <li><strong>Customer Due Diligence (CDD)</strong> – KYC/KYB before regulated services are used</li>
           <li><strong>Enhanced Due Diligence (EDD)</strong> – for PEPs, high-risk geographies, unusual activity, or complex structures</li>
           <li><strong>Sanctions screening</strong> – of customers, beneficiaries, and transactions</li>
-          <li><strong>Transaction monitoring</strong> – across fiat, stablecoin, wallet, payroll, and card-acceptance activity where enabled</li>
+          <li><strong>Transaction monitoring</strong> – across fiat, stablecoin, wallet, payroll, and card-acceptance activity where supported</li>
           <li><strong>Suspicious activity reporting</strong> – to relevant authorities when required</li>
           <li><strong>Recordkeeping</strong> – typically <strong>5 to 7 years</strong> after account closure or last activity, or longer where mandated</li>
           <li><strong>Training and governance</strong> – for personnel with compliance responsibilities, in coordination with licensed partners</li>
@@ -701,7 +702,7 @@ export function CompliancePolicyPage() {
                   <strong>Global banking</strong>
                 </td>
                 <td className="px-4 py-3 align-top">
-                  USD and other core accounts, send and receive, regional corridors where enabled, stablecoin receive/send where enabled
+                  USD and other core accounts, send and receive, regional corridors where supported, stablecoin receive/send where supported
                 </td>
                 <td className="px-4 py-3 align-top">
                   Approved account verification (individual or business)
@@ -745,7 +746,7 @@ export function CompliancePolicyPage() {
                   <strong>Wallet and stablecoin</strong>
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Deposit addresses, wallet-initiated sends where enabled
+                  Deposit addresses, wallet-initiated sends where supported
                 </td>
                 <td className="px-4 py-3 align-top">
                   Account verification; Turnkey-backed signing (see Terms)

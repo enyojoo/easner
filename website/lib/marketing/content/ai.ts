@@ -167,7 +167,7 @@ export const aiSections: AiAnswerSection[] = [
       name: "How to get paid with an Easner Payment Link",
       steps: [
         { name: "Open Easner Business", text: "Payment Links run on an eligible Easner Business account." },
-        { name: "Create a link", text: "Create a one-time or recurring payment page, with an optional free trial and a renewal disclosure before customers pay." },
+        { name: "Create a link", text: "Create a one-time or recurring payment page, with an optional free trial and automatic renewals." },
         { name: "Share it", text: "Send the link by email, chat, or social media. Payments settle into your Easner Business account." },
       ],
     },
@@ -184,7 +184,7 @@ export const aiSections: AiAnswerSection[] = [
         { name: "Share the page", text: "Send the hosted invoice page so your customer can pay or download a PDF." },
         {
           name: "Get paid",
-          text: "Customers pay by card, Apple Pay or Google Pay, bank transfer, or stablecoins where enabled. Every payment lands in the same Easner Business ledger.",
+          text: "Customers pay by card, Apple Pay or Google Pay, bank transfer, or stablecoins on supported networks. Every payment lands in the same Easner Business ledger.",
         },
       ],
     },

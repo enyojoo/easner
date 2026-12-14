@@ -21,7 +21,7 @@ export interface UseCasePage {
   content: ProductPageContent
 }
 
-const REVIEWED = "2026-11-27"
+const REVIEWED = "2026-12-14"
 
 function pick(source: FaqItem[], question: string): FaqItem {
   const found = source.find((item) => item.question === question)
@@ -126,7 +126,7 @@ export const useCasePages: UseCasePage[] = [
     linkLabel: "Pay marketplace sellers",
     content: connectPage("marketplace-seller-payouts", {
       metadata: {
-        title: "Marketplace Seller Payouts | Pay Sellers in USD",
+        title: "Pay Marketplace Sellers with Easner Connect | Pay Sellers in USD",
         description:
           "Pay marketplace sellers into their own Easner accounts, in US dollars, from your Easner Business balance. Sellers link once. Try it in test mode.",
         keywords: [
@@ -141,7 +141,7 @@ export const useCasePages: UseCasePage[] = [
       subhead:
         "Sellers link their Easner account once. You pay what they earned from your Easner Business balance, in US dollars, into their own account.",
       definition: {
-        term: "Marketplace seller payouts with Easner Connect",
+        term: "Paying marketplace sellers with Easner Connect",
         question: "How do I pay marketplace sellers with Easner Connect?",
         answer:
           "Turn on Connect in Console, register each seller with your own user id, and have them approve once in the Easner app. Record what each seller earned, or let them withdraw and make one API call. The money moves from your Easner Business balance into the seller's own Easner account, in US dollars.",
@@ -164,7 +164,7 @@ export const useCasePages: UseCasePage[] = [
     linkLabel: "Pay creators and affiliates",
     content: connectPage("creator-and-affiliate-payouts", {
       metadata: {
-        title: "Creator and Affiliate Payouts | Pay What They Earned",
+        title: "Pay Creators and Affiliates with Easner Connect | Pay What They Earned",
         description:
           "Pay creators, authors, artists, and affiliates into their own Easner accounts, in US dollars. They link once. Pay on request or keep balances with Easner.",
         keywords: [
@@ -179,7 +179,7 @@ export const useCasePages: UseCasePage[] = [
       subhead:
         "Music distributors, course platforms, and referral programs add Easner to their withdraw page. People link once, and you pay them into their own Easner account.",
       definition: {
-        term: "Creator and affiliate payouts with Easner Connect",
+        term: "Paying creators and affiliates with Easner Connect",
         question: "How do I pay creators and affiliates with Easner Connect?",
         answer:
           "Add Easner to your withdraw page. Creators and affiliates link once in the Easner app, and you pay them from your Easner Business balance, in US dollars, into their own Easner accounts. Either record earnings as they accrue, or let the person tap Withdraw and make one API call.",
@@ -202,7 +202,7 @@ export const useCasePages: UseCasePage[] = [
     linkLabel: "Pay freelancers and gig workers",
     content: connectPage("freelance-and-gig-payouts", {
       metadata: {
-        title: "Freelancer and Gig Worker Payouts | Direct Deposit",
+        title: "Pay Freelancers and Gig Workers with Easner Connect | Direct Deposit",
         description:
           "Pay freelancers, drivers, and gig workers who are not employees into their own Easner accounts, in US dollars, from your Easner Business balance.",
         keywords: [
@@ -217,7 +217,7 @@ export const useCasePages: UseCasePage[] = [
       subhead:
         "Talent marketplaces and gig apps pay the people who work on them into their own Easner accounts. Each person links once, and tax forms are collected once.",
       definition: {
-        term: "Freelancer and gig worker payouts with Easner Connect",
+        term: "Paying freelancers and gig workers with Easner Connect",
         question: "How do I pay freelancers and gig workers with Easner Connect?",
         answer:
           "Connect pays freelancers, drivers, and other people who earn on your platform, but are not your employees, into their own Easner accounts. They link once in the Easner app, you pay from your Easner Business balance in US dollars, and each person signs a tax form once. This is not Payroll.",
@@ -242,7 +242,7 @@ export const useCasePages: UseCasePage[] = [
       metadata: {
         title: "Pay Overseas Suppliers | International Supplier Payments",
         description:
-          "Pay suppliers and contractors abroad from one Easner Business balance, by bank, mobile money, or stablecoin wallet in 80+ countries. Fees shown first.",
+          "Pay suppliers and contractors abroad from one Easner Business balance, by bank or mobile money in 80+ countries. No exchange-rate markup. The fees on our pricing page are the whole cost.",
         keywords: [
           "pay overseas suppliers",
           "international supplier payments",
@@ -253,16 +253,16 @@ export const useCasePages: UseCasePage[] = [
       },
       h1: "Pay suppliers abroad from one balance",
       subhead:
-        "Send from your Easner Business balance to bank accounts, mobile money, and stablecoin wallets in 80+ countries. The rate and fees are shown before you confirm.",
+        "Send from your Easner Business balance to bank accounts and mobile money in 80+ countries. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.",
       definition: {
         term: "Paying overseas suppliers with Easner Business",
         question: "How do I pay overseas suppliers with Easner Business?",
         answer:
-          "Open an Easner Business account, verify the business, and pay each supplier from your balance. Send to bank accounts, mobile money, or stablecoin wallets in 80+ countries. The rate and fees are shown before you confirm, and each payment carries its own status.",
+          "Open an Easner Business account, verify the business, and pay each supplier from your balance. Send to bank accounts and mobile money in 80+ countries. No exchange-rate markup. The fees on our pricing page are the whole cost. Each payment carries its own status.",
       },
       keyFacts: [
-        { label: "Reach", value: "Bank accounts, mobile money, and stablecoin wallets in 80+ countries" },
-        { label: "Before you confirm", value: "The rate and fees are shown, and each payment carries its own status" },
+        { label: "Reach", value: "Bank accounts and mobile money in 80+ countries" },
+        { label: "Cost", value: "No exchange-rate markup. The fees on our pricing page are the whole cost. Each payment carries its own status", href: "/pricing" },
         { label: "Account details", value: "USD and EUR in the business's name, and GBP where supported" },
         { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
         { label: "Your team", value: "Invite teammates with the access each one needs" },
@@ -278,7 +278,7 @@ export const useCasePages: UseCasePage[] = [
         {
           title: "Pay from your balance",
           description:
-            "Send to bank accounts, mobile money, or stablecoin wallets. The rate and fees are shown before you confirm, and each payment carries its own status.",
+            "Send to bank accounts or mobile money. Each payment carries its own status.",
         },
       ],
       faq: [
@@ -323,7 +323,7 @@ export const useCasePages: UseCasePage[] = [
       keyFacts: [
         { label: "Account details", value: "USD and EUR in the business's name, and GBP where supported" },
         { label: "Ways to collect", value: "Invoices, Payment Links, Checkout, Terminal, and QR Pay" },
-        { label: "How customers pay", value: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin where enabled" },
+        { label: "How customers pay", value: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin on supported networks" },
         { label: "Settles to", value: "The same Easner Business ledger, whichever way they pay" },
         { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
         { label: "Pricing", value: "See plans and fees", href: "/pricing" },

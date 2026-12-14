@@ -243,7 +243,7 @@ export function UsdcDeposit({
         </span>
       </div>
       <div>
-        <div className="mb-1.5 text-sm font-medium">Wallet address</div>
+        <div className="mb-1.5 text-sm font-medium">Deposit address</div>
         <div className="flex items-center justify-between gap-3 rounded-[16px] bg-muted/70 px-3.5 py-3 font-mono text-[13px] leading-5">
           <span className="break-all">{address}</span>
           <Copy className="size-4 shrink-0 text-muted-foreground" strokeWidth={2} aria-hidden="true" />

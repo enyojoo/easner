@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { CONTACT_PATH } from "../constants"
+import { CONTACT_PATH, DEMO_SCREEN_CAPTION } from "../constants"
 
 export const partnersDefinition: AnswerDefinition = {
   term: "Easner White-label",
@@ -54,13 +54,14 @@ export const partnersContent: ProductPageContent = {
     { label: "Get started", value: "Talk to the Easner team", href: "/contact" },
     { label: "Pricing", value: "Agreed in a contract", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   hero: {
     h1: "Build cross-border payments under your brand",
     subhead:
       "Launch a payments product under your name, logo, and colour. Easner runs the stablecoin infrastructure, verification, screening, payout connections, and operations. You run the brand and the customer relationship.",
     visualSlot: "mkt-hero-partners-01",
     altText: "The Easner app under a fictional partner's brand, beside the brand settings a partner chooses",
+    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Talk to our team", href: CONTACT_PATH, analyticsLocation: "partners_hero_contact" },
       { label: "Developer API Model", href: "/developers", analyticsLocation: "partners_hero_developers" },
@@ -181,7 +182,7 @@ export const partnersContent: ProductPageContent = {
       question: "How is the partner programme priced?",
       links: [{ label: "Pricing", href: "/pricing" }, { label: "Contact us", href: "/contact" }],
       answer:
-        "Commercial terms depend on your model, corridors and volumes. Ease Gold includes White-label pricing in the contract.",
+        "Commercial terms depend on your model, corridors and volumes. White-label has its own pricing. Talk to us.",
     },
     {
       question: "Can I white-label Easner?",
@@ -207,7 +208,7 @@ export const partnersContent: ProductPageContent = {
     {
       question: "How is White-label priced?",
       answer:
-        "Commercial terms depend on the model, the corridors, and the volume. Ease Gold includes White-label pricing in the contract.",
+        "Commercial terms depend on the model, the corridors, and the volume. White-label has its own pricing. Talk to us.",
       links: [{ label: "Pricing", href: "/pricing" }],
     },
     {

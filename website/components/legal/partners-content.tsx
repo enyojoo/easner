@@ -104,7 +104,7 @@ export function PartnersPolicyPage() {
                   Infrastructure; not a money transmitter for user signing
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Wallet and stablecoin features where enabled; see <PolicyLink href="/legal/disclosures/digital-assets">Digital assets disclosure</PolicyLink>
+                  Wallet and stablecoin features where supported; see <PolicyLink href="/legal/disclosures/digital-assets">Digital assets disclosure</PolicyLink>
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -132,7 +132,7 @@ export function PartnersPolicyPage() {
                   Infrastructure
                 </td>
                 <td className="px-4 py-3 align-top">
-                  Certain wallet sends where enabled
+                  Certain wallet sends where supported
                 </td>
             </tr>
             </tbody>

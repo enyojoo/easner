@@ -49,7 +49,7 @@ export function HostedCheckout() {
           <div className="px-10 py-10">
             <MerchantHeader merchant={lumen} />
             <div className="mt-6">
-              <PayPanel merchant={lumen} amount={115.07} email="ada@acme.com" />
+              <PayPanel merchant={lumen} amount={115.07} email="ada@acme.com" usdc={false} />
             </div>
           </div>
           <LumenOrder />
@@ -83,7 +83,7 @@ function MethodsCard() {
     <PCard className="h-full">
       <MerchantHeader merchant={brightpath} />
       <div className="mt-4">
-        <PayPanel merchant={brightpath} amount={49} email={null} compact payLabel="Start subscription" />
+        <PayPanel merchant={brightpath} amount={49} email={null} compact usdc={false} payLabel="Start subscription" />
       </div>
     </PCard>
   )
@@ -141,7 +141,7 @@ export const CHECKOUT_SLOTS: Record<string, Canvas> = {
         <PCard>
           <MerchantHeader merchant={lumen} />
           <div className="mt-5">
-            <PayPanel merchant={lumen} amount={115.07} email={null} />
+            <PayPanel merchant={lumen} amount={115.07} email={null} usdc={false} />
           </div>
         </PCard>,
       ),

@@ -245,7 +245,7 @@ export function LegalHubPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">Digital assets and wallet</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          Stablecoin receive, wallet sends, and related features where enabled.
+          Stablecoin receive, wallet sends, and related features where supported.
         </p>
         <div className="my-4 overflow-x-auto rounded-[16px] border border-web-hairline">
           <table className="min-w-full text-sm text-web-body">

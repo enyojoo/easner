@@ -24,7 +24,7 @@ export const connectTaxFaqs: FaqItem[] = [
   {
     question: "Do payees need an Easner account?",
     answer:
-      "Yes. They create one in the Easner app and verify their identity once. Receiving into Easner is free for them. A business can link an Easner Business account the same way, and the payout lands in that business's dollar balance.",
+      "Yes. They create one in the Easner app and verify their identity once. Receiving into Easner is free for them. A business can link an Easner Business account the same way, and the payment lands in that business's dollar balance.",
   },
   {
     question: "Does Easner collect a W-9?",
@@ -34,7 +34,7 @@ export const connectTaxFaqs: FaqItem[] = [
   {
     question: "Do foreign payees fill out a W-8BEN?",
     answer:
-      "A person outside the US signs a W-8BEN once in the Easner app. Each platform needs its own consent. If the form is missing, the payout waits until the person signs it. It does not fail.",
+      "A person outside the US signs a W-8BEN once in the Easner app. Each platform needs its own consent. If the form is missing, the payment waits until the person signs it. It does not fail.",
   },
   {
     question: "Does a company payee sign a W-8BEN-E?",
@@ -44,17 +44,17 @@ export const connectTaxFaqs: FaqItem[] = [
   {
     question: "Does Easner file 1099s for my platform?",
     answer:
-      "No. Easner does not file with the IRS and does not hold tax back from a Connect payout. The platform stays the filer and the withholding agent.",
+      "No. Easner does not file with the IRS and does not hold tax back from a payment through Easner Connect. The platform stays the filer and the withholding agent.",
   },
   {
     question: "Does Easner withhold 30%?",
     answer:
-      "No. Easner does not hold money back. A payout can show a suggested rate, which is not tax advice: no valid form, 24% backup withholding; W-9, none; W-8BEN for services performed outside the US, none; W-8BEN for royalties, other income, or services performed in the US, the treaty rate claimed, otherwise 30%. The platform decides what to withhold.",
+      "No. Easner does not hold money back. A payment can show a suggested rate, which is not tax advice: no valid form, 24% backup withholding; W-9, none; W-8BEN for services performed outside the US, none; W-8BEN for royalties, other income, or services performed in the US, the treaty rate claimed, otherwise 30%. The platform decides what to withhold.",
   },
   {
     question: "What happens if a payee has no tax form?",
     answer:
-      "The payout waits until the person signs the form. It does not fail. It goes out on its own, oldest first, once the form is signed.",
+      "The payment waits until the person signs the form. It does not fail. It goes out on its own, oldest first, once the form is signed.",
   },
   {
     question: "Which Easner tax form do I sign?",
@@ -75,7 +75,7 @@ export const connectTaxFaqs: FaqItem[] = [
 
 export const connectContent: ProductPageContent = {
   metadata: {
-    title: "Platform Payouts API | Pay Everyone You Owe",
+    title: "Easner Connect | Pay Everyone You Owe",
     description:
       "Pay the people on your platform into their own Easner accounts. They link once, you pay from your balance, and tax forms are collected for you. Try it in test.",
     keywords: [
@@ -101,7 +101,7 @@ export const connectContent: ProductPageContent = {
     { label: "Getting started", value: "Available on every business plan. Payees verify their own Easner account first" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-12-04",
+  lastReviewed: "2026-12-14",
   hero: {
     h1: "Pay everyone you owe",
     subhead:
@@ -110,8 +110,9 @@ export const connectContent: ProductPageContent = {
     altText:
       "A platform's withdraw page with the Easner Connect sheet open, and a phone beside it showing the same connection to approve",
     ctas: [
-      { label: "Try it in test", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "connect_hero" },
+      { label: "Open an account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "connect_hero" },
       { label: "Talk to our team", href: CONTACT_PATH, analyticsLocation: "connect_hero_contact" },
+      { label: "Read the docs", href: "https://docs.easner.com/connect", external: true, analyticsLocation: "connect_hero_docs" },
     ],
   },
   integrationStepsHeadline: "Link once. Paid every time.",
@@ -270,6 +271,16 @@ export const connectContent: ProductPageContent = {
       links: [{ label: "Payroll", href: "/payroll" }],
     },
     {
+      question: "Can we pay people after the work is approved?",
+      answer:
+        "Yes. Your platform records what a person has earned and releases it when you decide, for example after the client approves the work. The client's payment waits on your Easner Business balance until then.",
+    },
+    {
+      question: "Can we split one sale between several people?",
+      answer:
+        "Yes. You set the shares and add them in one batch. The batch is all or nothing, so either every person is credited or nobody is.",
+    },
+    {
       question: "How does Easner Connect compare with Stripe Connect, PayPal Payouts, Tipalti or Trolley?",
       answer:
         "Easner Connect pays people into their own Easner accounts in US dollars and collects each person's tax form once. The comparison pages set out the differences with Stripe Connect and PayPal Payouts, with a source and a date for every competitor fact.",
@@ -288,11 +299,13 @@ export const connectContent: ProductPageContent = {
     },
   ],
   ctaBand: {
-    headline: "Try Connect in test",
-    subhead: "Test keys work today. Talk to us when you are ready to go live.",
+    headline: "Open an account to start with Easner Connect",
+    subhead:
+      "Platforms start with an Easner Business account. Developers can try Connect in test: test keys work today. Talk to us when you are ready to go live.",
     ctas: [
-      { label: "Try it in test", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "connect_cta_band" },
+      { label: "Open an account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "connect_cta_band" },
       { label: "Talk to our team", href: CONTACT_PATH, analyticsLocation: "connect_cta_band_contact" },
+      { label: "Read the docs", href: "https://docs.easner.com/connect", external: true, analyticsLocation: "connect_cta_band_docs" },
     ],
   },
   complianceNote:

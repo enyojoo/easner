@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL } from "../constants"
+import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
 
 export const payrollDefinition: AnswerDefinition = {
   term: "Easner Payroll",
@@ -69,6 +69,7 @@ export const payrollContent: ProductPageContent = {
       "Pay contractors and employees in supported markets from Easner Business, on stablecoin infrastructure. Review and approve each payroll run, generate pay stubs, and keep your payment records together.",
     visualSlot: "mkt-hero-payroll-01",
     altText: "The next payday with funding and approval status, above recent paydays",
+    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [{ label: "Open Business account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "payroll_hero" }],
   },
   featuresLayout: "bento",

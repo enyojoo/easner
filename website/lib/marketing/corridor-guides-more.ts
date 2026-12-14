@@ -261,8 +261,8 @@ function guideFor(entry: MoreCountry): CorridorGuide {
     title: `Paid in ${entry.currencyName}`,
     description:
       cur === "USD"
-        ? `Your contractor receives USD. The fees and what they receive are shown before you confirm.`
-        : `Your contractor receives ${cur}. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm.`,
+        ? `Your contractor receives USD.`
+        : `Your contractor receives ${cur}. You pay from your USD balance in dollars.`,
   })
 
   const faq: FaqItem[] = []
@@ -279,7 +279,7 @@ function guideFor(entry: MoreCountry): CorridorGuide {
     })
   faq.push({
     question: `What currency does a contractor in ${place} receive?`,
-    answer: `${capitalise(entry.currencyName)} (${cur}), ${entry.rail === "bank" ? "by bank transfer" : entry.rail === "mobile" ? "by mobile money" : "by bank transfer or mobile money"}. You pay from your Easner Business balance${cur === "USD" ? "" : " in dollars"}. The rate, the fees and what the recipient gets are shown before you confirm.`,
+    answer: `${capitalise(entry.currencyName)} (${cur}), ${entry.rail === "bank" ? "by bank transfer" : entry.rail === "mobile" ? "by mobile money" : "by bank transfer or mobile money"}. You pay from your Easner Business balance${cur === "USD" ? "" : " in dollars"}. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.`,
   })
 
   return {

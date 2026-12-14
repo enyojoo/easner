@@ -86,6 +86,8 @@ export interface HeroContent {
   subhead: string
   visualSlot: string
   altText: string
+  /** Small caption under the hero screen, for demo screens that show invented companies and balances. */
+  visualCaption?: string
   badge?: string
   ctas: Cta[]
   /** Shown above download / web-app CTAs when present. */

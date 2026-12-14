@@ -6,7 +6,7 @@ export function DigitalAssetsDisclosurePage() {
     <PolicyPageShell title="Disclosure: Digital assets and wallet" lastUpdated="November 6, 2026">
       <section>
         <p className="text-web-body leading-relaxed">
-          Where enabled, Easner may offer stablecoin capabilities (for example <strong>USDC</strong> and <strong>EURC</strong> on supported networks), deposit addresses, wallet-initiated sends, and related balance visibility in <strong>Easner Personal Banking</strong> or <strong>Easner Business Banking</strong>.
+          Where supported, Easner may offer stablecoin capabilities (for example <strong>USDC</strong> and <strong>EURC</strong> on supported networks), deposit addresses, wallet-initiated sends, and related balance visibility in <strong>Easner Personal Banking</strong> or <strong>Easner Business Banking</strong>.
         </p>
       </section>
 
@@ -39,7 +39,7 @@ export function DigitalAssetsDisclosurePage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">Cross-chain routing</h2>
         <p className="text-web-body leading-relaxed">
-          Certain wallet sends may use a <strong>cross-chain routing or bridging provider</strong> where enabled. Easner does not control public blockchains.
+          Certain wallet sends may use a <strong>cross-chain routing or bridging provider</strong> where supported. Easner does not control public blockchains.
         </p>
       </section>
 

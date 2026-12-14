@@ -40,6 +40,7 @@ export function ProductPageSections({ content, beforeFaq }: ProductPageSectionsP
         subhead={content.hero.subhead}
         visualSlot={content.hero.visualSlot}
         altText={content.hero.altText}
+        visualCaption={content.hero.visualCaption}
         badge={content.hero.badge}
         ctas={content.hero.ctas}
         ctaDescription={content.hero.ctaDescription}

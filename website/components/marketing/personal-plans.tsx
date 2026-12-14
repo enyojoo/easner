@@ -99,7 +99,7 @@ export function PersonalPlans() {
         * A local currency deposit to your USD balance adds a little fee for that country.
       </p>
       <p className="mx-auto mt-1 max-w-3xl text-sm leading-5 text-web-body">
-        Express deposits adds money by card, Apple Pay, Google Pay, or ACH. The fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets.
+        Express deposits adds money by card, Apple Pay, Google Pay, or ACH. The processing fee is listed on the Pricing page. Your balance is credited when the payment clears; ACH is slower than card, Apple Pay and Google Pay.
       </p>
     </section>
   )

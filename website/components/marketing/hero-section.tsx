@@ -9,6 +9,7 @@ import { PRODUCTS_HASH, scrollToProductsWithPaintRetries } from "./product-ancho
 import { captureCtaClicked } from "@/lib/marketing/analytics"
 import { MARKETING_BODY_TEXT } from "@/lib/marketing/layout-constants"
 import { homeHero } from "@/lib/marketing/content/home"
+import { DEMO_SCREEN_CAPTION } from "@/lib/marketing/constants"
 import { cn } from "@/lib/utils"
 import { Headline } from "@/components/ds/headline"
 import { LinkedText } from "./linked-text"
@@ -65,6 +66,7 @@ export function HeroSection() {
         <div className="relative z-10 mx-auto mt-10 max-w-6xl overflow-hidden rounded-[1.5rem] border border-web-hairline bg-web-band pt-6 sm:mt-12 sm:rounded-[1.75rem] sm:pt-0">
           <VisualSlot assetId={homeHero.visualSlot} alt={homeHero.altText} aspect="hero" priority />
         </div>
+        <p className="relative z-10 mt-3 text-center text-xs leading-5 text-web-meta">{DEMO_SCREEN_CAPTION}</p>
       </div>
     </section>
   )

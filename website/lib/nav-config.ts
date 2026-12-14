@@ -75,7 +75,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: "White-label", href: "/white-label", icon: "palette", description: "Payments under your brand" },
       { label: "Developers", href: "/developers", icon: "code", description: "APIs for accounts and payouts" },
-      { label: "Stablecoin", href: "/stablecoin", icon: "coins", description: "Stablecoin payments, where enabled" },
+      { label: "Stablecoin", href: "/stablecoin", icon: "coins", description: "Stablecoin payments on supported networks" },
     ],
   },
 ]

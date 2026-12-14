@@ -8,11 +8,11 @@ Last updated: November 6, 2026
 
 Easner is a **financial technology company, not a bank**. Easner does not offer FDIC or equivalent deposit insurance and does not itself hold customer deposits.
 
-Identity verification, virtual accounts, fiat pay-in and pay-out, money transmission, and card acceptance (where enabled) are provided by **licensed partners** under their licenses and terms. The regulated provider for a specific service is identified in hosted onboarding, funding instructions, and transaction records where required.
+Identity verification, virtual accounts, fiat pay-in and pay-out, money transmission, and card acceptance (where supported) are provided by **licensed partners** under their licenses and terms. The regulated provider for a specific service is identified in hosted onboarding, funding instructions, and transaction records where required.
 
 ## Products and verification
 
-Access depends on successful **verification**, your jurisdiction, and product availability – not on numbered “tiers.” Typical products include **global banking** (accounts, send and receive, corridors where enabled), **more accounts** (additional currencies where offered), **Express deposits** (Add money by card, Apple Pay, Google Pay, or ACH where enabled), **cards** (when launched), and **wallet / stablecoin** features where enabled. Additional verification steps may be required for certain destinations or products.
+Access depends on successful **verification**, your jurisdiction, and product availability – not on numbered “tiers.” Typical products include **global banking** (accounts, send and receive, corridors where supported), **more accounts** (additional currencies where offered), **Express deposits** (Add money by card, Apple Pay, Google Pay, or ACH where supported), **cards** (when launched), and **wallet / stablecoin** features where supported. Additional verification steps may be required for certain destinations or products.
 
 See the [KYC/KYB and AML Policy](/compliance) for residence rules.
 

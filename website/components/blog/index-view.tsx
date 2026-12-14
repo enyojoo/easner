@@ -54,10 +54,20 @@ export async function IndexView({ page }: { page: number }) {
         <section className="mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-web-hairline bg-web-plate px-6 py-16 text-center">
             <h2 className="font-display text-xl font-bold text-web-ink">No posts yet</h2>
-            <p className="mx-auto mt-3 max-w-md text-web-body">We are writing the first ones. Until then, the answers page covers what Easner is and how each product works.</p>
-            <Link href="/answers" className="mt-6 inline-flex font-semibold text-web-link underline underline-offset-4">
-              Read the answers
-            </Link>
+            <p className="mx-auto mt-3 max-w-md text-web-body">
+              Guides and product updates are on the way. Until then, start with the answers, the comparison pages and the country guides for paying contractors abroad.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <Link href="/answers" className="inline-flex font-semibold text-web-link underline underline-offset-4">
+                Read the answers
+              </Link>
+              <Link href="/compare" className="inline-flex font-semibold text-web-link underline underline-offset-4">
+                Compare Easner
+              </Link>
+              <Link href="/business/pay-overseas-suppliers" className="inline-flex font-semibold text-web-link underline underline-offset-4">
+                Pay contractors abroad
+              </Link>
+            </div>
           </div>
         </section>
       ) : (

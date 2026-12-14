@@ -97,7 +97,7 @@ const baseGuides: CorridorGuide[] = [
       {
         title: "They're paid in rupees",
         description:
-          "Your contractor receives INR. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm.",
+          "Your contractor receives INR. You pay from your USD balance in dollars.",
       },
     ],
     payees: [
@@ -115,7 +115,7 @@ const baseGuides: CorridorGuide[] = [
       {
         question: "What currency does a contractor in India receive?",
         answer:
-          "Indian rupees (INR), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm.",
+          "Indian rupees (INR), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.",
       },
     ],
     keywords: [
@@ -166,7 +166,7 @@ const baseGuides: CorridorGuide[] = [
       {
         title: "They're paid in pesos",
         description:
-          "Your contractor receives PHP. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm.",
+          "Your contractor receives PHP. You pay from your USD balance in dollars.",
       },
     ],
     payees: [
@@ -184,7 +184,7 @@ const baseGuides: CorridorGuide[] = [
       {
         question: "What currency does a contractor in the Philippines receive?",
         answer:
-          "Philippine pesos (PHP), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm.",
+          "Philippine pesos (PHP), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.",
       },
     ],
     keywords: [
@@ -301,7 +301,7 @@ const baseGuides: CorridorGuide[] = [
       {
         title: "Pesos, over SPEI",
         description:
-          "Your contractor receives MXN through SPEI, Mexico's bank transfer network. The rate, the fees and what they receive are shown before you confirm.",
+          "Your contractor receives MXN through SPEI, Mexico's bank transfer network.",
       },
     ],
     payees: [
@@ -319,7 +319,7 @@ const baseGuides: CorridorGuide[] = [
       {
         question: "What currency does a contractor in Mexico receive?",
         answer:
-          "Mexican pesos (MXN), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm.",
+          "Mexican pesos (MXN), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.",
       },
     ],
     keywords: [
@@ -459,7 +459,7 @@ const baseGuides: CorridorGuide[] = [
       {
         question: "What currency does a contractor in Kenya receive?",
         answer:
-          "Kenyan shillings (KES), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm.",
+          "Kenyan shillings (KES), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.",
       },
     ],
     keywords: [
@@ -504,7 +504,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Sort code and account number, not an IBAN", description: "Easner pays UK bank accounts by sort code and account number. Ask your contractor for those two rather than an IBAN." },
-      { title: "Pounds, over Faster Payments", description: "Your contractor receives GBP by bank transfer. The rate, the fees and what they receive are shown before you confirm." },
+      { title: "Pounds, over Faster Payments", description: "Your contractor receives GBP by bank transfer." },
     ],
     payees: [
       { title: "Freelance developers", description: "Engineers and technical contractors on day rates or monthly retainers." },
@@ -514,7 +514,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What is a sort code?", answer: "A 6-digit number that identifies a UK bank branch, usually written as three pairs, like 12-34-56. Ask your contractor for it along with their account number." },
-      { question: "What currency does a contractor in the UK receive?", answer: "Pounds (GBP), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in the UK receive?", answer: "Pounds (GBP), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in the UK",
@@ -569,7 +569,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What is an IBAN?", answer: "The International Bank Account Number: a single number that identifies a bank account and its bank. Europe uses it for transfers. Ask your contractor for their full IBAN." },
-      { question: "What currency does a contractor in Europe receive?", answer: "Euros (EUR), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Europe receive?", answer: "Euros (EUR), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Europe",
@@ -612,7 +612,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Pick the way your contractor actually gets paid", description: "Easner pays Ghana by bank or mobile money. Ask which your contractor uses, so the money arrives where they use it." },
-      { title: "They're paid in cedis", description: "Your contractor receives GHS. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm." },
+      { title: "They're paid in cedis", description: "Your contractor receives GHS. You pay from your USD balance in dollars." },
     ],
     payees: [
       { title: "Software developers", description: "Engineers and QA testers on project or monthly contracts." },
@@ -622,7 +622,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "Can I pay a Ghanaian contractor by mobile money?", answer: "Yes. Easner pays Ghana by bank or mobile money, in Ghanaian cedis. For mobile money, ask your contractor for their phone number and their mobile money provider." },
-      { question: "What currency does a contractor in Ghana receive?", answer: "Ghanaian cedis (GHS), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Ghana receive?", answer: "Ghanaian cedis (GHS), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Ghana",
@@ -664,7 +664,7 @@ const baseGuides: CorridorGuide[] = [
       ],
     },
     goodToKnow: [
-      { title: "Rand, to a bank account", description: "Your contractor receives ZAR by bank transfer. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm." },
+      { title: "Rand, to a bank account", description: "Your contractor receives ZAR by bank transfer. You pay from your USD balance in dollars." },
       { title: "Check the account number", description: "Ask your contractor for the full account number and the name of their bank. A missing digit means the payment can't be matched to an account." },
     ],
     payees: [
@@ -675,7 +675,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What bank details do I need to pay a contractor in South Africa?", answer: "The account holder's name, the name of their bank and their bank account number. The contractor does not need an Easner account." },
-      { question: "What currency does a contractor in South Africa receive?", answer: "South African rand (ZAR), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in South Africa receive?", answer: "South African rand (ZAR), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in South Africa",
@@ -729,7 +729,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "Can I pay a Rwandan contractor by mobile money?", answer: "Yes. Easner pays Rwanda by bank or mobile money. For mobile money, choose Airtel Money and enter the contractor's phone number with its country code, +250." },
-      { question: "What currency does a contractor in Rwanda receive?", answer: "Rwandan francs (RWF), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Rwanda receive?", answer: "Rwandan francs (RWF), by bank transfer or mobile money. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Rwanda",
@@ -773,7 +773,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Mobile money goes to a phone number", description: "Enter the number with its country code, +237, and choose MTN, Orange or Moov Money. Check every digit, because the payment goes to that number." },
-      { title: "They're paid in CFA francs", description: "Your contractor receives XAF. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm." },
+      { title: "They're paid in CFA francs", description: "Your contractor receives XAF. You pay from your USD balance in dollars." },
     ],
     payees: [
       { title: "Developers and data teams", description: "Software engineers and analysts on project or monthly contracts." },
@@ -783,7 +783,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "Can I pay a Cameroonian contractor by mobile money?", answer: "Yes. Easner pays Cameroon by mobile money. Choose MTN, Orange or Moov Money and enter the contractor's phone number with its country code, +237." },
-      { question: "What currency does a contractor in Cameroon receive?", answer: "Central African CFA francs (XAF), by mobile money. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Cameroon receive?", answer: "Central African CFA francs (XAF), by mobile money. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Cameroon",
@@ -837,7 +837,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "Can I pay a Senegalese contractor by Wave or Orange Money?", answer: "Yes. Easner pays Senegal by mobile money. Choose the contractor's provider (MTN, Orange, Moov Money, Wave or Free) and enter their phone number with its country code, +221." },
-      { question: "What currency does a contractor in Senegal receive?", answer: "West African CFA francs (XOF), by mobile money. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Senegal receive?", answer: "West African CFA francs (XOF), by mobile money. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Senegal",
@@ -885,7 +885,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Routing number and account number", description: "A US bank account is identified by a 9-digit routing number and an account number. They are two different numbers, so ask your contractor for both." },
-      { title: "They're paid in dollars", description: "Your contractor receives USD over RTP, FedNow or ACH. The rate, the fees and what they receive are shown before you confirm." },
+      { title: "They're paid in dollars", description: "Your contractor receives USD over RTP, FedNow or ACH." },
     ],
     payees: [
       { title: "Freelance developers", description: "Engineers and technical contractors on project or monthly contracts." },
@@ -895,8 +895,8 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What bank details do I need to pay a contractor in the United States?", answer: "The account holder's name, the 9-digit routing number, the account number, whether the account is checking or savings, and the contractor's address. The contractor does not need an Easner account." },
-      { question: "Can a business outside the US pay a contractor in the US?", answer: "Yes. A company can open Easner Business from 174 countries, subject to verification, and pay a US contractor in US dollars by bank. Opening an account needs each owner to verify their identity. The rate, the fees and what the recipient gets are shown before you confirm." },
-      { question: "Can I pay a US contractor instantly?", answer: "Easner pays US bank accounts over the instant networks RTP and FedNow, as well as by ACH. Instant payments depend on the contractor's bank taking part in those networks. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "Can a business outside the US pay a contractor in the US?", answer: "Yes. A company can open Easner Business from 174 countries, subject to verification, and pay a US contractor in US dollars by bank. Opening an account needs each owner to verify their identity. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
+      { question: "Can I pay a US contractor instantly?", answer: "Easner pays US bank accounts over the instant networks RTP and FedNow, as well as by ACH. Instant payments depend on the contractor's bank taking part in those networks. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in the United States",
@@ -939,7 +939,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Ask for the Bre-B key", description: "A Bre-B key is the identifier a person links to their bank account, such as a phone number or an email address. Ask your contractor which key they use, and enter it exactly." },
-      { title: "Paid in pesos, through an instant system", description: "Your contractor receives COP through Bre-B, Colombia's instant payment system. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm." },
+      { title: "Paid in pesos, through an instant system", description: "Your contractor receives COP through Bre-B, Colombia's instant payment system. You pay from your USD balance in dollars." },
     ],
     payees: [
       { title: "Software developers", description: "Engineers and QA testers on project or monthly contracts." },
@@ -949,7 +949,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What is a Bre-B key?", answer: "Bre-B is Colombia's instant payment system. A Bre-B key is the identifier a person links to their bank account, such as a phone number or an email address. Ask your contractor which key they use." },
-      { question: "What currency does a contractor in Colombia receive?", answer: "Colombian pesos (COP), through Bre-B. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Colombia receive?", answer: "Colombian pesos (COP), through Bre-B. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Colombia",
@@ -1002,7 +1002,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What bank details do I need to pay a contractor in Indonesia?", answer: "The account holder's name, the name of their bank and their bank account number. The contractor does not need an Easner account." },
-      { question: "What currency does a contractor in Indonesia receive?", answer: "Indonesian rupiah (IDR), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Indonesia receive?", answer: "Indonesian rupiah (IDR), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Indonesia",
@@ -1045,7 +1045,7 @@ const baseGuides: CorridorGuide[] = [
     },
     goodToKnow: [
       { title: "Bank accounts, in baht", description: "Easner pays Thai contractors into bank accounts in THB. Ask for the name of their bank and the full account number." },
-      { title: "They're paid in baht", description: "Your contractor receives THB. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm." },
+      { title: "They're paid in baht", description: "Your contractor receives THB. You pay from your USD balance in dollars." },
     ],
     payees: [
       { title: "Software developers", description: "Engineers and QA testers on project or monthly contracts." },
@@ -1055,7 +1055,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What bank details do I need to pay a contractor in Thailand?", answer: "The account holder's name, the name of their bank and their bank account number. The contractor does not need an Easner account." },
-      { question: "What currency does a contractor in Thailand receive?", answer: "Thai baht (THB), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm." },
+      { question: "What currency does a contractor in Thailand receive?", answer: "Thai baht (THB), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [
       "pay contractors in Thailand",

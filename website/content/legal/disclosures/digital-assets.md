@@ -2,7 +2,7 @@
 
 Last updated: November 6, 2026
 
-Where enabled, Easner may offer stablecoin capabilities (for example **USDC** and **EURC** on supported networks), deposit addresses, wallet-initiated sends, and related balance visibility in **Easner Personal Banking** or **Easner Business Banking**.
+Where supported, Easner may offer stablecoin capabilities (for example **USDC** and **EURC** on supported networks), deposit addresses, wallet-initiated sends, and related balance visibility in **Easner Personal Banking** or **Easner Business Banking**.
 
 ## Not bank deposits
 
@@ -23,7 +23,7 @@ Fiat money-transmission and virtual-account rails remain separate from this wall
 
 ## Cross-chain routing
 
-Certain wallet sends may use a **cross-chain routing or bridging provider** where enabled. Easner does not control public blockchains.
+Certain wallet sends may use a **cross-chain routing or bridging provider** where supported. Easner does not control public blockchains.
 
 ## More information
 

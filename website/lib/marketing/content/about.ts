@@ -1,6 +1,5 @@
 import founderChristianPhoto from "@/assets/founder-christian.png"
 import founderEnyoPhoto from "@/assets/founder-enyo.png"
-import founderRajivPhoto from "@/assets/founder-rajiv.png"
 import founderGracePhoto from "@/assets/founder-grace.png"
 import { CONTACT_PATH } from "../constants"
 import type { AnswerDefinition, CardItem, CtaBandContent, Founder } from "../types"
@@ -49,7 +48,7 @@ export const aboutDefinition: AnswerDefinition = {
 export const aboutHero = {
   headlineLines: ["Built for your money.", "Ready for your world."],
   subhead:
-    "Easner brings personal and business banking into one connected platform. We are building for everyday life in the US and a world where work, business, and personal connections reach far beyond one place.",
+    "Easner is stablecoin-native banking and payment infrastructure. Businesses run their money and pay people abroad, apps and websites pay their users into their own Easner accounts, and individuals get paid in dollars and send money. Easner brings personal and business banking into one connected platform. We are building for everyday life in the US and a world where work, business, and personal connections reach far beyond one place.",
 }
 
 export const aboutMission = {
@@ -127,17 +126,6 @@ export const aboutFounders: Founder[] = [
     image: founderEnyoPhoto,
     linkedin: "https://www.linkedin.com/in/enyosam/",
     x: "https://x.com/enyosaam",
-  },
-  {
-    name: "Rajiv Jadhav",
-    title: "Chief Marketing Officer",
-    tagline: "Turning financial access into a brand people trust.",
-    bio: [
-      "Rajiv joined Easner as Chief Marketing Officer, leading brand, growth, and partner marketing for Easner's personal and business banking products – positioning, messaging, and the partnerships that bring stablecoin-native banking to new markets. His focus is making a technical infrastructure story feel simple and trustworthy to everyday customers.",
-      "Before Easner, he founded Rsquare Media, a strategic communications and reputation advisory firm serving executives, founders, and public figures, and has advised the United Nations on innovation and communications strategy – work recognized with a 2025 UN Innovation Award. That grounding in trust and narrative now shapes how Easner communicates with customers moving money across borders.",
-    ],
-    image: founderRajivPhoto,
-    linkedin: "https://www.linkedin.com/in/rajivjadhav/",
   },
   {
     name: "Grace Atuluku",

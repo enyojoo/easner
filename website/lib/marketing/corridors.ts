@@ -380,10 +380,10 @@ export function railPhrase(country: PayoutCountry) {
 }
 
 const shown =
-  "Fees and the exchange rate are shown before you confirm, including what the recipient gets. Transfers typically arrive in minutes to hours, same-day where supported."
+  "The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. Transfers typically arrive in minutes to hours, same-day where supported."
 
 const usPartners =
-  "The United States is open for a personal and a business account. New York cannot use the main account partner. California, New York, and Connecticut cannot use the backup partner."
+  "The United States is open for a personal and a business account. Some account services may not be available in every US state yet. See eligibility and restrictions for details."
 
 function personalTo(country: PayoutCountry): FaqItem {
   return {

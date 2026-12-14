@@ -17,7 +17,7 @@ export function PrivacyPolicyPage() {
           <li><PolicyLink href="/">www.easner.com</PolicyLink></li>
           <li><strong>Easner Personal Banking</strong> (via our mobile app)</li>
           <li><strong>Easner Business Banking</strong> (via our web dashboard)</li>
-          <li>Public invoice and payment experiences we host for business users (including card checkout where enabled)</li>
+          <li>Public invoice and payment experiences we host for business users (including card checkout where supported)</li>
           <li><strong>Easner Checkout</strong> (hosted checkout, payment links, embed, customer portal, and subscriptions) for merchants and payers</li>
           <li><strong>Express deposits</strong> (Add money in the app and Business, and hosted or embed checkout for Platform merchants)</li>
           <li><strong>Membership and plan billing</strong> (Ease and paid plans for Personal and Business)</li>
@@ -134,7 +134,7 @@ export function PrivacyPolicyPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">5. Service Providers and Partners</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          We engage <strong>licensed financial and payments partners</strong> and <strong>infrastructure providers</strong> who process data on our behalf or under their own regulatory obligations, including providers of hosted KYC/KYB, virtual accounts, fiat pay-in and pay-out, money transmission, corridor disbursement, card acceptance, wallet signing, and cross-chain routing where enabled.
+          We engage <strong>licensed financial and payments partners</strong> and <strong>infrastructure providers</strong> who process data on our behalf or under their own regulatory obligations, including providers of hosted KYC/KYB, virtual accounts, fiat pay-in and pay-out, money transmission, corridor disbursement, card acceptance, wallet signing, and cross-chain routing where supported.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           When you complete hosted verification or enable a regulated feature, a partner (and any identity vendor they use) may process documents and share results with Easner. <strong>Partner terms and privacy notices</strong> are presented during onboarding or in the payment flow. Partners may retain data as required by their regulatory duties.
@@ -148,7 +148,7 @@ export function PrivacyPolicyPage() {
           <li><strong>Card acceptance and payment processing</strong> – a <strong>payment partner</strong> processes card, Apple Pay, Google Pay, and ACH for Express deposits, invoice online payments, Easner Checkout, and Easner membership billing; card details go to the payment partner; Easner does not see or store full primary account numbers</li>
           <li><strong>Identity and business verification technology</strong> – hosted KYC/KYB vendors used in verification flows</li>
           <li><strong>Wallet and transaction signing</strong> – <strong>Turnkey Global Inc. (Turnkey)</strong> provides key management, deposit addresses, and transaction signing for wallet features (self-custody model – see Section 12)</li>
-          <li><strong>Cross-chain routing</strong> – bridging or routing providers for certain wallet sends where enabled</li>
+          <li><strong>Cross-chain routing</strong> – bridging or routing providers for certain wallet sends where supported</li>
         </ul>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Technology and support service providers</h3>
         <p className="text-web-body leading-relaxed mb-4">
@@ -313,7 +313,7 @@ export function PrivacyPolicyPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">12. Digital Assets</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          Where enabled, we may provision stablecoin capabilities such as <strong>USDC</strong> and <strong>EURC</strong> on supported networks.
+          Where supported, we may provision stablecoin capabilities such as <strong>USDC</strong> and <strong>EURC</strong> on supported networks.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           Wallet addresses, memos or tags, and transaction hashes may be <strong>publicly visible on blockchain networks</strong>. Easner and our partners do not control public blockchains.

@@ -31,7 +31,7 @@ export const APP_STORE_PERSONAL_SECTIONS = [
   },
   {
     heading: "RECEIVE MONEY",
-    body: "Get paid using account details or a stablecoin deposit address – choose Bank or Stablecoin on the Receive tab. No external crypto wallet setup required.",
+    body: "Get paid using account details or a stablecoin deposit address – choose Bank or Stablecoin on the Receive tab.",
   },
   {
     heading: "CARDS",

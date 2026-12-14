@@ -10,7 +10,7 @@ import type { CardItem, FaqItem, ProductPageContent } from "../types"
 import type { UseCasePage } from "./use-cases"
 import { businessContent } from "./business"
 
-const REVIEWED = "2026-11-27"
+const REVIEWED = "2026-12-14"
 
 const businessFaqs = businessContent.faq ?? []
 
@@ -27,7 +27,7 @@ const placeOf = (guide: CorridorGuide) => guide.place ?? spoken(guide.country)
 /** The euro countries on one page, because they share the same details and a page per country would repeat itself. */
 const europeFaq: FaqItem = {
   question: "Which European countries can I pay in euros?",
-  answer: `From Easner Business you can pay euros by bank to ${EUR_PAYOUT_COUNTRIES.join(", ")}. This is not every European country. The United Kingdom is separate: the contractor receives GBP by bank. Fees and the exchange rate are shown before you confirm, including what the recipient gets. Transfers typically arrive in minutes to hours, same-day where supported.`,
+  answer: `From Easner Business you can pay euros by bank to ${EUR_PAYOUT_COUNTRIES.join(", ")}. This is not every European country. The United Kingdom is separate: the contractor receives GBP by bank. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. Transfers typically arrive in minutes to hours, same-day where supported.`,
   links: [{ label: "Business Banking", href: "/business" }],
 }
 
@@ -62,7 +62,6 @@ function relatedFor(guide: CorridorGuide, all: CorridorGuide[]): CorridorGuide[]
 const CLOSERS = [
   "It works the same way in every country, from one dashboard.",
   "Each payment carries its own status, so you can follow it from your dashboard.",
-  "The rate and fees are shown before you send.",
 ]
 const closerFor = (slug: string) => CLOSERS[[...slug].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % CLOSERS.length]
 
@@ -142,7 +141,7 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
   const content: ProductPageContent = {
     metadata: {
       title: `Pay Contractors in ${place} | ${guide.titleTail}`,
-      description: `Pay contractors in ${place} from your Easner Business balance. They receive ${country.currency} ${guide.delivery}. Rate and fees are shown first.`,
+      description: `Pay contractors in ${place} from your Easner Business balance. They receive ${country.currency} ${guide.delivery}. No exchange-rate markup. The fees on our pricing page are the whole cost.`,
       keywords: guide.keywords,
     },
     keyFacts: [
@@ -152,13 +151,13 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
       { label: "Their Easner account", value: "Not needed" },
       { label: "Typically arrives", value: "In minutes to hours, same-day where supported" },
       { label: "Track it", value: "Each payment carries its own status in your dashboard" },
-      { label: "Before you confirm", value: "The rate, the fees and what they receive are shown first" },
+      { label: "Cost", value: "No exchange-rate markup. The fees on our pricing page are the whole cost.", href: "/pricing" },
       { label: "Pricing", value: "See plans and fees", href: "/pricing" },
     ],
     lastReviewed: REVIEWED,
     hero: {
       h1: `Pay contractors in ${place} from one balance`,
-      subhead: `Pay your contractors and suppliers in ${place} from your Easner Business balance. They receive ${received}, and the rate and fees are shown before you confirm.`,
+      subhead: `Pay your contractors and suppliers in ${place} from your Easner Business balance. They receive ${received}. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.`,
       visualSlot: slot,
       altText: `Easner Business payout screen for a contractor in ${place}, showing the recipient and the ${country.currency} they receive`,
       ctas: [
@@ -178,7 +177,7 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
       { title: "Add your contractor", description: guide.addStep },
       {
         title: "Pay from your balance",
-        description: `Choose the amount. You see the rate, the fees and what they receive in ${country.currency} before you confirm, and each payment carries its own status.`,
+        description: `Choose the amount and pay in dollars from your balance. Your contractor receives ${country.currency}, and each payment carries its own status.`,
       },
     ],
     extraSections: [
@@ -205,7 +204,7 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
     definition: {
       term: `Paying contractors in ${place} with Easner Business`,
       question: `How do I pay a contractor in ${place} with Easner Business?`,
-      answer: `Open an Easner Business account, verify the business, add your contractor and pay from your balance. In ${place}, your contractor receives ${received}, and they do not need an Easner account. The rate, the fees and what they receive are shown before you confirm.`,
+      answer: `Open an Easner Business account, verify the business, add your contractor and pay from your balance. In ${place}, your contractor receives ${received}, and they do not need an Easner account.`,
     },
     faq: [
       ...guide.faq,

@@ -78,7 +78,7 @@ export function PricingComparison() {
           </div>
         </div>
         <p className="mt-3 text-sm leading-5 text-web-body">* A local currency deposit to your USD balance adds a little fee for that country.</p>
-        <p className="mt-1 text-sm leading-5 text-web-body">** Express deposits adds money by card, Apple Pay, Google Pay, or ACH. The fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets.</p>
+        <p className="mt-1 text-sm leading-5 text-web-body">** Express deposits adds money by card, Apple Pay, Google Pay, or ACH. The fee is the 4.04% in the table. Your balance is credited when the payment clears; ACH is slower than card, Apple Pay and Google Pay.</p>
         <p className="mt-1 text-sm leading-5 text-web-body">Prices are in USD and exclude taxes.</p>
       </div>
     </>

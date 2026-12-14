@@ -5,15 +5,15 @@ export const stablecoinDefinition: AnswerDefinition = {
   term: "Easner stablecoin payments",
   question: "What are Easner stablecoin payments?",
   answer:
-    "Easner stablecoin payments settle cross-border transfers on USDC, USDT, and EURC rails. You work in dollars and euros on a banking-simple dashboard; no crypto wallet is required.",
+    "Easner stablecoin payments settle cross-border transfers on USDC, USDT, and EURC rails. You work in dollars and euros on a banking-simple dashboard.",
   facts: [
     {
       term: "Supported assets",
-      definition: "USDC, USDT, and EURC on supported networks, where enabled.",
+      definition: "USDC, USDT, and EURC on supported networks.",
     },
     {
-      term: "Do you need a wallet?",
-      definition: "No. Everyday accounts, invoices, and payouts work in regular currencies. Wallet send and receive are optional.",
+      term: "Do you need to know how stablecoins work?",
+      definition: "No. Everyday accounts, invoices, and payouts work in regular currencies.",
     },
   ],
 }
@@ -22,7 +22,7 @@ export const stablecoinContent: ProductPageContent = {
   metadata: {
     title: "Stablecoin Payments | Send & Receive USDC, USDT & EURC",
     description:
-      "Easner settles cross-border payments on stablecoin rails. Send and receive USDC, USDT and EURC, where enabled, beside your business accounts.",
+      "Easner settles cross-border payments on stablecoin rails. Send and receive USDC, USDT and EURC on supported networks, beside your business accounts.",
     keywords: [
       "USDT business payments",
       "USDC USDT EURC",
@@ -47,19 +47,18 @@ export const stablecoinContent: ProductPageContent = {
     ],
   },
   keyFacts: [
-    { label: "Assets", value: "USDC, USDT, and EURC on supported networks, where enabled" },
-    { label: "Crypto wallet needed", value: "No" },
+    { label: "Assets", value: "USDC, USDT, and EURC on supported networks" },
     { label: "You work in", value: "Dollars and euros" },
     { label: "In person", value: "Terminal and QR Pay" },
     { label: "Settles to", value: "Your Easner Business ledger" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
   integrationSteps: [
     { title: "Open Easner Business", description: "Create a company account on the web and verify the business." },
-    { title: "Pick how you use it", description: "Receive USDC, USDT, or EURC to a deposit address, collect in person with Terminal or QR Pay, or send to supported wallets, where enabled." },
-    { title: "Check the network details", description: "Deposit addresses and network details are shown in your Easner Business account before you send or receive." },
+    { title: "Pick how you use it", description: "Receive USDC, USDT, or EURC to a deposit address, collect in person with Terminal or QR Pay, or send to a supported stablecoin address." },
+    { title: "Check the network details", description: "Deposit addresses and network details are in your Easner Business account." },
     { title: "See it on one ledger", description: "Every payment posts to the same Easner Business ledger as invoices and payouts. Everyday accounts, invoices, and payouts work in regular currencies." },
   ],
   hero: {
@@ -96,9 +95,9 @@ export const stablecoinContent: ProductPageContent = {
     {
       title: "Corridor sends",
       description:
-        "Send to supported wallets on approved networks with live quotes, clear status, and signing flows.",
+        "Send to supported stablecoin addresses on approved networks, with clear status and signing flows.",
       visualSlot: "mkt-ui-stablecoin-send",
-      altText: "Sending $2,500 to a supplier's USDC wallet on Solana",
+      altText: "Sending $2,500 to a supplier's USDC address on Solana",
     },
   ],
   useCasesHeadline: "Where faster settlement matters",
@@ -118,12 +117,12 @@ export const stablecoinContent: ProductPageContent = {
     {
       title: "Global trade operators",
       description:
-        "Move funds across borders for procurement and sales without forcing counterparties into wallet-first workflows.",
+        "Move funds across borders for procurement and sales, with one ledger for what comes in and goes out.",
     },
     {
       title: "Marketplaces and platforms",
       description:
-        "Collect from buyers and pay sellers across borders without asking either side to touch a wallet – one ledger for platform settlement and reconciliation.",
+        "Collect from buyers and pay sellers across borders, with one ledger for platform settlement and reconciliation.",
     },
     {
       title: "Import and export",
@@ -146,12 +145,12 @@ export const stablecoinContent: ProductPageContent = {
     {
       question: "How does Easner move money internationally?",
       answer:
-        "Easner settles cross-border payments on stablecoin rails – USDC, USDT and EURC on supported networks, where enabled – then pays out in local currency at the destination. You send dollars and your recipient is paid in their own currency. The settlement step happens in between, and you never handle it.",
+        "Easner settles cross-border payments on stablecoin rails (USDC, USDT and EURC on supported networks) and then pays out in local currency at the destination. You send dollars and your recipient is paid in their own currency. The settlement step happens in between, and you never handle it.",
     },
     {
-      question: "Do I need a crypto wallet to use Easner?",
+      question: "Do I need to know how stablecoins work to use Easner?",
       answer:
-        "No. Stablecoin settlement runs behind your account. You can receive to a deposit address or send to supported wallets if you want to, but everyday accounts, invoices, and payouts work in regular currencies.",
+        "No. Stablecoin settlement runs behind your account. You can receive to a deposit address or send to a supported stablecoin address if you want to, and everyday accounts, invoices, and payouts work in regular currencies.",
     },
     {
       question: "Why is stablecoin settlement faster than a bank wire?",
@@ -161,12 +160,12 @@ export const stablecoinContent: ProductPageContent = {
     {
       question: "Which stablecoins does Easner support?",
       answer:
-        "USDC, USDT and EURC on supported networks, where enabled. Deposit addresses and network details are shown in your Easner Business account before you send or receive.",
+        "USDC, USDT and EURC on supported networks. Deposit addresses and network details are in your Easner Business account.",
     },
     {
       question: "Can I accept stablecoins in person?",
       answer:
-        "Yes. Terminal and QR Pay let customers pay at your counter with stablecoins, where enabled, and every payment posts to your Easner Business ledger.",
+        "Yes. Terminal and QR Pay let customers pay at your counter with stablecoins on supported networks, and every payment posts to your Easner Business ledger.",
     },
     {
       question: "What is Easner Terminal?",
@@ -181,7 +180,7 @@ export const stablecoinContent: ProductPageContent = {
     {
       question: "Can I send a stablecoin invoice?",
       answer:
-        "USDC, USDT, and EURC are supported where enabled. No crypto wallet is required. The invoice itself is created in Easner Invoicing.",
+        "An invoice can show a USDC or EURC deposit address on supported networks. The invoice itself is created in Easner Invoicing.",
       links: [{ label: "Invoicing", href: "/invoicing" }],
     },
     {

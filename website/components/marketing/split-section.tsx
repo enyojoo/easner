@@ -21,6 +21,8 @@ interface SplitSectionProps {
   visualSlot?: string
   altText?: string
   visual?: ReactNode
+  /** Small caption under the visual. */
+  visualCaption?: string
   reverse?: boolean
   badge?: string
   ctas?: Cta[]
@@ -182,6 +184,7 @@ export function SplitSection({
   visualSlot,
   altText,
   visual,
+  visualCaption,
   reverse = false,
   badge,
   ctas,
@@ -229,6 +232,7 @@ export function SplitSection({
                   priority={h1}
                 />
               )}
+              {visualCaption && <p className="mt-3 text-center text-xs leading-5 text-web-meta">{visualCaption}</p>}
             </div>
           )}
         </div>

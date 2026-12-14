@@ -1,9 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import {
-  BUSINESS_SIGNUP_URL,
-  EASNER_DEVELOPED_MARKET_KEYWORDS,
-  EASNER_TRADE_AND_OUTSOURCING_KEYWORDS,
-} from "../constants"
+import { BUSINESS_SIGNUP_URL, EASNER_DEVELOPED_MARKET_KEYWORDS, EASNER_TRADE_AND_OUTSOURCING_KEYWORDS, DEMO_SCREEN_CAPTION } from "../constants"
 import { businessPlanPricesSentence } from "../public-fee-copy"
 
 export const businessDefinition: AnswerDefinition = {
@@ -57,10 +53,11 @@ export const businessContent: ProductPageContent = {
     { label: "Account details", value: "USD and EUR in the business's name, and GBP where supported" },
     { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
     { label: "Collect", value: "Invoices, Payment Links, Checkout, Terminal, and QR Pay" },
-    { label: "Pay suppliers", value: "Bank accounts, mobile money, and stablecoin wallets in 80+ countries" },
+    { label: "Pay suppliers", value: "Bank accounts and mobile money in 80+ countries" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
+    { label: "Cost", value: "No exchange-rate markup. The fees on our pricing page are the whole cost.", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
   integrationSteps: [
     { title: "Open Easner Business", description: "Start on the web and create a company account." },
@@ -73,6 +70,7 @@ export const businessContent: ProductPageContent = {
       "For companies that pay people abroad: account details in your business's name, customer payments, invoices and payouts to 80+ countries, in one dashboard on stablecoin-native rails.",
     visualSlot: "mkt-hero-business-01",
     altText: "Easner Business total balance with recent activity: an invoice paid, a local transfer and a payroll run",
+    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Open Business account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "business_hero" },
       { label: "See invoicing", href: "/invoicing", analyticsLocation: "business_hero_invoicing" },
@@ -166,12 +164,12 @@ export const businessContent: ProductPageContent = {
     {
       question: "Which currencies can my business hold?",
       answer:
-        "USD and EUR account details in your business's name, plus GBP and other currencies where supported for your organisation. Stablecoin deposits land in the same place where enabled.",
+        "USD and EUR account details in your business's name, plus GBP and other currencies where supported for your organisation. Stablecoin deposits land in the same place on supported networks.",
     },
     {
       question: "How do I pay suppliers and contractors abroad?",
       answer:
-        "Send from your balance to bank accounts, mobile money or stablecoin wallets in 80+ countries. The rate and fees are shown before you confirm, and each payment carries its own status.",
+        "Send from your balance to bank accounts and mobile money in 80+ countries. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost. Each payment carries its own status.",
     },
     {
       question: "Can my team use the account?",
@@ -181,7 +179,7 @@ export const businessContent: ProductPageContent = {
     {
       question: "How do I add money to the business account?",
       answer:
-        "Use Express deposits in Add money: card, Apple Pay, Google Pay, or ACH debit (US bank). The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. Only an account owner can set it up. You can also receive a bank transfer to your account details.",
+        "Use Express deposits in Add money: card, Apple Pay, Google Pay, or ACH debit (US bank). Express deposits cost 4.04%. Your balance is credited when the payment clears; ACH is slower than card, Apple Pay and Google Pay. Only an account owner can set it up. You can also receive a bank transfer to your account details.",
     },
     {
       question: "How do customers pay my business?",
@@ -207,7 +205,7 @@ export const businessContent: ProductPageContent = {
     {
       question: "How do I pay suppliers in Nigeria, Mexico, the Philippines, or India?",
       answer:
-        "From Easner Business, pay the supplier from the company balance. Nigeria receives NGN by bank only. Mexico receives MXN by bank. The Philippines receives PHP by bank. India receives INR by bank. Fees and the exchange rate are shown before you confirm.",
+        "From Easner Business, pay the supplier from the company balance. Nigeria receives NGN by bank only. Mexico receives MXN by bank. The Philippines receives PHP by bank. India receives INR by bank. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.",
       links: [
         { label: "Pay contractors in Nigeria", href: "/business/pay-contractors-in-nigeria" },
         { label: "Pay contractors in Mexico", href: "/business/pay-contractors-in-mexico" },

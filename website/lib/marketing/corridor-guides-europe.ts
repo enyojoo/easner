@@ -120,11 +120,11 @@ function guideFor(entry: EuroCountry): CorridorGuide {
     euro
       ? {
           title: "They're paid in euros",
-          description: `${entry.country} uses the euro. You pay from your USD balance, and the rate, the fees and what they receive are shown before you confirm.`,
+          description: `${entry.country} uses the euro. You pay from your USD balance in dollars.`,
         }
       : {
           title: `Paid in euros, not ${entry.local!.adjective} ${entry.local!.name}`,
-          description: `Easner pays euros into bank accounts in ${place}. If your contractor's account is in ${entry.local!.adjective} ${entry.local!.name}, their bank may convert the euros. The rate, the fees and what they receive in euros are shown before you confirm.`,
+          description: `Easner pays euros into bank accounts in ${place}. If your contractor's account is in ${entry.local!.adjective} ${entry.local!.name}, their bank may convert the euros.`,
         },
   ]
 
@@ -136,11 +136,11 @@ function guideFor(entry: EuroCountry): CorridorGuide {
     euro
       ? {
           question: `What currency does a contractor in ${place} receive?`,
-          answer: `Euros (EUR), by bank transfer. You pay from your Easner Business balance in dollars. The rate, the fees and what the recipient gets are shown before you confirm.`,
+          answer: `Euros (EUR), by bank transfer. You pay from your Easner Business balance in dollars. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.`,
         }
       : {
           question: `Does a contractor in ${place} receive euros or ${entry.local!.adjective} ${entry.local!.name}?`,
-          answer: `Euros (EUR), by bank transfer. Easner pays euros into bank accounts in ${place}. If the contractor's account is in ${entry.local!.adjective} ${entry.local!.name}, their bank may convert the euros. The rate, the fees and what the recipient gets are shown before you confirm.`,
+          answer: `Euros (EUR), by bank transfer. Easner pays euros into bank accounts in ${place}. If the contractor's account is in ${entry.local!.adjective} ${entry.local!.name}, their bank may convert the euros. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing.`,
         },
   ]
 

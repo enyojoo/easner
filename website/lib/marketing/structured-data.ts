@@ -37,7 +37,7 @@ export function organizationJsonLd() {
       "Business banking",
       "Payroll for international teams",
       "Online checkout and payment links",
-      "Platform payouts",
+      "Paying people on a platform",
       "Invoicing",
       "USDC",
       "USDT",

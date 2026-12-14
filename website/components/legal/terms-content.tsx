@@ -52,10 +52,10 @@ export function TermsPolicyPage() {
           <strong>Products (availability depends on verification, jurisdiction, partner enablement, and, where stated, a signed contract):</strong>
         </p>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
-          <li><strong>Global banking:</strong> USD and other core accounts (and additional currencies where enabled), pay-in and pay-out, regional corridors where launched, and stablecoin flows where enabled</li>
+          <li><strong>Global banking:</strong> USD and other core accounts (and additional currencies where supported), pay-in and pay-out, regional corridors where launched, and stablecoin flows where supported</li>
           <li><strong>More accounts:</strong> Additional currency accounts (for example EUR, GBP) where offered</li>
-          <li><strong>Collections:</strong> Invoicing, payment Terminal, and QR Pay where enabled</li>
-          <li><strong>Payroll:</strong> Wage and contractor disbursements where enabled</li>
+          <li><strong>Collections:</strong> Invoicing, payment Terminal, and QR Pay where supported</li>
+          <li><strong>Payroll:</strong> Wage and contractor disbursements where supported</li>
           <li><strong>Online payments:</strong> Card payments on invoices, with settlement to your Easner balance when enabled</li>
           <li><strong>Easner Checkout:</strong> Hosted checkout, payment links, embed, subscriptions, and related tools for a business’s own customers</li>
           <li><strong>Easner Connect:</strong> Paying payees into their own Easner accounts</li>
@@ -64,7 +64,7 @@ export function TermsPolicyPage() {
           <li><strong>Express deposits:</strong> Add USD (or EUR, when that is the paying currency) from a card, Apple Pay, Google Pay, or ACH debit (US bank)</li>
           <li><strong>Membership plans:</strong> Ease and paid plans (for example Ease Plus, Ease Pro)</li>
           <li><strong>Cards:</strong> Personal or business cards <strong>when approved and launched</strong> (not generally available today)</li>
-          <li><strong>Wallet and stablecoin:</strong> Deposit addresses and wallet-initiated sends where enabled</li>
+          <li><strong>Wallet and stablecoin:</strong> Deposit addresses and wallet-initiated sends where supported</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
           Cross-border and local pay-in/pay-out corridors (for example mobile money or local bank rails in Africa, Latin America, Asia, and other regions) may be offered to eligible users with approved verification. Corridor availability depends on partners and destination – not a separate regional banking account product unless we expressly launch one.
@@ -78,14 +78,14 @@ export function TermsPolicyPage() {
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">4. The Services</h2>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Easner Personal Banking</h3>
         <p className="text-web-body leading-relaxed mb-4">
-          For individuals, the Services may include account registration, identity verification, sending and receiving money, currency accounts and conversion, virtual account and stablecoin receive options, <strong>Express deposits</strong> in Add money, recipients, <strong>EASETAG</strong> transfers, mobile-money and local corridor flows where enabled, payroll receiving where invited by an employer, transaction history, and security features such as multi-factor authentication and biometric unlock where supported. Intended for consumers <strong>18 or older</strong> in supported jurisdictions.
+          For individuals, the Services may include account registration, identity verification, sending and receiving money, currency accounts and conversion, virtual account and stablecoin receive options, <strong>Express deposits</strong> in Add money, recipients, <strong>EASETAG</strong> transfers, mobile-money and local corridor flows where supported, payroll receiving where invited by an employer, transaction history, and security features such as multi-factor authentication and biometric unlock where supported. Intended for consumers <strong>18 or older</strong> in supported jurisdictions.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           Card products shown in the app may be labeled coming soon and are <strong>not</strong> available until we launch cards with a licensed partner.
         </p>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Easner Business Banking</h3>
         <p className="text-web-body leading-relaxed mb-4">
-          For businesses, the Services may include organization onboarding, team access controls, multi-currency accounts, fund-balance and payouts (including cross-border corridors where enabled), <strong>Express deposits</strong> in Add money, <strong>payroll</strong> (people, runs, and disbursements), <strong>collections</strong> (invoicing, payment Terminal, and QR Pay where enabled), <strong>online payments</strong> (card acceptance on invoices where enabled), customer directory, wallet and stablecoin sends where enabled, and reporting. The account owner is responsible for authorized users’ actions. Only an account owner can set up Express deposits on a business.
+          For businesses, the Services may include organization onboarding, team access controls, multi-currency accounts, fund-balance and payouts (including cross-border corridors where supported), <strong>Express deposits</strong> in Add money, <strong>payroll</strong> (people, runs, and disbursements), <strong>collections</strong> (invoicing, payment Terminal, and QR Pay where supported), <strong>online payments</strong> (card acceptance on invoices where supported), customer directory, wallet and stablecoin sends where supported, and reporting. The account owner is responsible for authorized users’ actions. Only an account owner can set up Express deposits on a business.
         </p>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Licensed partner services</h3>
         <p className="text-web-body leading-relaxed mb-4">
@@ -102,7 +102,7 @@ export function TermsPolicyPage() {
           Plan prices, billing period, trials, promotional offers, and included benefits (such as reduced Easner fees per transfer or included free payouts or withdrawals) are shown before you confirm purchase and in the customer portal. Benefits apply as described at purchase; <strong>money movement is not blocked</strong> solely for being on a free plan unless we state otherwise for a non-monetary feature limit.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
-          You authorize us and our payment processor to charge your payment method on file for plan fees and applicable taxes. You may cancel or change plans through the flows we provide (including the Easner customer portal where enabled). Cancellation stops future plan charges; it does not by itself close your banking account or reverse past charges except where required by law.
+          You authorize us and our payment processor to charge your payment method on file for plan fees and applicable taxes. You may cancel or change plans through the flows we provide (including the Easner customer portal where supported). Cancellation stops future plan charges; it does not by itself close your banking account or reverse past charges except where required by law.
         </p>
         <ExpressDepositsTerms />
         <CheckoutTerms />
@@ -111,7 +111,7 @@ export function TermsPolicyPage() {
         <WhiteLabelTerms />
         <h3 className="text-lg font-semibold text-web-ink mb-2">Online payments (Business)</h3>
         <p className="text-web-body leading-relaxed mb-4">
-          Where enabled, Easner Business Banking may let you accept <strong>card payments on invoices</strong>. Funds are processed by licensed partners and, when settlement succeeds, credited toward your eligible Easner balance. For <strong>new accounts</strong>, those funds may take <strong>up to 7 days</strong> to be credited for use, including payouts to an external US bank account. After that, funds are credited on ordinary settlement timing. Fees, risk reviews, and partner rules may still delay or withhold settlement.
+          Where supported, Easner Business Banking may let you accept <strong>card payments on invoices</strong>. Funds are processed by licensed partners and, when settlement succeeds, credited toward your eligible Easner balance. For <strong>new accounts</strong>, those funds may take <strong>up to 7 days</strong> to be credited for use, including payouts to an external US bank account. After that, funds are credited on ordinary settlement timing. Fees, risk reviews, and partner rules may still delay or withhold settlement.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           By enabling online payments you represent that:
@@ -126,11 +126,11 @@ export function TermsPolicyPage() {
         </p>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Payroll (Business and invited employees)</h3>
         <p className="text-web-body leading-relaxed mb-4">
-          Where enabled, businesses may run payroll and disburse wages or contractor payments to eligible recipients (including employees invited to receive via Easner Personal Banking). You are solely responsible for employment classification, wage-and-hour compliance, tax withholding and reporting, and accurate payroll instructions. Easner does not act as your employer of record or tax advisor.
+          Where supported, businesses may run payroll and disburse wages or contractor payments to eligible recipients (including employees invited to receive via Easner Personal Banking). You are solely responsible for employment classification, wage-and-hour compliance, tax withholding and reporting, and accurate payroll instructions. Easner does not act as your employer of record or tax advisor.
         </p>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Digital asset and wallet services</h3>
         <p className="text-web-body leading-relaxed mb-4">
-          Where enabled, wallet and stablecoin features may be supported through licensed infrastructure partners. This can include stablecoin deposit addresses (for example USDC or EURC on supported networks), wallet-initiated sends through approved corridors (primarily on <strong>Easner Business Banking</strong>), Terminal and QR Pay collections denominated in supported assets, and balance visibility tied to partner-managed infrastructure.
+          Where supported, wallet and stablecoin features may be supported through licensed infrastructure partners. This can include stablecoin deposit addresses (for example USDC or EURC on supported networks), wallet-initiated sends through approved corridors (primarily on <strong>Easner Business Banking</strong>), Terminal and QR Pay collections denominated in supported assets, and balance visibility tied to partner-managed infrastructure.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
           Digital asset balances are <strong>not bank deposits</strong> and are not FDIC insured. Blockchain transactions may be public and irreversible. You are responsible for correct addresses, memos, and recipient details.
@@ -185,7 +185,7 @@ export function TermsPolicyPage() {
           <li>Ensure payouts, invoices, payroll, online payments, and collections reflect legitimate activity</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
-          <strong>Business users</strong> must maintain accurate ownership and signatory information, control team access, and use collections, payroll, and online-payment features in compliance with applicable law (including card-network and partner rules where enabled).
+          <strong>Business users</strong> must maintain accurate ownership and signatory information, control team access, and use collections, payroll, and online-payment features in compliance with applicable law (including card-network and partner rules where supported).
         </p>
         <p className="text-web-body leading-relaxed">
           We share information with partners and service providers only as needed to deliver the Services. We do not sell your personal information.
@@ -195,10 +195,10 @@ export function TermsPolicyPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">7. Fees and Exchange Rates</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          <strong>Fees, charges, and exchange rates may apply</strong> depending on product, corridor, currency pair, payment method, membership plan, and partner costs (including payment-processor fees for card acceptance and partner corridor fees). <strong>Membership subscription fees</strong> are shown at plan purchase. Transfer and conversion fees are <strong>shown before you confirm</strong> a transaction or enable a feature unless otherwise required by law.
+          <strong>Fees, charges, and exchange rates may apply</strong> depending on product, corridor, currency pair, payment method, membership plan, and partner costs (including payment-processor fees for card acceptance and partner corridor fees). <strong>Membership subscription fees</strong> are shown at plan purchase. Transfer and conversion fees are <strong>listed on the pricing page</strong> unless otherwise required by law.
         </p>
         <p className="text-web-body leading-relaxed mb-4">
-          Rates may include a margin relative to reference or partner pricing. Third-party fees (bank charges, network fees, card scheme fees, on-chain gas) may also apply.
+          We do not add a margin to exchange rates. Third-party fees (bank charges, network fees, card scheme fees, on-chain gas) may also apply.
         </p>
         <p className="text-web-body leading-relaxed">
           Self-serve fees are published on the <PolicyLink href="/pricing">pricing page</PolicyLink>. Ease Gold, White-label, and API fees, and any notice periods for those fees, are in the signed contract.
@@ -346,13 +346,13 @@ function ExpressDepositsTerms() {
     <>
       <h3 className="text-lg font-semibold text-web-ink mb-2">Express deposits</h3>
       <p className="text-web-body leading-relaxed mb-4">
-        <strong>Express deposits</strong> is part of the Services covered by these Terms. Where enabled, people and businesses can add USD (or EUR, when that is the paying currency) to their Easner balance from a <strong>card</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>, or <strong>ACH debit</strong> (US bank). It is available in Add money in the app and in Business, and as a hosted or embed checkout that a Platform merchant can send a customer through. Easner still runs that funnel.
+        <strong>Express deposits</strong> is part of the Services covered by these Terms. Where supported, people and businesses can add USD (or EUR, when that is the paying currency) to their Easner balance from a <strong>card</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>, or <strong>ACH debit</strong> (US bank). It is available in Add money in the app and in Business, and as a hosted or embed checkout that a Platform merchant can send a customer through. Easner still runs that funnel.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         Express deposits is an instant-style way to add money. Your balance is credited <strong>when the payment clears</strong>. Card and wallet payments typically clear faster than ACH. We do not promise instant settlement for every method.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
-        A processing fee is quoted before you pay, as one fee line. Rates can change. Express deposits is not available in every region. Limits apply (for example a daily card cap, and EUR pay-in below €1,000). You may save at most two cards.
+        The Express deposits processing fee is listed on the pricing page, as one fee line. Rates can change. Express deposits is not available in every region. Limits apply (for example a daily card cap, and EUR pay-in below €1,000). You may save at most two cards.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         Setup can require extra identity checks (details, ID, selfie, and sometimes a Social Security number). Card details go to the <strong>payment partner</strong>; Easner does not see them. You must accept these Terms and the payment partner’s terms and privacy notice in the product.
@@ -369,7 +369,7 @@ function CheckoutTerms() {
     <>
       <h3 className="text-lg font-semibold text-web-ink mb-2">Easner Checkout</h3>
       <p className="text-web-body leading-relaxed mb-4">
-        <strong>Easner Checkout</strong> is part of the Services covered by these Terms. Where enabled, businesses may use it to accept payments from their customers via hosted checkout, payment links, embed, subscriptions, and related tools.         Payments settle to the business’s Easner account.
+        <strong>Easner Checkout</strong> is part of the Services covered by these Terms. Where supported, businesses may use it to accept payments from their customers via hosted checkout, payment links, embed, subscriptions, and related tools.         Payments settle to the business’s Easner account.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         For <strong>new accounts</strong>, funds from Checkout may take <strong>up to 7 days</strong> to be credited for use, including payouts to an external US bank account. After that, funds are credited on ordinary settlement timing. We or a partner may take longer where required for risk, compliance, or partner rules.
@@ -395,7 +395,7 @@ function BankingApiTerms() {
     <>
       <h3 className="text-lg font-semibold text-web-ink mb-2">Banking API</h3>
       <p className="text-web-body leading-relaxed mb-4">
-        Where enabled under a signed contract, the <strong>Banking API</strong> lets a platform verify its own customers, open accounts, collect, and send payouts from its product. It is not Connect and not White-label. API credentials and sandbox access are issued during commercial onboarding.
+        Under a signed contract, the <strong>Banking API</strong> lets a platform verify its own customers, open accounts, collect, and send payouts from its product. It is not Connect and not White-label. API credentials and sandbox access are issued during commercial onboarding.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         These Terms apply to the platform’s Easner account and API use. Fees, limits, support, and any extra commercial terms are in the signed contract. If that contract conflicts with these Terms on a commercial point, the signed contract controls for that engagement. End users the platform onboards remain subject to verification, these Terms to the extent they use Easner, and licensed-partner terms.
@@ -412,7 +412,7 @@ function WhiteLabelTerms() {
     <>
       <h3 className="text-lg font-semibold text-web-ink mb-2">White-label</h3>
       <p className="text-web-body leading-relaxed mb-4">
-        Where enabled under a signed contract, <strong>White-label</strong> is a payments product that runs under the client’s name, logo, and colour on Easner infrastructure. Easner operates verification, screening, and the underlying rails. The client operates the brand. It is not Connect and not the Banking API.
+        Under a signed contract, <strong>White-label</strong> is a payments product that runs under the client’s name, logo, and colour on Easner infrastructure. Easner operates verification, screening, and the underlying rails. The client operates the brand. It is not Connect and not the Banking API.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         These Terms apply to the client’s Easner account and White-label program. Fees, branding, corridors, and any extra commercial terms are in the signed contract. If that contract conflicts with these Terms on a commercial point, the signed contract controls for that engagement. People who use the branded product remain subject to verification, these Terms to the extent they use Easner, and licensed-partner terms.
@@ -426,7 +426,7 @@ function ConnectTerms() {
     <>
       <h3 className="text-lg font-semibold text-web-ink mb-2">Easner Connect</h3>
       <p className="text-web-body leading-relaxed mb-4">
-        <strong>Easner Connect</strong> is part of the Services covered by these Terms. You accept it when you accept these Terms at signup. There is no separate checkbox, gate, or extra screen when Connect is turned on. Where enabled, businesses use Connect to pay payees into the payee’s own Easner account.
+        <strong>Easner Connect</strong> is part of the Services covered by these Terms. You accept it when you accept these Terms at signup. There is no separate checkbox, gate, or extra screen when Connect is turned on. Where supported, businesses use Connect to pay payees into the payee’s own Easner account.
       </p>
       <p className="text-web-body leading-relaxed mb-4">
         Fees for Connect are published on the <PolicyLink href="/pricing">pricing page</PolicyLink> for self-serve plans. Ease Gold, White-label, and API fees are agreed in a contract. Prices are in USD and exclude taxes.

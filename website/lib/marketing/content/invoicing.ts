@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL } from "../constants"
+import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
 
 export const invoicingDefinition: AnswerDefinition = {
   term: "Easner Invoicing",
@@ -9,7 +9,7 @@ export const invoicingDefinition: AnswerDefinition = {
   facts: [
     {
       term: "How customers pay",
-      definition: "Card, Apple Pay or Google Pay, bank transfer, or stablecoins where enabled, from one hosted invoice page.",
+      definition: "Card, Apple Pay or Google Pay, bank transfer, or stablecoins on supported networks, from one hosted invoice page.",
     },
     {
       term: "Invoicing vs Payment Links vs Checkout",
@@ -44,17 +44,17 @@ export const invoicingContent: ProductPageContent = {
   },
   keyFacts: [
     { label: "What it is", value: "An itemized invoice to a named customer" },
-    { label: "How customers pay", value: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin where enabled" },
+    { label: "How customers pay", value: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin on supported networks" },
     { label: "Customer page", value: "A hosted invoice page where they can pay or download a PDF" },
     { label: "Settles to", value: "Your Easner Business ledger" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
   integrationSteps: [
     { title: "Create the invoice", description: "Create an itemized invoice in Easner Business, with line items for a named customer." },
     { title: "Share the page", description: "Send the hosted invoice page so your customer can pay or download a PDF." },
-    { title: "Get paid", description: "Customers pay by card, Apple Pay or Google Pay, bank transfer, or stablecoins where enabled. Every payment lands in the same Easner Business ledger." },
+    { title: "Get paid", description: "Customers pay by card, Apple Pay or Google Pay, bank transfer, or stablecoins on supported networks. Every payment lands in the same Easner Business ledger." },
   ],
   hero: {
     h1: "Send an invoice. Get back to business.",
@@ -62,6 +62,7 @@ export const invoicingContent: ProductPageContent = {
       "Create and share invoices from Easner Business, on the same stablecoin infrastructure behind every payment. Let customers pay online, by bank transfer, or with supported stablecoins, and track each payment from your dashboard.",
     visualSlot: "mkt-hero-invoicing-01",
     altText: "An invoice beside its Left to pay panel with Apple Pay and card",
+    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Start invoicing", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "invoicing_hero" },
       { label: "See Business banking", href: "/business", analyticsLocation: "invoicing_hero_business" },
@@ -169,7 +170,7 @@ export const invoicingContent: ProductPageContent = {
     {
       question: "How can customers pay an invoice?",
       answer:
-        "By card, Apple Pay or Google Pay, by bank transfer, or with stablecoins where enabled – all from the same hosted invoice page.",
+        "By card, Apple Pay or Google Pay, by bank transfer, or with stablecoins on supported networks, all from the same hosted invoice page.",
     },
     {
       question: "How are bank transfers matched to invoices?",
@@ -200,12 +201,12 @@ export const invoicingContent: ProductPageContent = {
     {
       question: "Can a customer pay an invoice with USDC?",
       answer:
-        "Yes, where enabled. A stablecoin invoice can show a USDC or EURC deposit address and a memo. The payment lands in the Easner Business balance.",
+        "Yes, on supported networks. A stablecoin invoice can show a USDC or EURC deposit address and a memo. The payment lands in the Easner Business balance.",
     },
     {
       question: "Can I send a stablecoin invoice?",
       answer:
-        "Yes, where enabled. The invoice can show a USDC or EURC deposit address and a memo. The payment lands in the Easner Business balance.",
+        "Yes, on supported networks. The invoice can show a USDC or EURC deposit address and a memo. The payment lands in the Easner Business balance.",
     },
     {
       question: "Where do Easner invoice payments go?",

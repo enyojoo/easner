@@ -14,7 +14,7 @@ export const personalDefinition: AnswerDefinition = {
     {
       term: "How to add money",
       definition:
-        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank). The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. You can also receive a bank transfer, or use a stablecoin deposit where enabled.",
+        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank). The Express deposits processing fee is listed on the Pricing page. Your balance is credited when the payment clears; ACH is slower than card, Apple Pay and Google Pay. You can also receive a bank transfer, or use a stablecoin deposit on supported networks.",
     },
   ],
   stepsHeadline: "How to open an Easner Personal Banking account",
@@ -98,10 +98,10 @@ export const personalContent: ProductPageContent = {
     { label: "Currencies", value: "USD and EUR, and GBP where supported" },
     { label: "Where", value: "iPhone, Android, and the [web](https://app.easner.com)" },
     { label: "Send to", value: "Bank accounts and mobile money in 80+ countries" },
-    { label: "Add money", value: "Express deposits (card, Apple Pay, Google Pay, or ACH), bank transfer, or stablecoin deposit where enabled" },
+    { label: "Add money", value: "Express deposits (card, Apple Pay, Google Pay, or ACH), bank transfer, or stablecoin deposit on supported networks" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
   ],
-  lastReviewed: "2026-11-27",
+  lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
   integrationSteps: [
     { title: "Download the app", description: "Get the Easner app on iPhone or Android, or open it on the web." },
@@ -127,7 +127,7 @@ export const personalContent: ProductPageContent = {
     {
       title: "Send money",
       description:
-        "Pay people and businesses by bank transfer, wallet, or mobile money. Stablecoin settlement moves it across borders.",
+        "Pay people and businesses by bank transfer or mobile money. Stablecoin settlement moves it across borders.",
       visualSlot: "mkt-ui-personal-send",
       altText: "Easner app send money screen",
     },
@@ -170,7 +170,7 @@ export const personalContent: ProductPageContent = {
     {
       title: "Family and friends abroad",
       description:
-        "Send support to people in 80+ countries, with fees and rates shown before you confirm.",
+        "Send support to people in 80+ countries. No exchange-rate markup. The fees on our pricing page are the whole cost.",
     },
     {
       title: "Students and families",
@@ -180,7 +180,8 @@ export const personalContent: ProductPageContent = {
     {
       title: "Freelancers and creators",
       description:
-        "Get paid by clients at home or overseas, then move earnings when you need them.",
+        "Get paid by clients at home or overseas, and by apps and websites that pay through Easner Connect. Keep your earnings in dollars, then move them when you need them.",
+      link: "/connect",
     },
     {
       title: "Living between countries",
@@ -204,19 +205,19 @@ export const personalContent: ProductPageContent = {
     {
       question: "What does Ease Plus cost?",
       answer:
-        "Ease Plus is $4.79 a month, billed yearly at $57.48 a year, or $5.99 a month. The transfer fee is 0.5% and the deposit fee is 0.40%. Ease is $0 a month, with a transfer fee of 1% and a deposit fee of 0.50%. Express deposits is quoted before you pay, by card, Apple Pay, Google Pay, or ACH; rates can change. An Easner Business account on Ease Plus or above covers that personal subscription. A free Ease business account does not. You choose the plan in the app, including the web app.",
+        "Ease Plus is $4.79 a month, billed yearly at $57.48 a year, or $5.99 a month. The transfer fee is 0.5% and the deposit fee is 0.40%. Ease is $0 a month, with a transfer fee of 1% and a deposit fee of 0.50%. Express deposits add money by card, Apple Pay, Google Pay, or ACH, with a processing fee listed on the Pricing page; rates can change. An Easner Business account on Ease Plus or above covers that personal subscription. A free Ease business account does not. You choose the plan in the app, including the web app.",
       links: [{ label: "Pricing", href: "/pricing" }],
     },
     {
       question: "How do I add money to my account?",
       answer:
-        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank), or receive a bank transfer to your account details. The processing fee is quoted before you pay. Your balance is credited when the payment clears; ACH is slower than card and wallets. Express deposits is not available in every region, and limits apply. Stablecoin deposits are also supported where enabled. A local currency deposit to your USD balance adds a little fee for that country.",
+        "Add money with Express deposits by card, Apple Pay, Google Pay, or ACH debit (US bank), or receive a bank transfer to your account details. The Express deposits processing fee is listed on the Pricing page. Your balance is credited when the payment clears; ACH is slower than card, Apple Pay and Google Pay. Express deposits is not available in every region, and limits apply. You can also deposit stablecoins on supported networks. A local currency deposit to your USD balance adds a little fee for that country.",
     },
     {
       question: "Where can I send money?",
       links: [{ label: "Check eligibility and restrictions", href: "/compliance" }],
       answer:
-        "To bank accounts and mobile money in 80+ countries, and to other Easner users by EASETAG. You see the fee, the rate and what your recipient gets before you confirm.",
+        "To bank accounts and mobile money in 80+ countries, and to other Easner users by EASETAG. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost. The transfer fee is 1% on Ease and 0.5% on Ease Plus, and Ease Plus has a monthly plan fee.",
     },
     {
       question: "How long does a transfer take?",
@@ -241,7 +242,7 @@ export const personalContent: ProductPageContent = {
     {
       question: "How do I send money to Nigeria or Mexico?",
       answer:
-        "From the Easner app, send from a USD balance. A recipient in Nigeria gets NGN by bank only. A recipient in Mexico gets MXN by bank. Fees and the exchange rate are shown before you confirm, including what the recipient gets.",
+        "From the Easner app, send from a USD balance. A recipient in Nigeria gets NGN by bank only. A recipient in Mexico gets MXN by bank. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost. The transfer fee is 1% on Ease and 0.5% on Ease Plus, and Ease Plus has a monthly plan fee.",
     },
     {
       question: "What is an EASETAG?",

@@ -47,11 +47,11 @@ test("round half up, cap, and floor", () => {
 test("FAQ examples match section 6 wording", () => {
   assert.equal(
     checkoutFeeFaqAnswer,
-    "Checkout is priced by plan, and the fee gets lower on each plan. A card payment of $100 costs $4.70 on Ease, $4.50 on Ease Plus and $4.30 on Ease Pro. A bank payment of $100 costs $2.50, $2.20 and $1.90. Bank payments have a cap, so a large payment costs no more than $50 on Ease, $40 on Ease Plus and $30 on Ease Pro. On Ease Gold, talk to us.",
+    "Checkout is priced by plan, and the fee gets lower on each plan. A card payment of $100 costs $4.70 on Ease, $4.50 on Ease Plus and $4.30 on Ease Pro. A bank payment of $100 costs $2.50, $2.20 and $1.90. Bank payments have a cap, so a large payment costs no more than $50 on Ease, $40 on Ease Plus and $30 on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee; see Pricing. On Ease Gold, talk to us.",
   )
   assert.equal(
     connectFeeFaqAnswer,
-    "Easner Connect lets a platform pay the people who earn on it, into their own Easner accounts. Each payment costs the platform a small fee, and receiving is free for the person. A $100 payment costs $1.00 on Ease, $0.60 on Ease Plus and $0.45 on Ease Pro. A $1,000 payment costs $7.75, $4.20 and $3.15. Each plan has a cap per payment: $20, $15 and $10. Everyone who is paid verifies their own Easner account first.",
+    "Easner Connect lets a platform pay the people who earn on it, into their own Easner accounts. Each payment costs the platform a small fee, and receiving is free for the person. A $100 payment costs $1.00 on Ease, $0.60 on Ease Plus and $0.45 on Ease Pro. A $1,000 payment costs $7.75, $4.20 and $3.15. Each plan has a cap per payment: $20, $15 and $10. Ease Plus and Ease Pro have a monthly plan fee; see Pricing. Everyone who is paid verifies their own Easner account first.",
   )
   assert.match(whichPlanFaqAnswer, /Ease for a business that is just starting/)
   assert.doesNotMatch(whichPlanFaqAnswer, /payout/i)

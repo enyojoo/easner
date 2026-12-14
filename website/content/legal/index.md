@@ -66,7 +66,7 @@ Checkout pages show **Terms** and **Privacy** in the pay column; merchant-specif
 
 ## Digital assets and wallet
 
-Stablecoin receive, wallet sends, and related features where enabled.
+Stablecoin receive, wallet sends, and related features where supported.
 
 | Document | Description |
 |----------|-------------|

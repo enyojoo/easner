@@ -16,14 +16,14 @@ export function PersonalBankingDisclosurePage() {
           Easner is a <strong>financial technology company, not a bank</strong>. Easner does not offer FDIC or equivalent deposit insurance and does not itself hold customer deposits.
         </p>
         <p className="text-web-body leading-relaxed">
-          Identity verification, virtual accounts, fiat pay-in and pay-out, money transmission, and card acceptance (where enabled) are provided by <strong>licensed partners</strong> under their licenses and terms. The regulated provider for a specific service is identified in hosted onboarding, funding instructions, and transaction records where required.
+          Identity verification, virtual accounts, fiat pay-in and pay-out, money transmission, and card acceptance (where supported) are provided by <strong>licensed partners</strong> under their licenses and terms. The regulated provider for a specific service is identified in hosted onboarding, funding instructions, and transaction records where required.
         </p>
       </section>
 
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">Products and verification</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          Access depends on successful <strong>verification</strong>, your jurisdiction, and product availability – not on numbered “tiers.” Typical products include <strong>global banking</strong> (accounts, send and receive, corridors where enabled), <strong>more accounts</strong> (additional currencies where offered), <strong>Express deposits</strong> (Add money by card, Apple Pay, Google Pay, or ACH where enabled), <strong>cards</strong> (when launched), and <strong>wallet / stablecoin</strong> features where enabled. Additional verification steps may be required for certain destinations or products.
+          Access depends on successful <strong>verification</strong>, your jurisdiction, and product availability – not on numbered “tiers.” Typical products include <strong>global banking</strong> (accounts, send and receive, corridors where supported), <strong>more accounts</strong> (additional currencies where offered), <strong>Express deposits</strong> (Add money by card, Apple Pay, Google Pay, or ACH where supported), <strong>cards</strong> (when launched), and <strong>wallet / stablecoin</strong> features where supported. Additional verification steps may be required for certain destinations or products.
         </p>
         <p className="text-web-body leading-relaxed">
           See the <PolicyLink href="/compliance">KYC/KYB and AML Policy</PolicyLink> for residence rules.
