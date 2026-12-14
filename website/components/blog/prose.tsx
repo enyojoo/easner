@@ -1,13 +1,6 @@
 import Link from "next/link"
 import { Fragment, type ReactNode } from "react"
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  Info,
-  Layers,
-} from "lucide-react"
+import { AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, Info } from "lucide-react"
 import {
   PRODUCT_PAGES,
   SITE_ORIGIN,
@@ -23,6 +16,7 @@ import { OpenAccountButton } from "@/components/marketing/open-account-dialog"
 import { highlight } from "@/lib/blog/highlight"
 import { mediaUrl } from "@/lib/blog/urls"
 import { NAV_SECTIONS } from "@/lib/nav-config"
+import { NAV_ICONS } from "@/lib/nav-icons"
 import { CopyButton } from "./copy-button"
 import { EmbedFacade } from "./embed-facade"
 import { HeadingAnchor } from "./heading-anchor"
@@ -86,8 +80,7 @@ function Inline({ nodes }: { nodes?: AnyNode[] }) {
   )
 }
 
-const productLine = (path: string) =>
-  NAV_SECTIONS.flatMap((s) => s.items).find((item) => item.href === path)?.description ?? ""
+const productNav = (path: string) => NAV_SECTIONS.flatMap((section) => section.items).find((item) => item.href === path)
 
 function CtaBlock({ node, ctx }: { node: AnyNode; ctx: Ctx }) {
   const a = (node.attrs ?? {}) as { variant: string; heading?: string; body?: string; label?: string; href?: string }
@@ -321,17 +314,23 @@ function renderBlock(node: AnyNode, key: number, ctx: Ctx): ReactNode {
     case "productCard": {
       const product = PRODUCT_PAGES[a.product as ProductSlug]
       if (!product) return null
+      const nav = productNav(product.path)
+      const Icon = nav ? NAV_ICONS[nav.icon] : Info
+      const lead = typeof a.lead === "string" ? a.lead.trim() : ""
       return (
-        <Link key={key} href={product.path} className="bp-prod">
-          <span className="pi">
-            <Layers size={20} aria-hidden="true" />
-          </span>
-          <div>
-            <b>{product.label}</b>
-            <span>{productLine(product.path)}</span>
-          </div>
-          <ArrowRight className="go" size={18} aria-hidden="true" />
-        </Link>
+        <div key={key} className="bp-prod-wrap">
+          {lead ? <p>{lead}</p> : null}
+          <Link href={product.path} className="bp-prod">
+            <span className="pi">
+              <Icon size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <b>{product.label}</b>
+              <span>{nav?.description ?? ""}</span>
+            </div>
+            <ArrowRight className="go" size={18} aria-hidden="true" />
+          </Link>
+        </div>
       )
     }
     case "embed":

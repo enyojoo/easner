@@ -34,7 +34,8 @@ test("squareCropFromView", () => {
 })
 test("size and upload validation", () => {
   assert.equal(validateCoverSize(2400, 1350), null)
-  assert.match(validateCoverSize(1200, 800)!, /1600/)
+  assert.match(validateCoverSize(1600, 900)!, /2400/)
+  assert.match(validateCoverSize(1200, 800)!, /2400/)
   assert.equal(validateAvatarSize(400, 400), null)
   assert.match(validateAvatarSize(399, 800)!, /400/)
   assert.equal(validateUpload({ type: "image/webp", size: 1000 }), null)

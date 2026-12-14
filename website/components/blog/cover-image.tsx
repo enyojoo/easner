@@ -11,6 +11,8 @@ interface CoverImageProps {
   aspect?: string
   sizes: string
   priority?: boolean
+  /** Serve the file as uploaded. Used for the post header, where a recompressed rendition reads as blur. */
+  original?: boolean
   className?: string
   /** Intrinsic size hints (no layout shift). The box crops with object-fit. */
   width?: number
@@ -28,6 +30,7 @@ export function CoverImage({
   aspect = "aspect-video",
   sizes,
   priority,
+  original = false,
   className,
   width = 1200,
   height = 675,
@@ -43,7 +46,8 @@ export function CoverImage({
         height={height}
         sizes={sizes}
         priority={priority}
-        unoptimized={src.startsWith("/")}
+        quality={90}
+        unoptimized={original || src.startsWith("/")}
         className="h-full w-full object-cover"
         style={focal ? { objectPosition: `${Math.round(focal.x * 100)}% ${Math.round(focal.y * 100)}%` } : undefined}
       />

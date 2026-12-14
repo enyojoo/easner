@@ -87,16 +87,22 @@ test("alt on every image", () => {
   assert.equal(sev(ok, "image-alt"), "pass")
 })
 test("category", () => assert.equal(sev(run((i) => (i.post.category_id = null)), "category"), "error"))
-test("authors: none, incomplete, complete", () => {
-  assert.equal(sev(run((i) => (i.authors = [])), "authors"), "error")
-  assert.equal(sev(run((i) => (i.authors[0].avatar_path = null)), "authors"), "error")
+test("authors: none blocks, an incomplete profile does not", () => {
+  const none = run((i) => (i.authors = []))
+  assert.equal(sev(none, "authors"), "error")
+  assert.equal(none.canPublish, false)
+  const photo = run((i) => (i.authors[0].avatar_path = null))
+  assert.equal(sev(photo, "authors"), "warning")
+  assert.equal(photo.canPublish, true)
   const missing = run((i) => {
     i.authors[0].title = ""
     i.authors[0].bio = null
-  }).items.find((i) => i.id === "authors")
-  assert.equal(missing?.severity, "error")
-  assert.match(missing?.detail ?? "", /Ada needs a title and a bio\./)
-  assert.equal(sev(run((i) => (i.authors[0].bio = null)), "authors"), "error")
+  })
+  const item = missing.items.find((i) => i.id === "authors")
+  assert.equal(item?.severity, "warning")
+  assert.match(item?.detail ?? "", /Ada needs a title and a bio\./)
+  assert.equal(missing.canPublish, true)
+  assert.equal(sev(run((i) => (i.authors[0].bio = null)), "authors"), "warning")
   assert.equal(sev(run((i) => (i.authors[0].bio = "Plain text bio")), "authors"), "pass")
 })
 test("internal links", () => {
@@ -104,6 +110,8 @@ test("internal links", () => {
   assert.equal(sev(bad, "links"), "error")
   const post = run((i) => { i.doc.content!.push(p("x", link("/blog/other"))); i.publishedSlugs = ["other"] })
   assert.equal(sev(post, "links"), "pass")
+  const country = run((i) => i.doc.content!.push(p("Nigeria", link("/business/pay-contractors-in-nigeria"))))
+  assert.equal(sev(country, "links"), "pass")
   const external = run((i) => i.doc.content!.push(p("x", link("https://example.com/nope"))))
   assert.equal(sev(external, "links"), "pass")
 })

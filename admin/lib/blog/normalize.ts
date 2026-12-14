@@ -19,7 +19,7 @@ const NODE_ATTRS: Record<string, readonly string[]> = {
   steps: ["name"],
   definition: ["term"],
   cta: ["variant", "heading", "body", "label", "href"],
-  productCard: ["product"],
+  productCard: ["product", "lead"],
   embed: ["provider", "url", "title"],
   sourceItem: ["title", "url", "publisher"],
   button: ["label", "href"],

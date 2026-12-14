@@ -54,6 +54,7 @@ export function LightboxImage({ src, alt, caption, width, height, layout, optimi
             width={width}
             height={height}
             sizes={layout === "column" ? "(min-width: 720px) 680px, 100vw" : "(min-width: 1024px) 960px, 100vw"}
+            quality={90}
             unoptimized={!optimize}
           />
         </button>

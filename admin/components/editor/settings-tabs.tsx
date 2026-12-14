@@ -215,7 +215,7 @@ export function PostTab({
         hint={
           viewer.role === "writer"
             ? "You are an author of your own posts. Add anyone who wrote it with you."
-            : "Pick who wrote this post. Each author needs a photo, a title and a bio before the post can publish."
+            : "Pick who wrote this post. A photo, a title and a bio complete the byline."
         }
       >
         <ul className="grid gap-1.5">

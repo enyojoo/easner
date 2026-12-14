@@ -40,7 +40,9 @@ const nextConfig = {
   transpilePackages: ["@easner/shared", "@easner/blog-content"],
   compress: true,
   images: {
-    formats: ["image/webp", "image/avif"],
+    // WebP only. AVIF is encoded well below the requested quality, which softens logos and fine detail.
+    formats: ["image/webp"],
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

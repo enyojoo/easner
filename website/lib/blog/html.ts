@@ -55,7 +55,8 @@ function block(node: AnyNode): string {
     case "cta": return a.heading ? `<p><strong>${esc(a.heading)}</strong>${a.body ? ` ${esc(a.body)}` : ""}</p>` : ""
     case "productCard": {
       const product = PRODUCT_PAGES[a.product as ProductSlug]
-      return product ? `<p><a href="${abs(product.path)}">${esc(product.label)}</a></p>` : ""
+      const lead = typeof a.lead === "string" && a.lead.trim() ? `<p>${esc(a.lead.trim())}</p>` : ""
+      return product ? `${lead}<p><a href="${abs(product.path)}">${esc(product.label)}</a></p>` : ""
     }
     case "embed": return `<p><a href="${safeHref(String(a.url ?? ""))}">${esc(a.title ?? a.url)}</a></p>`
     case "sources": return `<h3>Sources</h3><ol>${(node.content ?? []).map((s) => `<li><a href="${safeHref(String(s.attrs?.url ?? ""))}">${esc(s.attrs?.title)}</a></li>`).join("")}</ol>`

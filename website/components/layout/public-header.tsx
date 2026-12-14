@@ -2,29 +2,14 @@
 
 import * as React from "react"
 import Link from "next/link"
-import {
-  ArrowRight,
-  Briefcase,
-  Code2,
-  Coins,
-  CreditCard,
-  HandCoins,
-  Landmark,
-  Link2,
-  Palette,
-  ReceiptText,
-  ShoppingCart,
-  Smartphone,
-  User,
-  Users2,
-  type LucideIcon,
-} from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { OpenAccountButton, OpenAccountDialog } from "@/components/marketing/open-account-dialog"
 import { BrandLogo } from "@easner/shared"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { captureNavClick } from "@/lib/marketing/analytics"
 import { cn } from "@/lib/utils"
-import { NAV_LEADING_LINKS, NAV_LINKS, NAV_SECTIONS, NAV_TRAILING_LINKS, type NavIconName } from "@/lib/nav-config"
+import { NAV_LEADING_LINKS, NAV_LINKS, NAV_SECTIONS, NAV_TRAILING_LINKS } from "@/lib/nav-config"
+import { NavIcon } from "@/lib/nav-icons"
 
 export function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
@@ -340,26 +325,3 @@ function ChevronRightIcon({ className }: { className?: string }) {
   )
 }
 
-/** The same lucide icons as the homepage product grid (visual-slot.tsx), so the menu and the grid match. */
-const NAV_ICONS: Record<NavIconName, LucideIcon> = {
-  building: Landmark,
-  landmark: Landmark,
-  file: ReceiptText,
-  receipt: ReceiptText,
-  wallet: Smartphone,
-  card: CreditCard,
-  coins: Coins,
-  palette: Palette,
-  code: Code2,
-  briefcase: Briefcase,
-  user: User,
-  cart: ShoppingCart,
-  users: Users2,
-  handcoins: HandCoins,
-  link: Link2,
-}
-
-function NavIcon({ name, className }: { name: NavIconName; className?: string }) {
-  const Icon = NAV_ICONS[name]
-  return <Icon className={className} strokeWidth={2} aria-hidden="true" />
-}

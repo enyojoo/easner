@@ -20,6 +20,7 @@ import {
   faqPageJsonLd,
   howToJsonLd,
 } from "@/lib/marketing/structured-data"
+import { AuthorBio } from "./author-bio"
 import { Avatar } from "./avatar"
 import { AuthorSocials } from "./author-socials"
 import { Breadcrumb } from "./breadcrumb"
@@ -97,33 +98,27 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
       />
       <ReadingProgress slug={post.slug} enabled={!draft} />
 
-      <header className="mx-auto grid w-full max-w-7xl justify-items-start gap-4 px-4 pt-10 sm:px-6 md:pt-12 lg:px-8">
+      <header className="mx-auto grid w-full max-w-7xl justify-items-center gap-4 px-4 pt-10 text-center sm:px-6 md:pt-12 lg:px-8">
         <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.category.name, href: categoryPath(post.category.slug), accent: true }]} />
         <h1 className="max-w-[900px] text-balance font-display text-[26px] font-bold leading-[34px] tracking-[-0.015em] text-web-ink sm:text-[36px] sm:leading-[44px] lg:text-[44px] lg:leading-[54px]">
           {post.title}
         </h1>
         {post.excerpt && <p className="max-w-[46rem] text-[17px] leading-7 text-web-body sm:text-[19px] sm:leading-8 lg:text-[21px] lg:leading-[33px]">{post.excerpt}</p>}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-1">
-          <div className="flex items-center gap-3">
-            <span className="flex -space-x-2">
-              {post.authors.map((a) => (
-                <Avatar key={a.id} author={a} size={40} className="ring-2 ring-web-canvas" />
-              ))}
-            </span>
-            <div className="text-[13px] leading-[18px] text-web-meta">
-              <b className="block text-sm font-semibold text-web-ink">
-                {post.authors.map((a, i) => (
-                  <span key={a.id}>
-                    {i > 0 && ", "}
-                    <Link href={authorPath(a.slug)} className="hover:text-primary-text">{a.name}</Link>
-                  </span>
-                ))}
-              </b>
-              {post.authors[0]?.title}
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5 text-[13px] font-medium leading-[18px] text-web-body">
-            <span aria-hidden="true" className="hidden size-[3px] rounded-full bg-web-meta sm:block" />
+        <div className="grid justify-items-center gap-3 pt-1">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {post.authors.map((author) => (
+              <li key={author.id} className="flex items-center gap-3 text-left">
+                <Avatar author={author} size={40} />
+                <div className="text-[13px] leading-[18px] text-web-meta">
+                  <Link href={authorPath(author.slug)} className="block text-sm font-semibold text-web-ink hover:text-primary-text">
+                    {author.name}
+                  </Link>
+                  {author.title}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-[13px] font-medium leading-[18px] text-web-body">
             <span>Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time></span>
             {updated && (
               <>
@@ -148,9 +143,10 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
               focal={post.coverFocal}
               aspect="aspect-video lg:aspect-[21/9]"
               sizes="(min-width: 1280px) 1216px, 100vw"
-              width={1680}
-              height={720}
+              width={2400}
+              height={1350}
               priority
+              original
             />
           </div>
         </div>
@@ -178,7 +174,7 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
             <div className="min-w-0">
               <b className="block font-display text-base font-bold leading-[22px] text-web-ink">{a.name}</b>
               <span className="text-[13px] font-medium leading-[18px] text-web-meta">{[a.title, a.location].filter(Boolean).join(" · ")}</span>
-              {richPlain(a.bio) && <p className="mt-2 line-clamp-2 text-[15px] leading-6 text-web-body">{richPlain(a.bio)}</p>}
+              {richPlain(a.bio) && <AuthorBio text={richPlain(a.bio)} />}
               <div className="mt-2.5 flex flex-wrap gap-x-3.5 gap-y-1 text-sm font-semibold leading-5 text-web-link">
                 <Link href={authorPath(a.slug)} className="inline-block max-md:-my-3 max-md:py-3 hover:underline">All posts by {a.name.split(" ")[0]}</Link>
                 <AuthorSocials author={a} linkClassName="relative inline-flex size-6 items-center justify-center after:absolute after:-inset-2.5 after:content-[''] hover:text-primary-text" />

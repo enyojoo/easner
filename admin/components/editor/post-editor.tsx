@@ -50,7 +50,8 @@ import { normalizeDoc } from "@/lib/blog/normalize"
 import { prepareSave } from "@/lib/blog/derive"
 import { slugFromTitle } from "@/lib/blog/slug"
 import { KNOWN_SITE_PATHS } from "@/lib/blog/site-routes"
-import { validateUpload } from "@/lib/blog/crops"
+import { validateCoverSize, validateUpload } from "@/lib/blog/crops"
+import { readImageSize } from "@/lib/media"
 import { workflow } from "@/lib/blog/workflow"
 import { browserZone, scheduledLine } from "@/lib/blog/schedule"
 import { whenLabel } from "@/lib/blog/revision-format"
@@ -404,6 +405,9 @@ export function PostEditor({
     const problem = validateUpload(file)
     if (problem) return void toast.error(problem)
     try {
+      const size = await readImageSize(file)
+      const tooSmall = validateCoverSize(size.width, size.height)
+      if (tooSmall) return void toast.error(tooSmall)
       const media = await adapter.uploadImage(file, post.id)
       patch({ cover_path: media.path, cover_alt: post.cover_alt ?? media.alt ?? null })
     } catch (error) {

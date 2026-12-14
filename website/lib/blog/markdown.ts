@@ -92,7 +92,8 @@ function block(node: AnyNode): string {
     }
     case "productCard": {
       const product = PRODUCT_PAGES[a.product as ProductSlug]
-      return product ? `[${product.label}](${abs(product.path)})` : ""
+      const lead = typeof a.lead === "string" ? a.lead.trim() : ""
+      return product ? [lead, `[${product.label}](${abs(product.path)})`].filter(Boolean).join("\n\n") : ""
     }
     case "embed":
       return `[${a.title ?? a.url}](${a.url})`

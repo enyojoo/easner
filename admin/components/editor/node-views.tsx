@@ -361,6 +361,14 @@ export function ProductCardView({ node, updateAttributes, selected }: NodeViewPr
           options={(Object.keys(PRODUCT_PAGES) as ProductSlug[]).map((key) => ({ value: key, label: PRODUCT_PAGES[key].label }))}
         />
       </div>
+      <div className="mt-3">
+        <Text
+          label="Text"
+          value={node.attrs.lead}
+          onChange={(lead) => updateAttributes({ lead })}
+          placeholder="The line above the card, in your words"
+        />
+      </div>
     </NodeViewWrapper>
   )
 }

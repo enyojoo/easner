@@ -99,7 +99,12 @@ const Cta = block({
     href: dataAttr("href"),
   },
 })
-const ProductCard = block({ name: "productCard", atom: true, view: ProductCardView, attrs: { product: dataAttr("product", "business") } })
+const ProductCard = block({
+  name: "productCard",
+  atom: true,
+  view: ProductCardView,
+  attrs: { product: dataAttr("product", "business"), lead: dataAttr("lead", "") },
+})
 const Embed = block({
   name: "embed",
   atom: true,

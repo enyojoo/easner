@@ -167,7 +167,7 @@ export interface CtaNode {
 }
 export interface ProductCardNode {
   type: "productCard"
-  attrs: { product: ProductSlug }
+  attrs: { product: ProductSlug; lead?: string }
 }
 export interface EmbedNode {
   type: "embed"
@@ -520,7 +520,13 @@ const SPEC: Record<string, Spec> = {
   step: { children: SIMPLE_BLOCKS, min: 1, attrs: { name: str } },
   definition: { children: ["paragraph"], min: 1, attrs: { term: str } },
   cta: { children: "none", attrs: { variant: oneOf("open-account", "download-app", "book-call", "custom") } },
-  productCard: { children: "none", attrs: { product: (v) => typeof v === "string" && v in PRODUCT_PAGES } },
+  productCard: {
+    children: "none",
+    attrs: {
+      product: (v) => typeof v === "string" && v in PRODUCT_PAGES,
+      lead: (v) => v == null || typeof v === "string",
+    },
+  },
   embed: { children: "none", attrs: { provider: oneOf("youtube", "vimeo", "loom", "x", "other"), url } },
   sources: { children: ["sourceItem"], min: 1 },
   sourceItem: { children: "none", attrs: { title: str, url } },
