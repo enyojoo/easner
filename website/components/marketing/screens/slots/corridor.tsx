@@ -3,7 +3,7 @@
  * form with the exact details Easner asks for there. They show no rate and no amount, because those change.
  * Recipients are made up. Fields come from lib/marketing/corridor-guides.ts.
  */
-import { DetailRows, FieldLabel, PButton, PCard, PField, RateChip, BalanceChip, surface } from "../web-parts"
+import { DetailRows, FieldLabel, PButton, PCard, PField, BalanceChip, surface } from "../web-parts"
 import { RecipientAvatar } from "../app-parts"
 import { panel, type Canvas } from "../canvas"
 import { corridorGuides, type CorridorGuide } from "@/lib/marketing/corridor-guides"
@@ -25,7 +25,7 @@ function PayoutCard({ guide }: { guide: CorridorGuide }) {
         </span>
       </PField>
       <div className="mt-4">
-        <FieldLabel aside={<RateChip>No exchange-rate markup</RateChip>}>They receive</FieldLabel>
+        <FieldLabel>They receive</FieldLabel>
         <PField className="min-h-[72px] border-input/80 text-[40px] font-bold tracking-[-0.02em]">{currency}</PField>
       </div>
       <DetailRows

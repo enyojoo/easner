@@ -242,7 +242,7 @@ export const useCasePages: UseCasePage[] = [
       metadata: {
         title: "Pay Overseas Suppliers | International Supplier Payments",
         description:
-          "Pay suppliers and contractors abroad from one Easner Business balance, by bank or mobile money in 80+ countries. No exchange-rate markup. The fees on our pricing page are the whole cost.",
+          "Pay suppliers and contractors abroad from one Easner Business balance, by bank or mobile money in 80+ countries.",
         keywords: [
           "pay overseas suppliers",
           "international supplier payments",
@@ -253,7 +253,7 @@ export const useCasePages: UseCasePage[] = [
       },
       h1: "Pay suppliers abroad from one balance",
       subhead:
-        "Send from your Easner Business balance to bank accounts and mobile money in 80+ countries. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.",
+        "Send from your Easner Business balance to bank accounts and mobile money in 80+ countries.",
       definition: {
         term: "Paying overseas suppliers with Easner Business",
         question: "How do I pay overseas suppliers with Easner Business?",

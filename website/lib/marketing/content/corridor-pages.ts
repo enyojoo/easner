@@ -141,7 +141,7 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
   const content: ProductPageContent = {
     metadata: {
       title: `Pay Contractors in ${place} | ${guide.titleTail}`,
-      description: `Pay contractors in ${place} from your Easner Business balance. They receive ${country.currency} ${guide.delivery}. No exchange-rate markup. The fees on our pricing page are the whole cost.`,
+      description: `Pay contractors in ${place} from your Easner Business balance. They receive ${country.currency} ${guide.delivery}.`,
       keywords: guide.keywords,
     },
     keyFacts: [
@@ -157,7 +157,7 @@ function buildPage(guide: CorridorGuide, all: CorridorGuide[]): UseCasePage {
     lastReviewed: REVIEWED,
     hero: {
       h1: `Pay contractors in ${place} from one balance`,
-      subhead: `Pay your contractors and suppliers in ${place} from your Easner Business balance. They receive ${received}. No exchange-rate markup. The fees on our [pricing page](/pricing) are the whole cost.`,
+      subhead: `Pay your contractors and suppliers in ${place} from your Easner Business balance. They receive ${received}.`,
       visualSlot: slot,
       altText: `Easner Business payout screen for a contractor in ${place}, showing the recipient and the ${country.currency} they receive`,
       ctas: [
