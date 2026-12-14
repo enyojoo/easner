@@ -469,8 +469,9 @@ export function PostEditor({
         otherPosts: lookups.otherPosts.filter((other) => other.id !== post.id),
         knownPaths: KNOWN_SITE_PATHS,
         publishedSlugs: lookups.publishedSlugs,
+        role: viewer.role,
       }),
-    [post, title, excerpt, doc, flagged, lookups],
+    [post, title, excerpt, doc, flagged, lookups, viewer.role],
   )
 
   const goToItem = (item: ChecklistItem) => {
@@ -739,7 +740,7 @@ export function PostEditor({
                   An Editor sent this back with comments. Make the changes, then submit it again.
                 </Banner>
               ) : null}
-              {flagged && post.status !== "published" ? (
+              {flagged && viewer.role !== "owner" && post.status !== "published" ? (
                 <Banner tone="warning" icon={AlertTriangle}>
                   This post makes claims about {claimLabel(claims.matches.map((m) => m.label), post.claims_matches)}. A second Editor has to approve it before it can be published.
                 </Banner>
@@ -948,7 +949,7 @@ export function PostEditor({
         onOpenChange={setPublishOpen}
         mode={post.published_at ? "update" : "publish"}
         result={checklist}
-        review={review ? { ...review, flagged: review.flagged || flagged } : flagged ? { flagged, matches: claims.matches.map((m) => m.label), needed: 2, have: 0, approvals: [], creator: post.created_by, creator_is_editor: false } : null}
+        review={review ? { ...review, flagged: viewer.role !== "owner" && (review.flagged || flagged) } : flagged && viewer.role !== "owner" ? { flagged, matches: claims.matches.map((m) => m.label), needed: 2, have: 0, approvals: [], creator: post.created_by, creator_is_editor: false } : null}
         primaryLabel={dialogLabel}
         primaryIsApproval={flow.primary === "approve"}
         pending={busy}

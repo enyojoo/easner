@@ -52,9 +52,12 @@ export function workflow({ role, userId, post, review }: WorkflowInput): Workflo
     return { canEdit: false, primary: null, secondary: ["unarchive", "delete"], note: "Archived posts are read-only.", needsSecondEditor: false }
   }
 
+  // The owner is not held to the second-editor claims gate. Editors still are.
+  const claimsGate = post.claims_flagged && role !== "owner"
+
   // Scheduled is not live yet: the main action publishes now, and the schedule can move or go.
   if (status === "scheduled") {
-    const flaggedScheduler = post.claims_flagged && isAuthor
+    const flaggedScheduler = claimsGate && isAuthor
     return {
       canEdit: true,
       primary: flaggedScheduler ? null : "publish",
@@ -67,8 +70,8 @@ export function workflow({ role, userId, post, review }: WorkflowInput): Workflo
   const live = status === "published"
   // The author counts toward the two Editors when they are one, but can never be the one who publishes a flagged post.
   const have = (review?.have ?? 0) + 1
-  const needsSecondEditor = post.claims_flagged && have < REQUIRED_EDITORS
-  const flaggedAuthor = post.claims_flagged && isAuthor
+  const needsSecondEditor = claimsGate && have < REQUIRED_EDITORS
+  const flaggedAuthor = claimsGate && isAuthor
 
   if (live) {
     const secondary: SecondaryAction[] = ["unpublish", "archive"]
@@ -88,7 +91,7 @@ export function workflow({ role, userId, post, review }: WorkflowInput): Workflo
   }
 
   // draft or changes_requested
-  if (post.claims_flagged && (flaggedAuthor || needsSecondEditor)) {
+  if (claimsGate && (flaggedAuthor || needsSecondEditor)) {
     return {
       canEdit: true,
       primary: "submit",

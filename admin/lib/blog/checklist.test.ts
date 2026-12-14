@@ -134,6 +134,11 @@ test("claims flag is a warning and never imports the claims module", () => {
   const r = run((i) => (i.post.claims_flagged = true))
   assert.equal(sev(r, "claims"), "warning")
   assert.equal(r.canPublish, true)
+  const owner = run((i) => {
+    i.post.claims_flagged = true
+    i.role = "owner"
+  })
+  assert.equal(sev(owner, "claims"), undefined)
 })
 
 test("summary: warns when missing, never blocks", () => {

@@ -44,6 +44,16 @@ test("flagged posts need two editors: the first only approves, the second publis
   assert.equal(second.needsSecondEditor, false)
 })
 
+test("owner: a flagged post they created publishes, with no second-editor note", () => {
+  const draft = workflow(base({ role: "owner", userId: "ed1", post: { created_by: "ed1", claims_flagged: true } }))
+  assert.equal(draft.primary, "publish")
+  assert.equal(draft.needsSecondEditor, false)
+  assert.equal(draft.note, null)
+  const live = workflow(base({ role: "owner", userId: "ed1", post: { created_by: "ed1", status: "published", has_unpublished_changes: true, claims_flagged: true } }))
+  assert.equal(live.primary, "update")
+  assert.equal(live.needsSecondEditor, false)
+})
+
 test("flagged: the author-editor can never publish; they send it for review", () => {
   const draft = workflow(base({ post: { created_by: "ed1", claims_flagged: true } }))
   assert.equal(draft.primary, "submit")

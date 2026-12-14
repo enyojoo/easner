@@ -59,6 +59,8 @@ export interface ChecklistInput {
   otherPosts: ChecklistOtherPost[]
   knownPaths: string[]
   publishedSlugs: string[]
+  /** The owner is not held to the second-editor claims note. */
+  role?: "owner" | "editor" | "writer"
 }
 export interface ChecklistResult {
   items: ChecklistItem[]
@@ -227,8 +229,8 @@ export function runChecklist(input: ChecklistInput): ChecklistResult {
   if (brandWarnings.length) add({ id: "brand-warnings", severity: "warning", title: "Brand voice to look at", detail: `${sample(brandWarnings)}${brandWarnings.length > 3 ? ` and ${brandWarnings.length - 3} more` : ""}.`, action: { label: "Open the editor", target: "editor", at: brandWarnings[0].path } })
   if (!brand.length) add({ id: "brand", severity: "pass", title: "Brand voice", detail: "No banned words or missing qualifiers." })
 
-  // Claims
-  if (post.claims_flagged) {
+  // Claims. The owner publishes without a second editor, so the note is for editors.
+  if (post.claims_flagged && input.role !== "owner") {
     add({ id: "claims", severity: "warning", title: "Claims check", detail: "A second Editor has to approve this post before it goes live." })
   }
 
