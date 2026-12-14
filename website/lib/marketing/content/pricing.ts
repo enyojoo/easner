@@ -114,43 +114,6 @@ export const pricingFaq: FaqItem[] = [
   },
 ]
 
-export const easeGoldIncludes: { label: string; text: string }[] = [
-  { label: "Accounts", text: "USD, EUR and GBP balances with your own account details and stablecoin balances." },
-  { label: "Adding money", text: "Bank transfer, card, local bank, mobile money or stablecoin." },
-  { label: "Sending money", text: "To bank accounts, mobile money and stablecoin addresses." },
-  { label: "Payroll", text: "Unlimited people, with separate preparer and approver." },
-  {
-    label: "Getting paid",
-    text: "Invoices, payment links and Terminal for in-person payments, with volumes set in the contract.",
-  },
-  { label: "Team", text: "Unlimited users, with roles, approvals and limits." },
-  { label: "API keys and webhooks", text: "Included, as on every Business plan." },
-  {
-    label: "Checkout (optional)",
-    text: "Card and bank payments on your own website or app, with the money landing on your Easner balance.",
-  },
-  {
-    label: "Easner Connect (optional)",
-    text: "Pay the people who earn on your platform into their own verified Easner accounts, in US dollars, from your balance. Limits are agreed in the contract.",
-  },
-  { label: "Support", text: "A named account manager." },
-  {
-    label: "Pricing",
-    text: "Agreed in your contract. The plan fee is fixed monthly with no minimum, and fees don't go up during the 12-month initial term, except provider cost changes passed through at cost.",
-  },
-]
-
-export const planFit: { label: string; text: string }[] = [
-  { label: "A business that needs its own terms", text: "Ease Gold, or Ease Pro with custom terms." },
-  {
-    label: "A self-serve business on Ease, Ease Plus or Ease Pro",
-    text: "Sign up online at the published prices.",
-  },
-  { label: "A company that moves only its own money and wants the API", text: "Ease Gold." },
-  { label: "A platform that gives its users accounts", text: "Separate API pricing, through sales." },
-  { label: "A White-label operator", text: "Separate White-label pricing." },
-]
-
 export const pricingHero = {
   h1: "Pricing that fits your business",
   subhead:
