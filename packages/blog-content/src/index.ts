@@ -357,10 +357,18 @@ function blocksOfType(doc: AnyNode, type: string): AnyNode[] {
   return (doc.content ?? []).filter((block) => block.type === type)
 }
 
-/** The Summary block's text, or null. */
+/** `blog_posts.summary` rejects anything longer. The full block still renders from the document. */
+export const SUMMARY_MAX = 600
+
+/** The Summary block's text, or null. Longer answers are cut so publish can store them. */
 export function extractSummary(doc: AnyNode): string | null {
   const block = blocksOfType(doc, "summary")[0]
-  return block ? oneLine(plainText(block)) : null
+  if (!block) return null
+  const text = oneLine(plainText(block))
+  if (text.length <= SUMMARY_MAX) return text
+  const room = text.slice(0, SUMMARY_MAX - 1)
+  const space = room.lastIndexOf(" ")
+  return `${(space > 400 ? room.slice(0, space) : room).trimEnd()}…`
 }
 
 export function extractFaq(doc: AnyNode): { question: string; answer: string }[] {

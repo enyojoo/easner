@@ -80,6 +80,10 @@ test("heading ids are unique and withHeadingIds matches headings()", () => {
 
 test("extraction feeds the schema and llms.txt", () => {
   assert.equal(extractSummary(doc), "You can receive US payments in your name.")
+  const long = "word ".repeat(200).trim()
+  const cut = extractSummary({ type: "doc", content: [{ type: "summary", content: [p(long)] }] })!
+  assert.ok(cut.length <= 600)
+  assert.ok(cut.endsWith("…"))
   assert.deepEqual(extractFaq(doc), [{ question: "Do I need a US address?", answer: "No. Your details are issued once verified." }])
   assert.deepEqual(extractSteps(doc), [{ name: "Verify", text: "Finish verification." }])
 })

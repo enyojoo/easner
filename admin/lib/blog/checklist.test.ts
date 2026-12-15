@@ -155,4 +155,10 @@ test("summary: warns when missing, never blocks", () => {
   const none = run((i) => (i.doc = { type: "doc", content: i.doc.content?.filter((b) => b.type !== "summary") } as ChecklistInput["doc"]))
   assert.equal(sev(none, "summary"), "warning")
   assert.equal(none.canPublish, true)
+  const long = run((i) => {
+    const block = i.doc.content!.find((b) => b.type === "summary")!
+    block.content = [p("word ".repeat(200).trim())]
+  })
+  assert.equal(sev(long, "summary"), "warning")
+  assert.equal(long.canPublish, true)
 })
