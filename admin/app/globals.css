@@ -106,18 +106,21 @@
 .editor-prose h2 {
   font-size: 1.5rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-top: 2rem;
 }
 .editor-prose h3 {
   font-size: 1.25rem;
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-top: 1.5rem;
 }
 .editor-prose h4 {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-top: 1.25rem;
 }
 .editor-prose ul {
