@@ -12,6 +12,8 @@ test("every query is bounded and pinned to the day", () => {
   assert.equal(new Set(queries.map((q) => q.name)).size, queries.length)
   for (const q of queries) {
     assert.ok(q.query.includes(`toDate('${DAY}')`), q.name)
+    assert.ok(q.query.includes("properties.$host = 'www.easner.com'"), q.name)
+    assert.ok(!q.query.includes("business.easner.com"), q.name)
     if (q.name !== "totals_site" && q.name !== "totals_blog" && q.name !== "vitals_site") assert.match(q.query, /limit \d+/, q.name)
   }
 })

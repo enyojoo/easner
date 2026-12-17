@@ -68,7 +68,10 @@ const CONVERSION_TYPES = ["business_signup", "personal_app", "download", "dialog
 const SIGNUP_TYPES = ["business_signup", "personal_app"]
 
 const dayOf = (day: string) => `toDate(timestamp) = toDate('${day}')`
-const pageview = (day: string) => `event = '$pageview' and ${dayOf(day)}`
+/** The marketing site only. This PostHog project also receives the business app, the mobile app and the admin. */
+const WEBSITE_HOST = "(properties.$host = 'www.easner.com' or properties.$host = 'easner.com')"
+const websiteDay = (day: string) => `${dayOf(day)} and ${WEBSITE_HOST}`
+const pageview = (day: string) => `event = '$pageview' and ${websiteDay(day)}`
 
 function scopeWhere(scope: Scope): string {
   return scope === "site" ? "" : ` and ${IN_BLOG}`
@@ -89,7 +92,7 @@ export function hogqlQueries(day: string): Array<{ name: string; query: string }
   add("totals_blog", `select count() as views, count(distinct distinct_id) as visitors from events where ${pageview(day)} and ${IN_BLOG}`)
   add(
     "time",
-    `select properties.$prev_pageview_pathname as path, avg(toFloat(properties.$prev_pageview_duration)) as secs, count() as n from events where event = '$pageleave' and ${dayOf(day)} and properties.$prev_pageview_duration is not null group by path limit 2000`,
+    `select properties.$prev_pageview_pathname as path, avg(toFloat(properties.$prev_pageview_duration)) as secs, count() as n from events where event = '$pageleave' and ${websiteDay(day)} and properties.$prev_pageview_duration is not null group by path limit 2000`,
   )
   add(
     "sessions",
@@ -97,7 +100,7 @@ export function hogqlQueries(day: string): Array<{ name: string; query: string }
   )
   add(
     "ctas",
-    `select properties.page_path as path, properties.destination_type as kind, count() as n from events where event = 'cta_clicked' and ${dayOf(day)} group by path, kind limit 5000`,
+    `select properties.page_path as path, properties.destination_type as kind, count() as n from events where event = 'cta_clicked' and ${websiteDay(day)} group by path, kind limit 5000`,
   )
   for (const scope of SCOPES) {
     for (const [dimension, expression] of DIMENSION_PROPERTY) {
@@ -111,12 +114,12 @@ export function hogqlQueries(day: string): Array<{ name: string; query: string }
       `select ${scopeSelect(scope)}properties.$referring_domain as domain, properties.utm_source as utm_source, properties.utm_medium as utm_medium, count(distinct distinct_id) as visitors, count() as views from events where ${pageview(day)}${scopeWhere(scope)} group by ${scopeGroup(scope, "domain, utm_source, utm_medium")} order by visitors desc limit 3000`,
     )
   }
-  add("share_clicks", `select properties.slug as slug, properties.network as network, count() as n from events where event = 'post_shared' and ${dayOf(day)} group by slug, network limit 2000`)
+  add("share_clicks", `select properties.slug as slug, properties.network as network, count() as n from events where event = 'post_shared' and ${websiteDay(day)} group by slug, network limit 2000`)
   add(
     "share_visits",
     `select properties.$pathname as path, properties.utm_source as source, count(distinct distinct_id) as visitors, count() as views from events where ${pageview(day)} and properties.utm_medium = 'share' group by path, source limit 2000`,
   )
-  add("read_depth", `select properties.slug as slug, toInt(properties.depth) as depth, count(distinct distinct_id) as readers from events where event = 'blog_read_depth' and ${dayOf(day)} group by slug, depth limit 4000`)
+  add("read_depth", `select properties.slug as slug, toInt(properties.depth) as depth, count(distinct distinct_id) as readers from events where event = 'blog_read_depth' and ${websiteDay(day)} group by slug, depth limit 4000`)
 
   const vitalColumns = (["LCP", "INP", "CLS", "FCP"] as VitalMetric[])
     .map(
@@ -124,8 +127,8 @@ export function hogqlQueries(day: string): Array<{ name: string; query: string }
         `quantile(0.75)(toFloat(properties.$web_vitals_${m}_value)) as ${m.toLowerCase()}, countIf(properties.$web_vitals_${m}_value is not null) as ${m.toLowerCase()}_n`,
     )
     .join(", ")
-  add("vitals_path", `select properties.$pathname as path, ${vitalColumns} from events where event = '$web_vitals' and ${dayOf(day)} group by path limit 2000`)
-  add("vitals_site", `select ${vitalColumns} from events where event = '$web_vitals' and ${dayOf(day)}`)
+  add("vitals_path", `select properties.$pathname as path, ${vitalColumns} from events where event = '$web_vitals' and ${websiteDay(day)} group by path limit 2000`)
+  add("vitals_site", `select ${vitalColumns} from events where event = '$web_vitals' and ${websiteDay(day)}`)
   return out
 }
 
