@@ -20,7 +20,7 @@ export const INDEX_SUBHEAD = "Guides, product updates and ideas on banking acros
 export const INDEX_DESCRIPTION =
   "Guides and product updates on banking across borders from the team building Easner: getting paid from abroad, paying suppliers and teams, and moving money."
 
-/** The index (page 1 and `?page=N`): hero, featured trio, category bar, latest grid, load more, CTA. */
+/** The index (page 1 and `?page=N`): hero, category bar, then featured posts and the latest grid. */
 export async function IndexView({ page }: { page: number }) {
   const [all, categories] = await Promise.all([getAllPosts(), getCategories()])
   const featured = pickFeatured(all)
@@ -72,8 +72,9 @@ export async function IndexView({ page }: { page: number }) {
         </section>
       ) : (
         <>
+          <CategoryBar categories={categories} activeSlug={null} />
           {page === 1 && featured.length > 0 && (
-            <section aria-label="Featured" className="mx-auto grid w-full max-w-7xl gap-8 px-4 pb-12 pt-4 sm:px-6 lg:grid-cols-[1.45fr_1fr] lg:gap-8 lg:px-8 lg:pb-12">
+            <section aria-label="Featured" className="mx-auto grid w-full max-w-7xl gap-8 px-4 pb-4 pt-10 sm:px-6 lg:grid-cols-[1.45fr_1fr] lg:gap-8 lg:px-8">
               <h2 className="sr-only">Featured posts</h2>
               <PostCard post={featured[0]} size="feature" priority />
               <div className="grid content-start gap-7 sm:grid-cols-2 lg:grid-cols-1">
@@ -83,7 +84,6 @@ export async function IndexView({ page }: { page: number }) {
               </div>
             </section>
           )}
-          <CategoryBar categories={categories} activeSlug={null} />
           {paged.items.length > 0 && (
             <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
               <p className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-web-meta after:h-px after:flex-1 after:bg-web-hairline">

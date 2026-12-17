@@ -127,6 +127,7 @@ export function PostTab({
   significant,
   onSignificantChange,
   onUploadCover,
+  onPostedDate,
 }: TabCommon & {
   categories: CategoryOption[]
   authors: AuthorOption[]
@@ -135,6 +136,7 @@ export function PostTab({
   significant: boolean
   onSignificantChange: (value: boolean) => void
   onUploadCover: (file: File) => Promise<void>
+  onPostedDate: (day: string) => void
 }) {
   const locked = slugLocked({ publishedAt: post.published_at, role: viewer.role, status: post.status })
   const [slugDraft, setSlugDraft] = useState(post.slug)
@@ -292,6 +294,23 @@ export function PostTab({
           {excerpt.length} / {EXCERPT_RECOMMENDED_MAX}
         </span>
       </Section>
+
+      {post.published_at && isEditor ? (
+        <Section title="Posted date" hint="The date on the post, the blog and in search. Today or earlier. A later date moves the post up the list. If the post was updated on a later day, visitors still see that later date.">
+          <Input
+            aria-label="Posted date"
+            type="date"
+            className="w-fit"
+            max={new Date().toISOString().slice(0, 10)}
+            value={post.published_at.slice(0, 10)}
+            disabled={readOnly}
+            onChange={(event) => {
+              const day = event.target.value
+              if (day && day !== post.published_at?.slice(0, 10)) onPostedDate(day)
+            }}
+          />
+        </Section>
+      ) : null}
 
       {post.published_at && isEditor ? (
         <Section title="Update">

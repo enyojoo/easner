@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Search, SearchX } from "lucide-react"
-import { formatDate, readTime } from "@/lib/blog/format"
+import { listingDate, readTime } from "@/lib/blog/format"
 import { cn } from "@/lib/utils"
 import { CoverImage } from "./cover-image"
 
@@ -16,6 +16,7 @@ export interface SearchPost {
   coverPath: string | null
   coverFocal: { x: number; y: number } | null
   publishedAt: string
+  contentModifiedAt: string | null
   readingMinutes: number
 }
 interface SearchAnswer {
@@ -226,9 +227,9 @@ export function BlogSearchProvider({
                       </div>
                       <div className="grid min-w-0 gap-1.5">
                         <span className="text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-primary-text">{post.categoryName}</span>
-                        <span className="line-clamp-2 text-[15px] font-semibold leading-[22px] text-web-ink group-hover:text-primary-text">{post.title}</span>
+                        <span className="line-clamp-2 text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text">{post.title}</span>
                         <span className="text-[13px] leading-[18px] text-web-meta">
-                          {formatDate(post.publishedAt)} · {readTime(post.readingMinutes)}
+                          {listingDate(post)} · {readTime(post.readingMinutes)}
                         </span>
                       </div>
                     </Link>
@@ -239,11 +240,19 @@ export function BlogSearchProvider({
                 <>
                   <span className="bs-grp">{result.posts.length} {result.posts.length === 1 ? "post" : "posts"}</span>
                   {result.posts.map((post, i) => (
-                    <Link key={post.slug} id={`bs-hit-${i}`} href={`/blog/${post.slug}`} onClick={close} onMouseEnter={() => setIndex(i)} role="option" aria-selected={i === index} className={cn("bs-res", i === index && "on")}>
-                      <b><Highlight text={post.title} words={words} /></b>
-                      <span>
-                        {post.categoryName} · <Highlight text={post.excerpt} words={words} />
-                      </span>
+                    <Link key={post.slug} id={`bs-hit-${i}`} href={`/blog/${post.slug}`} onClick={close} onMouseEnter={() => setIndex(i)} role="option" aria-selected={i === index} className={cn("group flex items-center gap-4 rounded-md p-2", i === index && "bg-surface-tint")}>
+                      <div className="w-[120px] shrink-0 overflow-hidden rounded-md border border-web-hairline">
+                        <CoverImage path={post.coverPath} alt={null} focal={post.coverFocal} sizes="120px" width={240} height={135} />
+                      </div>
+                      <div className="grid min-w-0 gap-1.5">
+                        <b className="line-clamp-2 text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text"><Highlight text={post.title} words={words} /></b>
+                        <span className="line-clamp-2 text-[13px] leading-[18px] text-web-body">
+                          {post.categoryName} · <Highlight text={post.excerpt} words={words} />
+                        </span>
+                        <span className="text-[13px] leading-[18px] text-web-meta">
+                          {listingDate(post)} · {readTime(post.readingMinutes)}
+                        </span>
+                      </div>
                     </Link>
                   ))}
                 </>

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { formatDate, readTime } from "@/lib/blog/format"
+import { listingDate, readTime } from "@/lib/blog/format"
 import { postPath } from "@/lib/blog/urls"
 import type { BlogPostSummary } from "@/lib/blog/types"
 import { cn } from "@/lib/utils"
@@ -12,7 +12,7 @@ const CAT = "text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-pr
 
 /**
  * WebBlogCard (design system): the one post card, in three sizes from the same data. The whole card is one link;
- * the category is text inside it, not a nested link. Titles clamp at 3 lines, excerpts at 2.
+ * the category is text inside it, not a nested link. Titles clamp at 3 lines. The excerpt is shown in full.
  */
 export function PostCard({
   post,
@@ -37,9 +37,9 @@ export function PostCard({
         </div>
         <div className="grid min-w-0 gap-1.5">
           <span className={CAT}>{post.category.name}</span>
-          <h3 className="line-clamp-3 text-[15px] font-semibold leading-[22px] text-web-ink transition-colors group-hover:text-primary-text">{post.title}</h3>
+          <h3 className="line-clamp-3 text-[15px] font-bold leading-[22px] text-web-ink transition-colors group-hover:text-primary-text">{post.title}</h3>
           <span className="text-[13px] leading-[18px] text-web-meta">
-            {formatDate(post.publishedAt)} · {readTime(post.readingMinutes)}
+            {listingDate(post)} · {readTime(post.readingMinutes)}
           </span>
         </div>
       </Link>
@@ -66,20 +66,20 @@ export function PostCard({
       <span className={CAT}>{post.category.name}</span>
       <h3
         className={cn(
-          "line-clamp-3 font-display font-bold tracking-[-0.005em] text-web-ink transition-colors group-hover:text-primary-text",
+          "line-clamp-3 font-sans font-bold tracking-[-0.02em] text-web-ink transition-colors group-hover:text-primary-text",
           feature ? "text-[22px] leading-[30px] sm:text-[30px] sm:leading-10" : "text-[18px] leading-[26px]",
         )}
       >
         {post.title}
       </h3>
       {excerpt && (
-        <p className={cn("line-clamp-2 text-web-body", feature ? "text-[17px] leading-7" : "text-[15px] leading-6")}>{post.excerpt}</p>
+        <p className={cn("text-web-body", feature ? "text-[17px] leading-7" : "text-[15px] leading-6")}>{post.excerpt}</p>
       )}
       <span className="flex min-w-0 items-center gap-2 text-[13px] font-medium leading-[18px] text-web-body">
         {first && <Avatar author={first} size={28} />}
         {first && <span className="truncate">{post.authors.map((a) => a.name).join(", ")}</span>}
         <span aria-hidden="true" className="size-[3px] shrink-0 rounded-full bg-web-meta" />
-        <span className="shrink-0">{formatDate(post.publishedAt)}</span>
+        <span className="shrink-0">{listingDate(post)}</span>
         <span aria-hidden="true" className="size-[3px] shrink-0 rounded-full bg-web-meta" />
         <span className="shrink-0">{readTime(post.readingMinutes)}</span>
       </span>

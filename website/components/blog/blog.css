@@ -208,6 +208,11 @@
   .bp-sb, .bp-yb { min-height: 44px; height: auto; }
   .bp-rc { min-height: 44px; height: auto; }
 }
+/* Icon buttons keep one size on every screen, so copying a link does not move the row. The word Share stays visible. */
+.bp-share { flex-wrap: nowrap; justify-content: center; }
+.bp-share-rail { display: grid; justify-items: center; gap: 12px; }
+.bp-share .bp-sb, .bp-share-rail .bp-sb { display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; gap: 0; flex: 0 0 44px; }
+.bp-share .bp-sb .txt, .bp-share-rail .bp-sb .txt { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .bp-faq summary { padding-block: 9px; margin-block: -9px; }
 .bp-faq summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-md); }
 @media (pointer: coarse), (max-width: 767px) { .bp-pre .copy { min-height: 44px; min-width: 44px; justify-content: center; top: 6px; right: 6px; } }

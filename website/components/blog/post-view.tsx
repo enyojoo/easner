@@ -24,7 +24,6 @@ import { AuthorBio } from "./author-bio"
 import { Avatar } from "./avatar"
 import { AuthorSocials } from "./author-socials"
 import { Breadcrumb } from "./breadcrumb"
-import { CoverImage } from "./cover-image"
 import { Helpful } from "./helpful"
 import { JsonLd } from "./json-ld"
 import { PostCard } from "./post-card"
@@ -100,7 +99,7 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
 
       <header className="mx-auto grid w-full max-w-7xl justify-items-center gap-4 px-4 pt-10 text-center sm:px-6 md:pt-12 lg:px-8">
         <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.category.name, href: categoryPath(post.category.slug), accent: true }]} />
-        <h1 className="max-w-[900px] text-balance font-display text-[26px] font-bold leading-[34px] tracking-[-0.015em] text-web-ink sm:text-[36px] sm:leading-[44px] lg:text-[44px] lg:leading-[54px]">
+        <h1 className="max-w-[900px] text-balance font-sans text-[26px] font-bold leading-[34px] tracking-[-0.02em] text-web-ink sm:text-[36px] sm:leading-[44px] lg:text-[42px] lg:leading-[52px]">
           {post.title}
         </h1>
         {post.excerpt && <p className="max-w-[46rem] text-[17px] leading-7 text-web-body sm:text-[19px] sm:leading-8 lg:text-[21px] lg:leading-[33px]">{post.excerpt}</p>}
@@ -119,38 +118,16 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
             ))}
           </ul>
           <div className="flex flex-wrap items-center justify-center gap-2.5 text-[13px] font-medium leading-[18px] text-web-body">
-            <span>Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time></span>
-            {updated && (
-              <>
-                <span aria-hidden="true" className="size-[3px] rounded-full bg-web-meta" />
-                <span className="inline-flex h-6 items-center rounded-full bg-surface-tint px-2.5 text-xs font-semibold text-primary-text">
-                  Updated <time className="ml-1" dateTime={modified}>{formatDate(modified)}</time>
-                </span>
-              </>
+            {updated ? (
+              <span>Updated <time dateTime={modified}>{formatDate(modified)}</time></span>
+            ) : (
+              <span>Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time></span>
             )}
             <span aria-hidden="true" className="size-[3px] rounded-full bg-web-meta" />
             <span>{readTime(post.readingMinutes)}</span>
           </div>
         </div>
       </header>
-
-      {post.coverPath && (
-        <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 md:mt-9 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-web-hairline">
-            <CoverImage
-              path={post.coverPath}
-              alt={post.coverAlt}
-              focal={post.coverFocal}
-              aspect="aspect-video lg:aspect-[21/9]"
-              sizes="(min-width: 1280px) 1216px, 100vw"
-              width={2400}
-              height={1350}
-              priority
-              original
-            />
-          </div>
-        </div>
-      )}
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,680px)] justify-center gap-12 px-4 pt-10 sm:px-6 md:pt-12 lg:px-8 xl:grid-cols-[220px_minmax(0,680px)_220px]">
         {toc.length >= 2 ? <PostToc items={toc} variant="rail" /> : <div className="hidden xl:block" aria-hidden="true" />}

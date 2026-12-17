@@ -44,23 +44,23 @@ export function ShareRow({ url, title, slug, variant = "row" }: { url: string; t
 
   const rail = variant === "rail"
   return (
-    <div className={cn(rail ? "grid gap-3" : "bp-share")}>
+    <div className={cn(rail ? "bp-share-rail" : "bp-share")} role="group" aria-label="Share">
       <span className={rail ? "text-xs font-medium tracking-[0.02em] text-web-meta" : "lab"}>Share</span>
-      <button type="button" onClick={copy} className={cn("bp-sb", rail && "justify-start", copied && "done")}>
+      <button type="button" onClick={copy} className={cn("bp-sb", copied && "done")}>
         {copied ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}
-        <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+        <span className="txt" aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
       </button>
       {links.map((link) => (
         <a
           key={link.network}
-          className={cn("bp-sb", rail && "justify-start")}
+          className="bp-sb"
           href={link.href}
           target="_blank"
           rel="noopener"
           onClick={() => track(link.network)}
         >
           <link.Icon width={16} height={16} />
-          {link.label}
+          <span className="txt">{link.label}</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ))}
@@ -78,7 +78,7 @@ export function ShareRow({ url, title, slug, variant = "row" }: { url: string; t
           }}
         >
           <Share2 size={16} aria-hidden="true" />
-          Share
+          <span className="txt">Share</span>
         </button>
       )}
     </div>

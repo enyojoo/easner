@@ -5,6 +5,13 @@ export function formatDate(iso: string): string {
   return DATE.format(new Date(iso))
 }
 
+/** The date a listing shows: the latest edit when the post was updated after it was published. */
+export function listingDate(post: { publishedAt: string; contentModifiedAt?: string | null }): string {
+  const modified = post.contentModifiedAt
+  const updated = Boolean(modified && modified.slice(0, 10) > post.publishedAt.slice(0, 10))
+  return formatDate(updated && modified ? modified : post.publishedAt)
+}
+
 export function readTime(minutes: number): string {
   return `${minutes} min read`
 }

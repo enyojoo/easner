@@ -41,12 +41,6 @@ export function squareCropFromView(v: { imgW: number; imgH: number; zoom: number
   return { x: clamp(cx - side / 2, 0, v.imgW - side), y: clamp(cy - side / 2, 0, v.imgH - side), w: side, h: side }
 }
 
-export function validateCoverSize(w: number, h: number): string | null {
-  // The post header is about 1200px wide, so a retina screen needs roughly twice that or the picture is stretched soft.
-  if (w < 2400 || h < 1350) return `This image is ${w} × ${h}. Covers need at least 2400 × 1350 so they stay sharp.`
-  return null
-}
-
 export function validateAvatarSize(w: number, h: number): string | null {
   if (w < 400 || h < 400) return `This photo is ${w} × ${h}. It needs to be at least 400 × 400.`
   return null

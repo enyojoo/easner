@@ -50,8 +50,7 @@ import { normalizeDoc } from "@/lib/blog/normalize"
 import { prepareSave } from "@/lib/blog/derive"
 import { slugFromTitle } from "@/lib/blog/slug"
 import { KNOWN_SITE_PATHS } from "@/lib/blog/site-routes"
-import { validateCoverSize, validateUpload } from "@/lib/blog/crops"
-import { readImageSize } from "@/lib/media"
+import { validateUpload } from "@/lib/blog/crops"
 import { workflow } from "@/lib/blog/workflow"
 import { browserZone, scheduledLine } from "@/lib/blog/schedule"
 import { whenLabel } from "@/lib/blog/revision-format"
@@ -342,6 +341,23 @@ export function PostEditor({
     patch(next)
   }
 
+  const changePostedDate = async (day: string) => {
+    const noon = new Date(`${day}T12:00:00.000Z`)
+    if (Number.isNaN(noon.getTime()) || noon.getTime() > Date.now() + 86_400_000) return
+    const at = noon.getTime() > Date.now() ? new Date() : noon
+    const previous = postRef.current.published_at
+    setPost((current) => ({ ...current, published_at: at.toISOString() }))
+    try {
+      const { post: next, website } = await adapter.setPublishedAt(postRef.current.id, at)
+      setPost(next)
+      void queryClient.invalidateQueries({ queryKey: adminKeys.posts() })
+      if (next.status === "published") websiteToast(website)
+    } catch (error) {
+      setPost((current) => ({ ...current, published_at: previous }))
+      toast.error(errorMessage(error, "Couldn’t change the posted date."))
+    }
+  }
+
   const changeAuthors = async (ids: string[]) => {
     setPost((current) => ({ ...current, authorIds: ids }))
     try {
@@ -405,9 +421,6 @@ export function PostEditor({
     const problem = validateUpload(file)
     if (problem) return void toast.error(problem)
     try {
-      const size = await readImageSize(file)
-      const tooSmall = validateCoverSize(size.width, size.height)
-      if (tooSmall) return void toast.error(tooSmall)
       const media = await adapter.uploadImage(file, post.id)
       patch({ cover_path: media.path, cover_alt: post.cover_alt ?? media.alt ?? null })
     } catch (error) {
@@ -911,6 +924,7 @@ export function PostEditor({
                     significant={significant}
                     onSignificantChange={setSignificant}
                     onUploadCover={uploadCover}
+                    onPostedDate={(day) => void changePostedDate(day)}
                   />
                 </TabsContent>
                 <TabsContent value="seo" className="mt-2">

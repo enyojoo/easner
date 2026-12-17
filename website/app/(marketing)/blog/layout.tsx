@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { draftMode } from "next/headers"
 import { BlogSearchProvider } from "@/components/blog/search-dialog"
 import { getAllPosts, getCategories, pickFeatured } from "@/lib/blog/queries"
+import { mediaUrl } from "@/lib/blog/urls"
 import "@/components/blog/blog.css"
 
 /**
@@ -15,9 +16,10 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
     title: p.title,
     excerpt: p.excerpt,
     categoryName: p.category.name,
-    coverPath: p.coverPath,
+    coverPath: p.coverPath ? mediaUrl(p.coverPath) : null,
     coverFocal: p.coverFocal,
     publishedAt: p.publishedAt,
+    contentModifiedAt: p.contentModifiedAt,
     readingMinutes: p.readingMinutes,
   }))
   return (

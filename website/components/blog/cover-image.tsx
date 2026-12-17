@@ -7,7 +7,7 @@ interface CoverImageProps {
   path: string | null
   alt: string | null
   focal: FocalPoint | null
-  /** Tailwind aspect class. The design uses 16:9 for cards and 21:9 for the post header on desktop. */
+  /** Tailwind aspect class. Cards and the post header both use 16:9, so a cover is not cropped into a wide strip. */
   aspect?: string
   sizes: string
   priority?: boolean

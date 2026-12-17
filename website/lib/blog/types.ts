@@ -98,5 +98,6 @@ export interface SearchHit {
   coverPath: string | null
   coverFocal: FocalPoint | null
   publishedAt: string
+  contentModifiedAt: string | null
   readingMinutes: number
 }

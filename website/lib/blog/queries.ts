@@ -20,6 +20,7 @@ import {
 import { FIXTURE_AUTHORS, FIXTURE_CATEGORIES, FIXTURE_POSTS } from "./fixtures/data"
 import { harnessDocumentPost } from "./fixtures/harness-doc"
 import { rest } from "./supabase"
+import { mediaUrl } from "./urls"
 import type {
   AuthorWithStats,
   BlogAuthor,
@@ -350,8 +351,9 @@ export const isIndexable = (post: Pick<BlogPostSummary, "noindex">) => !post.noi
 
 function toHit(p: BlogPostSummary): SearchHit {
   return {
-    slug: p.slug, title: p.title, excerpt: p.excerpt, categoryName: p.category.name, coverPath: p.coverPath,
-    coverFocal: p.coverFocal, publishedAt: p.publishedAt, readingMinutes: p.readingMinutes,
+    slug: p.slug, title: p.title, excerpt: p.excerpt, categoryName: p.category.name,
+    coverPath: p.coverPath ? mediaUrl(p.coverPath) : null,
+    coverFocal: p.coverFocal, publishedAt: p.publishedAt, contentModifiedAt: p.contentModifiedAt, readingMinutes: p.readingMinutes,
   }
 }
 

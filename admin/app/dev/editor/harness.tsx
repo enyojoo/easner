@@ -219,6 +219,11 @@ function makeAdapter(start: PostFull): HarnessAdapter {
       await delay(200)
       return set({ status: "scheduled", scheduled_for: at.toISOString() })
     },
+    async setPublishedAt(_id, at) {
+      await delay(120)
+      guard()
+      return { post: set({ published_at: at.toISOString() }), website: { status: "ok" as const } }
+    },
     async unschedule() {
       await delay(200)
       return set({ status: "draft", scheduled_for: null })

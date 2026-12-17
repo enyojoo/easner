@@ -169,6 +169,10 @@ export const supabaseAdapter: EditorAdapter = {
     await rpcPost("schedule_post", { p_post_id: postId, p_at: at.toISOString() })
     return (await fetchPost(postId)) as PostFull
   },
+  async setPublishedAt(postId, at) {
+    const { website } = await callBlogAction("set_published_at", postId, { at: at.toISOString() })
+    return { post: (await fetchPost(postId)) as PostFull, website }
+  },
   async unschedule(postId) {
     await rpcPost("unschedule_post", { p_post_id: postId })
     return (await fetchPost(postId)) as PostFull

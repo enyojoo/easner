@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { cropRect, safeArea, squareCropFromView, validateAvatarSize, validateCoverSize, validateUpload } from "./crops.ts"
+import { cropRect, safeArea, squareCropFromView, validateAvatarSize, validateUpload } from "./crops.ts"
 
 const close = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, `${a} vs ${b}`)
 
@@ -33,9 +33,6 @@ test("squareCropFromView", () => {
   assert.equal(squareCropFromView({ imgW: 800, imgH: 600, zoom: 0.2, offsetX: 0, offsetY: 0 }).w, 600)
 })
 test("size and upload validation", () => {
-  assert.equal(validateCoverSize(2400, 1350), null)
-  assert.match(validateCoverSize(1600, 900)!, /2400/)
-  assert.match(validateCoverSize(1200, 800)!, /2400/)
   assert.equal(validateAvatarSize(400, 400), null)
   assert.match(validateAvatarSize(399, 800)!, /400/)
   assert.equal(validateUpload({ type: "image/webp", size: 1000 }), null)

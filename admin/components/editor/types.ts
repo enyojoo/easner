@@ -165,6 +165,8 @@ export interface EditorAdapter {
   delete(postId: string): Promise<void>
   /** Schedules (or reschedules) at a UTC instant. The cron route publishes it when due. */
   schedule(postId: string, at: Date): Promise<PostFull>
+  /** Sets the public posted date of a post that is already published. Today or earlier. */
+  setPublishedAt(postId: string, at: Date): Promise<{ post: PostFull; website: WebsiteResult }>
   unschedule(postId: string): Promise<PostFull>
   previewLink(postId: string): Promise<{ url: string } | { skipped: string }>
   /** Tells the website a live post's slug, category or author changed. */
