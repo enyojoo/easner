@@ -18,6 +18,7 @@ import { EditorSelect } from "@/components/editor/editor-select"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { CoverField, fileUrl } from "@/components/editor/cover-field"
+import { PostedDateField } from "@/components/editor/posted-date-field"
 import type { AuthorOption, CategoryOption, FocalPoint, OtherPost, PostFull, SettingsPatch, Viewer } from "@/components/editor/types"
 import {
   EXCERPT_RECOMMENDED_MAX,
@@ -297,18 +298,7 @@ export function PostTab({
 
       {post.published_at && isEditor ? (
         <Section title="Posted date" hint="The date on the post, the blog and in search. Today or earlier. A later date moves the post up the list. If the post was updated on a later day, visitors still see that later date.">
-          <Input
-            aria-label="Posted date"
-            type="date"
-            className="w-fit"
-            max={new Date().toISOString().slice(0, 10)}
-            value={post.published_at.slice(0, 10)}
-            disabled={readOnly}
-            onChange={(event) => {
-              const day = event.target.value
-              if (day && day !== post.published_at?.slice(0, 10)) onPostedDate(day)
-            }}
-          />
+          <PostedDateField value={post.published_at.slice(0, 10)} disabled={readOnly} onChange={onPostedDate} />
         </Section>
       ) : null}
 

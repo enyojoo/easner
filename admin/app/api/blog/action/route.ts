@@ -96,7 +96,7 @@ export async function POST(request: Request) {
       const { data: me } = await client.from("admin_members").select("role").eq("user_id", userId).maybeSingle()
       if (!me || (me.role !== "owner" && me.role !== "editor")) return failure("Only an editor or owner can change the posted date.", 403)
       const secret = secretClient()
-      if (!secret) return failure("The admin isn’t connected to Supabase.", 503)
+      if (!secret) return failure("The posted date couldn’t be saved.", 503)
       const { data: existing } = await secret.from("blog_posts").select("id, published_at").eq("id", postId).maybeSingle()
       if (!existing) return failure("That post couldn’t be found.", 404)
       if (!existing.published_at) return failure("This post has not been published yet.")
