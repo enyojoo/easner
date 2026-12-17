@@ -227,7 +227,7 @@ export function BlogSearchProvider({
                       </div>
                       <div className="grid min-w-0 gap-1.5">
                         <span className="text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-primary-text">{post.categoryName}</span>
-                        <span className="line-clamp-2 text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text">{post.title}</span>
+                        <span className="text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text">{post.title}</span>
                         <span className="text-[13px] leading-[18px] text-web-meta">
                           {listingDate(post)} · {readTime(post.readingMinutes)}
                         </span>
@@ -245,7 +245,7 @@ export function BlogSearchProvider({
                         <CoverImage path={post.coverPath} alt={null} focal={post.coverFocal} sizes="120px" width={240} height={135} />
                       </div>
                       <div className="grid min-w-0 gap-1.5">
-                        <b className="line-clamp-2 text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text"><Highlight text={post.title} words={words} /></b>
+                        <b className="text-[15px] font-bold leading-[22px] text-web-ink group-hover:text-primary-text"><Highlight text={post.title} words={words} /></b>
                         <span className="line-clamp-2 text-[13px] leading-[18px] text-web-body">
                           {post.categoryName} · <Highlight text={post.excerpt} words={words} />
                         </span>

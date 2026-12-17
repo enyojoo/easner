@@ -12,7 +12,7 @@ const CAT = "text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-pr
 
 /**
  * WebBlogCard (design system): the one post card, in three sizes from the same data. The whole card is one link;
- * the category is text inside it, not a nested link. Titles clamp at 3 lines. The excerpt is shown in full.
+ * the category is text inside it, not a nested link. The title and the excerpt are shown in full.
  */
 export function PostCard({
   post,
@@ -37,7 +37,7 @@ export function PostCard({
         </div>
         <div className="grid min-w-0 gap-1.5">
           <span className={CAT}>{post.category.name}</span>
-          <h3 className="line-clamp-3 text-[15px] font-bold leading-[22px] text-web-ink transition-colors group-hover:text-primary-text">{post.title}</h3>
+          <h3 className="text-[15px] font-bold leading-[22px] text-web-ink transition-colors group-hover:text-primary-text">{post.title}</h3>
           <span className="text-[13px] leading-[18px] text-web-meta">
             {listingDate(post)} · {readTime(post.readingMinutes)}
           </span>
@@ -66,7 +66,7 @@ export function PostCard({
       <span className={CAT}>{post.category.name}</span>
       <h3
         className={cn(
-          "line-clamp-3 font-sans font-bold tracking-[-0.02em] text-web-ink transition-colors group-hover:text-primary-text",
+          "font-sans font-bold tracking-[-0.02em] text-web-ink transition-colors group-hover:text-primary-text",
           feature ? "text-[22px] leading-[30px] sm:text-[30px] sm:leading-10" : "text-[18px] leading-[26px]",
         )}
       >

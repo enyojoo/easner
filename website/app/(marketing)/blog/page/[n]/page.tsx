@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { IndexView, INDEX_DESCRIPTION } from "@/components/blog/index-view"
+import { IndexView, INDEX_DESCRIPTION, INDEX_TITLE } from "@/components/blog/index-view"
 import { POSTS_PER_PAGE } from "@/lib/blog/config"
 import { getAllPosts, pickFeatured } from "@/lib/blog/queries"
 import { abs, pagePath } from "@/lib/blog/urls"
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
   const { n } = await params
   const page = Number(n)
   return marketingMetadata({
-    metadata: { title: `Blog – page ${page}`, description: `${INDEX_DESCRIPTION} Page ${page}.` },
+    metadata: { title: `${INDEX_TITLE} – page ${page}`, description: `${INDEX_DESCRIPTION} Page ${page}.` },
     path: pagePath("/blog", page),
     images: [{ url: abs("/blog/opengraph-image"), alt: "Easner Blog – Notes on moving money" }],
     alternateTypes: { "application/rss+xml": "/blog/feed.xml" },

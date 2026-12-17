@@ -37,7 +37,7 @@ export async function IndexView({ page }: { page: number }) {
         data={[
           breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path }]),
           collectionPageJsonLd({
-            name: page > 1 ? `Blog – page ${page}` : "Blog",
+            name: page > 1 ? `${INDEX_TITLE} – page ${page}` : INDEX_TITLE,
             description: page > 1 ? `${INDEX_DESCRIPTION} Page ${page} of ${paged.pageCount}.` : INDEX_DESCRIPTION,
             path,
             items: shown.map((p) => ({ name: p.title, path: `${BLOG_PATH}/${p.slug}` })),
