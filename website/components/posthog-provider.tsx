@@ -6,6 +6,7 @@ import { AnalyticsConsentPrompt } from "@/components/analytics-consent-prompt"
 import { initPostHog, posthog } from "@/lib/posthog"
 import { installBehaviorTracking } from "@/lib/marketing/auto-track"
 import { captureMarketingPageViewed, getMarketingPageName } from "@/lib/marketing/analytics"
+import { captureAffiliateRef } from "@/lib/marketing/affiliate-capture"
 import { registerTrafficSource } from "@/lib/marketing/traffic-source"
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
@@ -21,6 +22,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
     initPostHog()
     registerTrafficSource()
+    captureAffiliateRef()
 
     posthog.capture("$pageview", {
       $current_url: window.location.href,

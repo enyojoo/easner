@@ -8,6 +8,7 @@ import {
   resolveBusinessSignupHref,
 } from "@/lib/marketing/business-signup-url"
 import { isPersonalEasnerUrl, resolvePersonalAppHref } from "@/lib/marketing/personal-app-url"
+import { useSignupReferralCode } from "@/lib/marketing/use-signup-referral"
 import { registerOutboundAttribution } from "@/lib/marketing/outbound-attribution"
 
 interface MarketingLinkProps extends Omit<ComponentProps<typeof Link>, "href"> {
@@ -28,12 +29,13 @@ export function MarketingLink({
   ...props
 }: MarketingLinkProps) {
   const placeholder = href === "#"
+  const referral = useSignupReferralCode()
   let resolvedHref = href
 
   if (analyticsLocation && isBusinessEasnerUrl(href)) {
-    resolvedHref = resolveBusinessSignupHref(href, analyticsLocation)
+    resolvedHref = resolveBusinessSignupHref(href, analyticsLocation, referral)
   } else if (analyticsLocation && isPersonalEasnerUrl(href)) {
-    resolvedHref = resolvePersonalAppHref(href)
+    resolvedHref = resolvePersonalAppHref(href, referral)
   }
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {

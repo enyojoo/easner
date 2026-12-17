@@ -3,6 +3,7 @@
 import type { ComponentProps, MouseEvent, ReactNode } from "react"
 import Link from "next/link"
 import { captureCtaClicked } from "@/lib/marketing/analytics"
+import { useSignupReferralCode } from "@/lib/marketing/use-signup-referral"
 import { buildBusinessSignupUrl } from "@/lib/marketing/business-signup-url"
 import { registerOutboundAttribution } from "@/lib/marketing/outbound-attribution"
 
@@ -19,7 +20,7 @@ export function BusinessSignupLink({
   onClick,
   ...props
 }: BusinessSignupLinkProps) {
-  const href = buildBusinessSignupUrl(campaign)
+  const href = buildBusinessSignupUrl(campaign, useSignupReferralCode())
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     registerOutboundAttribution(campaign, "business")

@@ -1,0 +1,44 @@
+{
+  "name": "affiliate",
+  "description": "Easner affiliate portal (affiliate.easner.com).",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev --port 3020",
+    "lint": "eslint .",
+    "start": "next start --port 3020",
+    "test": "node --experimental-strip-types --test \"lib/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1169.0",
+    "@easner/shared": "*",
+    "@radix-ui/react-checkbox": "1.1.3",
+    "@radix-ui/react-label": "2.1.1",
+    "@radix-ui/react-slot": "^1.1.1",
+    "@supabase/supabase-js": "^2.118.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "geist": "^1.3.1",
+    "lucide-react": "^0.454.0",
+    "next": "^16.2.7",
+    "posthog-node": "^4.18.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "server-only": "^0.0.1",
+    "sonner": "^1.7.1",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.9",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.2.7",
+    "postcss": "^8.5",
+    "tailwindcss": "^4.1.9",
+    "tw-animate-css": "1.3.3",
+    "typescript": "^5"
+  }
+}

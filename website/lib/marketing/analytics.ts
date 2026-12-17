@@ -44,6 +44,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/terms": "terms",
   "/access": "access",
   "/pricing": "pricing",
+  "/affiliates": "affiliates",
   "/connect": "connect",
   "/checkout": "checkout",
   "/payroll": "payroll",

@@ -11,6 +11,7 @@ import { FilterTabs, type FilterTab } from "@/components/ui/filter-tabs"
 import { PageHeader } from "@/components/ui/page-header"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { AffiliatesCard } from "@/components/overview/affiliates-card"
 import { ConnectState } from "@/components/analytics/analytics-view"
 import { ViewsChart } from "@/components/overview/views-chart"
 import { fillDays, formatCount, formatDay, formatPercent, previousRange, rangeForPeriod, readDepthPercent, sumDaily, type Period } from "@/lib/analytics/aggregate"
@@ -610,6 +611,8 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
 
   return (
     <div className="grid content-start gap-6">
+      <AffiliatesCard />
+
       <PageHeader
         title="Overview"
         description={`What needs you, and what’s working. ${updated}`.trim()}

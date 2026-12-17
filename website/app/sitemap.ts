@@ -4,6 +4,7 @@ import { aiProductPages } from "@/lib/marketing/content/ai"
 import { comparePages, comparePath } from "@/lib/marketing/content/compare"
 import { useCasePages, useCasePath } from "@/lib/marketing/content/use-cases"
 import { authorPath, authorsPath, categoryPath, cropImageUrl, postPath } from "@/lib/blog/urls"
+import { affiliatesPageEnabled } from "@/lib/marketing/affiliates-flag"
 
 export const revalidate = 3600
 
@@ -35,6 +36,7 @@ const lastModified = {
   app: new Date("2026-09-05"),
   answers: new Date("2026-12-14"),
   pricing: new Date("2026-12-14"),
+  affiliates: new Date("2026-12-18"),
   legalIndex: new Date("2026-11-19"),
   legalPartners: new Date("2026-11-19"),
   legalBundle: new Date("2026-11-06"),
@@ -159,5 +161,8 @@ function staticEntries(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: `${baseUrl}/pricing`, lastModified: lastModified.pricing, changeFrequency: "monthly", priority: 0.9 },
+    ...(affiliatesPageEnabled()
+      ? [{ url: `${baseUrl}/affiliates`, lastModified: lastModified.affiliates, changeFrequency: "monthly" as const, priority: 0.6 }]
+      : []),
   ]
 }

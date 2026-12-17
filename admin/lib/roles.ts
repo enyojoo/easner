@@ -26,5 +26,7 @@ export function permissionsFor(role: AdminRole | null) {
     canManageRedirects: editor,
     canDeletePosts: editor,
     canManageTeam: role === "owner",
+    canReviewAffiliates: editor,
+    canManageAffiliateMoney: role === "owner",
   }
 }

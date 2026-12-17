@@ -73,6 +73,8 @@ code with any authenticator app.
 
 Without Docker you can still check the schema and RLS: `npm run test:db` (PGlite with Supabase stubs).
 
+Affiliates live under `/affiliates`. Set `NEXT_PUBLIC_AFFILIATE_ORIGIN` to the affiliate app (`http://localhost:3020` locally, `https://affiliate.easner.com` in production) so application approval, commission runs and finder's fees call the affiliate server.
+
 ## Bootstrapping production
 
 On the hosted `easner-website` project, after `supabase db push`, invite the first owner once in the SQL editor:

@@ -7,7 +7,7 @@ const STATIC_PATHS = [
   "/delete-account", "/developers", "/invoicing", "/legal", "/legal/disclosures", "/legal/disclosures/business-banking",
   "/legal/disclosures/digital-assets", "/legal/disclosures/personal-banking", "/legal/law-enforcement",
   "/legal/lightspark-eut", "/legal/partners", "/partners", "/payment-links", "/payroll", "/personal", "/pricing",
-  "/privacy", "/stablecoin", "/terms", "/white-label",
+  "/privacy", "/stablecoin", "/terms", "/white-label", "/affiliates",
 ]
 
 /** /answers/<product>, from website/lib/marketing/content/ai.ts (home stays on /answers). */

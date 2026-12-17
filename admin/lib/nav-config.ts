@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { ChartLine, FileText, LayoutDashboard, Settings, UserRoundPen } from "lucide-react"
+import { ChartLine, FileText, Handshake, LayoutDashboard, Settings, UserRoundPen } from "lucide-react"
 
 export type NavItem = {
   name: string
@@ -15,6 +15,7 @@ export const adminNavLinks: NavItem[] = [
   { name: "Analytics", href: "/analytics", icon: ChartLine, keywords: ["traffic", "views", "website"] },
   { name: "Posts", href: "/posts", icon: FileText, keywords: ["blog", "drafts", "articles"] },
   { name: "Authors", href: "/authors", icon: UserRoundPen, keywords: ["writers", "profiles"] },
+  { name: "Affiliates", href: "/affiliates", icon: Handshake, keywords: ["referrals", "commission", "payouts", "partners"] },
   { name: "Settings", href: "/settings", icon: Settings, keywords: ["team", "members", "invite", "roles"] },
 ]
 

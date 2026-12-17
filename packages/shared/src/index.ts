@@ -23,3 +23,34 @@ export {
   roundHalfUp,
 } from "./fees"
 export type { FeeComponent, SelfServePlanFees, SelfServePlanId } from "./fees"
+export {
+  AFFILIATE_CODE_PATTERN,
+  AFFILIATE_SITE_ORIGIN,
+  buildAffiliateUrl,
+  defaultAffiliateLink,
+  isAffiliateCode,
+  normalizeAffiliateCode,
+  parseAffiliateCodeInput,
+} from "./affiliate-code"
+export {
+  KIT_ABOUT,
+  KIT_DISCLOSURE,
+  KIT_HEADLINES,
+  KIT_INTRO,
+  KIT_LINK_HINT,
+  KIT_ONE_LINERS,
+  KIT_PAGES,
+  KIT_PLACEHOLDER_CODE,
+  KIT_PLACEHOLDER_LINK,
+  KIT_POSTS,
+  KIT_PRICING_FOOTER,
+  KIT_WHITE_LABEL_NOTE,
+  allKitStrings,
+  kitContainsForbiddenWords,
+  kitPageUrl,
+  kitPagesTable,
+  kitPlanRows,
+  kitPlansTableMarkdown,
+  rewriteKitText,
+} from "./affiliate-kit"
+export type { KitPlanRow } from "./affiliate-kit"

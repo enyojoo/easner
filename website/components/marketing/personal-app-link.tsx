@@ -4,6 +4,7 @@ import type { ComponentProps, MouseEvent, ReactNode } from "react"
 import Link from "next/link"
 import { captureCtaClicked } from "@/lib/marketing/analytics"
 import { registerOutboundAttribution } from "@/lib/marketing/outbound-attribution"
+import { useSignupReferralCode } from "@/lib/marketing/use-signup-referral"
 import { buildPersonalAppUrl } from "@/lib/marketing/personal-app-url"
 import { posthog } from "@/lib/posthog"
 
@@ -22,7 +23,7 @@ export function PersonalAppLink({
   onClick,
   ...props
 }: PersonalAppLinkProps) {
-  const href = buildPersonalAppUrl(hrefProp)
+  const href = buildPersonalAppUrl(hrefProp, useSignupReferralCode())
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     registerOutboundAttribution(campaign, "personal")

@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "crons": [
+    { "path": "/api/cron/commission", "schedule": "0 6 6 * *" },
+    { "path": "/api/cron/payouts", "schedule": "0 8 1 * *" },
+    { "path": "/api/cron/clicks", "schedule": "15 3 * * *" }
+  ]
+}

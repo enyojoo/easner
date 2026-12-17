@@ -14,11 +14,27 @@
       "import": "./src/fees.ts",
       "require": "./src/fees.ts",
       "types": "./src/fees.ts"
+    },
+    "./affiliate-kit": {
+      "import": "./src/affiliate-kit.ts",
+      "require": "./src/affiliate-kit.ts",
+      "types": "./src/affiliate-kit.ts"
+    },
+    "./affiliate-code": {
+      "import": "./src/affiliate-code.ts",
+      "require": "./src/affiliate-code.ts",
+      "types": "./src/affiliate-code.ts"
+    },
+    "./affiliate-kit-ui": {
+      "import": "./src/components/PartnerKit.tsx",
+      "require": "./src/components/PartnerKit.tsx",
+      "types": "./src/components/PartnerKit.tsx"
     }
   },
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -6,15 +6,19 @@
   "workspaces": [
     "packages/*",
     "website",
-    "admin"
+    "admin",
+    "affiliate"
   ],
   "scripts": {
     "dev": "turbo run dev --filter=website",
     "dev:website": "turbo run dev --filter=website",
     "dev:admin": "turbo run dev --filter=admin",
+    "dev:affiliate": "turbo run dev --filter=affiliate",
     "build": "turbo run build",
     "build:website": "turbo run build --filter=website",
     "build:admin": "turbo run build --filter=admin",
+    "build:affiliate": "turbo run build --filter=affiliate",
+    "test:affiliate": "npm run test --workspace=@easner/shared && npm run test --workspace=affiliate",
     "build:shared": "turbo run build --filter=@easner/shared",
     "lint": "turbo run lint",
     "start:website": "turbo run start --filter=website",

@@ -26,6 +26,7 @@ import { EUR_PAYOUT_COUNTRIES, PAYOUT_COUNTRIES } from "@/lib/marketing/corridor
 import { EASNER_CANONICAL_DEFINITION } from "@/lib/marketing/positioning"
 import type { FaqItem, ProductPageContent } from "@/lib/marketing/types"
 import { NAV_SECTIONS } from "@/lib/nav-config"
+import { affiliatesPageEnabled } from "@/lib/marketing/affiliates-flag"
 
 const SITE = "https://www.easner.com"
 
@@ -224,6 +225,9 @@ export function buildLlmsTxt(blogLines: string[] = [], mode: "index" | "full" = 
     `- [Blog](${SITE}/blog): Guides and product updates.`,
     `- [Developer docs](https://docs.easner.com/llms.txt): API, Checkout and Connect documentation, with test keys.`,
     `- [Contact](${SITE}/contact): Sales, partnerships and booking a call.`,
+    ...(affiliatesPageEnabled()
+      ? [`- [Affiliate program](${SITE}/affiliates): Earn 20% of what referred businesses pay Easner, for 12 months.`]
+      : []),
     "",
     "## Optional",
     "",
