@@ -129,10 +129,10 @@ test("doc validity: errors and warnings", () => {
   const late = run((i) => { i.doc = { type: "doc", content: [p("x", link("/business")), { type: "summary", content: [p("Late summary.")] }] } })
   assert.equal(sev(late, "doc-valid"), "warning")
 })
-test("brand: errors block, warnings don't", () => {
+test("brand: never blocks publish", () => {
   const e = run((i) => i.doc.content!.push(p("Instant payouts")))
-  assert.equal(sev(e, "brand-errors"), "error")
-  assert.equal(e.canPublish, false)
+  assert.equal(sev(e, "brand-errors"), "warning")
+  assert.equal(e.canPublish, true)
   const w = run((i) => i.doc.content!.push(p("A pause — then more")))
   assert.equal(sev(w, "brand-warnings"), "warning")
   assert.equal(w.canPublish, true)

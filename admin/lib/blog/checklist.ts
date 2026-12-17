@@ -228,7 +228,7 @@ export function runChecklist(input: ChecklistInput): ChecklistResult {
   const brandErrors = brand.filter((b) => b.severity === "error")
   const brandWarnings = brand.filter((b) => b.severity === "warning")
   const sample = (list: typeof brand) => list.slice(0, 3).map((b) => `“${b.match}”`).join(", ")
-  if (brandErrors.length) add({ id: "brand-errors", severity: "error", title: "Brand voice", detail: `${brandErrors.length} banned ${brandErrors.length === 1 ? "phrase" : "phrases"}: ${sample(brandErrors)}.`, action: { label: "Open the editor", target: "editor", at: brandErrors[0].path } })
+  if (brandErrors.length) add({ id: "brand-errors", severity: "warning", title: "Brand voice", detail: `${brandErrors.length} banned ${brandErrors.length === 1 ? "phrase" : "phrases"}: ${sample(brandErrors)}.`, action: { label: "Open the editor", target: "editor", at: brandErrors[0].path } })
   if (brandWarnings.length) add({ id: "brand-warnings", severity: "warning", title: "Brand voice to look at", detail: `${sample(brandWarnings)}${brandWarnings.length > 3 ? ` and ${brandWarnings.length - 3} more` : ""}.`, action: { label: "Open the editor", target: "editor", at: brandWarnings[0].path } })
   if (!brand.length) add({ id: "brand", severity: "pass", title: "Brand voice", detail: "No banned words or missing qualifiers." })
 

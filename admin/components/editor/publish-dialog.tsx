@@ -45,7 +45,7 @@ function Group({ title, items, onAction }: { title: string; items: ChecklistItem
 }
 
 /**
- * "Publish this post?": the per-post SEO rules and the brand-voice lint. Red items block, amber items never do.
+ * "Publish this post?": the per-post SEO rules and the brand-voice lint. Red items block. Brand voice and other amber items never do.
  * Flagged posts also show where the two-Editor approval stands.
  */
 export function PublishDialog({

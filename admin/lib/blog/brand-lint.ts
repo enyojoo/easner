@@ -3,7 +3,7 @@ import rulesJson from "./brand-rules.json" with { type: "json" }
 
 /**
  * Brand-voice lint against the guardrails (data: brand-rules.json, built from VOICE-AND-GUARDRAILS.md).
- * Banned phrases are errors and block publishing; missing qualifiers and em-dashes are warnings.
+ * Banned phrases are marked as errors in the editor. The publish checklist shows them as warnings and does not block. Missing qualifiers and em-dashes are warnings.
  */
 export interface BrandIssue {
   severity: "error" | "warning"
