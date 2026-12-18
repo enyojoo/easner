@@ -2,7 +2,7 @@
 
 import type { ComponentProps, MouseEvent, ReactNode } from "react"
 import Link from "next/link"
-import { captureCtaClicked, inferDestinationType } from "@/lib/marketing/analytics"
+import { captureAffiliateApplyClicked, captureCtaClicked, inferDestinationType, isAffiliateApplyUrl } from "@/lib/marketing/analytics"
 import {
   isBusinessEasnerUrl,
   resolveBusinessSignupHref,
@@ -46,12 +46,16 @@ export function MarketingLink({
         registerOutboundAttribution(analyticsLocation, "personal")
       }
 
+      const label = ctaLabel ?? (typeof children === "string" ? children : undefined)
       captureCtaClicked({
         cta_location: analyticsLocation,
-        cta_label: ctaLabel ?? (typeof children === "string" ? children : undefined),
+        cta_label: label,
         destination: resolvedHref,
         destination_type: inferDestinationType(resolvedHref, { external }),
       })
+      if (label && isAffiliateApplyUrl(resolvedHref)) {
+        captureAffiliateApplyClicked(analyticsLocation, label, resolvedHref)
+      }
     }
 
     onClick?.(event)

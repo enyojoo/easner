@@ -11,6 +11,15 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: monorepoRoot },
+  async redirects() {
+    return [
+      {
+        source: "/terms",
+        destination: "https://www.easner.com/terms#affiliate-program",
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {
@@ -22,7 +31,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/((?!apply|terms).*)",
+        source: "/((?!apply).*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
     ]

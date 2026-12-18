@@ -4,6 +4,7 @@ import {
   Coins,
   CreditCard,
   HandCoins,
+  Handshake,
   Landmark,
   Link2,
   Palette,
@@ -32,6 +33,7 @@ export const NAV_ICONS: Record<NavIconName, LucideIcon> = {
   cart: ShoppingCart,
   users: Users2,
   handcoins: HandCoins,
+  handshake: Handshake,
   link: Link2,
 }
 

@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { Check, Copy } from "lucide-react"
 import { defaultAffiliateLink } from "@easner/shared"
 import { KIT_DISCLOSURE } from "@easner/shared/affiliate-kit"
 import { PortalShell } from "@/components/layout/portal-shell"
 import { Button } from "@/components/ui/button"
-import { Card, CardBody } from "@/components/ui/card"
+import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card"
 import { PageHeader } from "@/components/ui/page-header"
 import { useAuth } from "@/lib/auth-context"
 import { affiliateDb } from "@/lib/supabase"
@@ -39,27 +40,41 @@ export default function DashboardPage() {
   }, [affiliate])
 
   const link = affiliate?.code ? defaultAffiliateLink(affiliate.code) : ""
+  const [copied, setCopied] = useState(false)
 
   return (
     <PortalShell>
-      <PageHeader title="Dashboard" description="Your link, results and earnings." />
-      <Card className="mt-6">
-        <CardBody className="grid gap-3">
-          <p className="text-sm text-muted-foreground">{KIT_DISCLOSURE}</p>
-          <p className="break-all font-medium">{link || "Your code is set when the application is approved."}</p>
-          {link ? (
+      <PageHeader
+        title="Dashboard"
+        description="Your link, results and earnings."
+        actions={
+          link ? (
             <Button
               variant="outline"
+              size="icon"
+              aria-label={copied ? "Copied" : "Copy link"}
+              title={copied ? "Copied" : "Copy link"}
               onClick={() => {
                 void navigator.clipboard.writeText(link)
+                setCopied(true)
+                window.setTimeout(() => setCopied(false), 1600)
               }}
             >
-              Copy link
+              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
             </Button>
-          ) : null}
+          ) : null
+        }
+      />
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Your link</CardTitle>
+        </CardHeader>
+        <CardBody className="grid gap-2">
+          <p className="text-sm text-muted-foreground">{KIT_DISCLOSURE}</p>
+          <p className="break-all text-sm font-medium">{link || "Your code is set when the application is approved."}</p>
         </CardBody>
       </Card>
-      <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
           ["Clicks", totals.clicks],
           ["Sign-ups", totals.signups],
@@ -71,8 +86,8 @@ export default function DashboardPage() {
         ].map(([label, value]) => (
           <Card key={String(label)}>
             <CardBody>
-              <dt className="text-xs text-muted-foreground">{label}</dt>
-              <dd className="text-lg font-semibold tabular-nums">{value}</dd>
+              <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+              <dd className="mt-2 text-2xl font-semibold tabular-nums tracking-[-0.015em]">{value}</dd>
             </CardBody>
           </Card>
         ))}

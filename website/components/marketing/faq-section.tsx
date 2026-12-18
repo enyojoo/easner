@@ -11,9 +11,10 @@ import { Headline } from "@/components/ds/headline"
 
 interface FaqSectionProps {
   items: FaqItem[]
+  headline?: string
 }
 
-export function FaqSection({ items }: FaqSectionProps) {
+export function FaqSection({ items, headline = "Frequently asked questions" }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const id = useId()
 
@@ -22,8 +23,15 @@ export function FaqSection({ items }: FaqSectionProps) {
   return (
     <section className="py-16 md:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Headline level="section" className="mb-12 whitespace-nowrap text-center text-[13px] min-[360px]:text-[15px] sm:text-2xl">
-          Frequently asked questions
+        <Headline
+          level="section"
+          className={
+            headline === "Frequently asked questions"
+              ? "mb-12 whitespace-nowrap text-center text-[13px] min-[360px]:text-[15px] sm:text-2xl"
+              : "mb-12 text-center"
+          }
+        >
+          {headline}
         </Headline>
       </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

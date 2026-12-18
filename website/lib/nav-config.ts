@@ -12,6 +12,7 @@ export type NavIconName =
   | "cart"
   | "users"
   | "handcoins"
+  | "handshake"
   | "palette"
   | "link"
 
@@ -74,6 +75,7 @@ export const NAV_SECTIONS: NavSection[] = [
     },
     items: [
       { label: "White-label", href: "/white-label", icon: "palette", description: "Payments under your brand" },
+      { label: "Affiliates", href: "/affiliates", icon: "handshake", description: "Earn 20% for 12 months when you refer a business" },
       { label: "Developers", href: "/developers", icon: "code", description: "APIs for accounts and payouts" },
       { label: "Stablecoin", href: "/stablecoin", icon: "coins", description: "Stablecoin payments on supported networks" },
     ],

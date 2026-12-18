@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { AuthCard } from "@/components/auth/auth-card"
+import { AuthFrame } from "@/components/auth/auth-frame"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field } from "@/components/ui/field"
@@ -50,16 +52,15 @@ export default function ApplyPage() {
   }
 
   return (
-    <main className="mx-auto max-w-lg px-4 py-12">
-      <h1 className="text-2xl font-semibold">Apply to the Easner Affiliate Program</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Every post with your link needs "#ad" or "I earn a commission if you sign up". Don't run paid ads on the Easner
-        name. Don't refer yourself or businesses you control. Don't make claims about stablecoins, crypto or the GENIUS
-        Act. Don't give financial advice or fill in anyone's sign-up.
-      </p>
+    <AuthFrame>
+      <AuthCard
+        title="Apply to the Easner Affiliate Program"
+        description="We review every application within 48 hours."
+        className="max-w-lg"
+      >
       {done ? (
-        <p className="mt-6 text-sm">
-          Check your email for a sign-in code, then open <Link href="/login">login</Link>.
+        <p className="text-sm text-muted-foreground">
+          Check your email for a sign-in code, then open <Link href="/login" className="font-medium text-foreground underline">login</Link>.
         </p>
       ) : (
         <form
@@ -90,15 +91,25 @@ export default function ApplyPage() {
           <label className="flex items-start gap-2 text-sm">
             <Checkbox checked={accepted} onCheckedChange={(value) => setAccepted(value === true)} />
             <span>
-              I accept the <Link href="/terms">program terms</Link>.
+              I accept the{" "}
+              <a
+                href="https://www.easner.com/terms#affiliate-program"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                program terms
+              </a>
+              .
             </span>
           </label>
           {error ? <p className="text-sm text-destructive-text">{error}</p> : null}
-          <Button type="submit" loading={busy} disabled={!accepted}>
+          <Button type="submit" size="lg" className="w-full" loading={busy} disabled={!accepted}>
             Apply in 2 minutes
           </Button>
         </form>
       )}
-    </main>
+      </AuthCard>
+    </AuthFrame>
   )
 }

@@ -3,22 +3,63 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect } from "react"
+import { FileText, Images, LayoutDashboard, Link2, LogOut, Users, Wallet, type LucideIcon } from "lucide-react"
 import { BrandLogo } from "@easner/shared"
 import { Button } from "@/components/ui/button"
+import { AuthFrame } from "@/components/auth/auth-frame"
+import { AuthCard } from "@/components/auth/auth-card"
 import { useAuth } from "@/lib/auth-context"
 import { cn } from "@/lib/utils"
 
-const LINKS = [
-  { href: "/", label: "Dashboard" },
-  { href: "/links", label: "Links" },
-  { href: "/referrals", label: "Referrals" },
-  { href: "/payouts", label: "Payouts" },
-  { href: "/assets", label: "Assets" },
-  { href: "/terms", label: "Terms" },
+const TERMS_HREF = "https://www.easner.com/terms#affiliate-program"
+
+const LINKS: { href: string; label: string; icon: LucideIcon; external?: boolean }[] = [
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/links", label: "Links", icon: Link2 },
+  { href: "/referrals", label: "Referrals", icon: Users },
+  { href: "/payouts", label: "Payouts", icon: Wallet },
+  { href: "/assets", label: "Assets", icon: Images },
+  { href: TERMS_HREF, label: "Terms", icon: FileText, external: true },
 ]
 
+const navItemBase =
+  "flex w-full min-h-11 items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm transition-[background-color,color,box-shadow,border-color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.5]"
+const navItemActive = "border-border/70 bg-card font-semibold text-foreground shadow-card [&_svg]:text-primary"
+const navItemInactive = "border-transparent font-medium text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+
+function NavLinks({ pathname, compact = false }: { pathname: string; compact?: boolean }) {
+  return (
+    <>
+      {LINKS.map((link) => {
+        const active = !link.external && (link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`))
+        const Icon = link.icon
+        const className = cn(navItemBase, compact && "w-auto shrink-0", active ? navItemActive : navItemInactive)
+        if (link.external) {
+          return (
+            <a key={link.href} href={link.href} className={className}>
+              <Icon aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate">{link.label}</span>
+            </a>
+          )
+        }
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            className={className}
+          >
+            <Icon aria-hidden="true" />
+            <span className="min-w-0 flex-1 truncate">{link.label}</span>
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
 export function PortalShell({ children }: { children: React.ReactNode }) {
-  const { access, affiliate, signOut } = useAuth()
+  const { access, affiliate, user, signOut } = useAuth()
   const pathname = usePathname()
   const router = useRouter()
 
@@ -26,62 +67,77 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     if (access === "signed-out") router.replace("/login")
   }, [access, router])
 
-  if (access === "loading" || access === "signed-out") return null
+  if (access === "loading" || access === "signed-out") return <main className="min-h-dvh bg-background" />
+
   if (access === "no-access") {
     return (
-      <main className="mx-auto max-w-lg px-4 py-16">
-        <h1 className="text-2xl font-semibold">No affiliate account</h1>
-        <p className="mt-2 text-sm text-muted-foreground">This email is not on the affiliate program. Apply first, then sign in.</p>
-        <Button className="mt-6" asChild>
-          <Link href="/apply">Apply</Link>
-        </Button>
-      </main>
+      <AuthFrame>
+        <AuthCard title="No affiliate account" description="This email is not on the affiliate program. Apply first, then sign in.">
+          <Button className="w-full" size="lg" asChild>
+            <Link href="/apply">Apply</Link>
+          </Button>
+        </AuthCard>
+      </AuthFrame>
     )
   }
 
   if (affiliate && affiliate.status !== "approved") {
     return (
-      <main className="mx-auto max-w-lg px-4 py-16">
-        <BrandLogo />
-        <h1 className="mt-8 text-2xl font-semibold">Application {affiliate.status}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {affiliate.status === "pending" && "We review every application within 48 hours."}
-          {affiliate.status === "rejected" && (affiliate.rejection_reason || "This application was not approved.")}
-          {affiliate.status === "suspended" && "This affiliate account is suspended."}
-          {affiliate.status === "closed" && "This affiliate account is closed."}
-        </p>
-        <Button className="mt-6" variant="outline" onClick={() => void signOut()}>
-          Sign out
-        </Button>
-      </main>
+      <AuthFrame>
+        <AuthCard
+          title={`Application ${affiliate.status}`}
+          description={
+            affiliate.status === "pending"
+              ? "We review every application within 48 hours."
+              : affiliate.status === "rejected"
+                ? affiliate.rejection_reason || "This application was not approved."
+                : affiliate.status === "suspended"
+                  ? "This affiliate account is suspended."
+                  : "This affiliate account is closed."
+          }
+        >
+          <Button className="w-full" size="lg" variant="outline" onClick={() => void signOut()}>
+            Sign out
+          </Button>
+        </AuthCard>
+      </AuthFrame>
     )
   }
 
+  const email = user?.email ?? ""
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <BrandLogo href="/" />
-          <nav className="flex flex-wrap gap-2">
-            {LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "rounded-full px-3 py-1.5 text-sm",
-                  pathname === link.href ? "bg-muted font-semibold" : "text-muted-foreground",
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+    <div className="flex min-h-dvh bg-background">
+      <aside className="fixed left-0 top-0 z-40 hidden h-dvh w-64 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex">
+        <div className="flex h-16 min-h-16 items-center border-b border-sidebar-border px-6">
+          <Link href="/" className="inline-flex min-w-0 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Easner Affiliates">
+            <BrandLogo size="md" className="h-6 w-auto max-w-[6.5rem]" />
+          </Link>
+        </div>
+        <nav aria-label="Main" className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-6">
+          <NavLinks pathname={pathname} />
+        </nav>
+      </aside>
+
+      <div className="flex min-h-dvh min-w-0 flex-1 flex-col md:ml-64">
+        <header className="flex h-16 min-h-16 shrink-0 items-center gap-4 border-b border-border/60 bg-background/80 px-4 backdrop-blur md:px-8">
+          <Link href="/" className="md:hidden" aria-label="Easner Affiliates">
+            <BrandLogo size="md" className="h-6 w-auto" />
+          </Link>
+          <div className="flex-1" />
+          {email ? <p className="hidden max-w-[16rem] truncate text-sm text-muted-foreground sm:block">{email}</p> : null}
           <Button variant="ghost" size="sm" onClick={() => void signOut()}>
+            <LogOut className="size-4" aria-hidden />
             Sign out
           </Button>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        </header>
+        <nav aria-label="Sections" className="flex gap-2 overflow-x-auto border-b border-border/60 px-3 py-3 md:hidden">
+          <NavLinks pathname={pathname} compact />
+        </nav>
+        <main className="min-h-0 flex-1">
+          <div className="mx-auto w-full max-w-[1440px] px-4 pb-10 pt-6 md:px-8">{children}</div>
+        </main>
+      </div>
     </div>
   )
 }

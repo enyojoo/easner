@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import { PortalShell } from "@/components/layout/portal-shell"
 import { Button } from "@/components/ui/button"
+import { Card, CardBody } from "@/components/ui/card"
+import { EmptyState } from "@/components/ui/empty-state"
 import { PageHeader } from "@/components/ui/page-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useAuth } from "@/lib/auth-context"
@@ -106,14 +108,22 @@ export default function PayoutsPage() {
     <PortalShell>
       <PageHeader title="Payouts" description="Paid in US dollars through Easner Connect." />
       {!linked ? (
-        <div className="mt-6 grid gap-3">
-          <p className="text-sm">Connect your Easner account to receive earnings. A tax form is required before the first payment.</p>
-          <Button onClick={() => void connect()}>Connect your Easner account</Button>
-        </div>
+        <Card className="mt-6">
+          <CardBody className="grid gap-4">
+            <p className="text-sm text-muted-foreground">Connect your Easner account to receive earnings. A tax form is required before the first payment.</p>
+            <div>
+              <Button onClick={() => void connect()}>Connect your Easner account</Button>
+            </div>
+          </CardBody>
+        </Card>
       ) : (
         <div id="easner-panel" ref={panelRef} className="mt-6" />
       )}
-      <Table className="mt-8">
+      <Card padding="none" className="mt-4">
+      {rows.length === 0 ? (
+        <EmptyState title="No payouts yet" message="Credits show here after a commission run is approved." />
+      ) : (
+      <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Month</TableHead>
@@ -131,6 +141,8 @@ export default function PayoutsPage() {
           ))}
         </TableBody>
       </Table>
+      )}
+      </Card>
     </PortalShell>
   )
 }

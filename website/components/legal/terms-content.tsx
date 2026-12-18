@@ -2,7 +2,7 @@ import { PolicyContactBlock, PolicyPageShell, PolicyLink } from "@/components/le
 
 export function TermsPolicyPage() {
   return (
-    <PolicyPageShell title="Terms of Service" lastUpdated="December 4, 2026">
+    <PolicyPageShell title="Terms of Service" lastUpdated="December 18, 2026">
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">1. Acceptance of Terms</h2>
         <p className="text-web-body leading-relaxed mb-4">
@@ -44,6 +44,7 @@ export function TermsPolicyPage() {
           <li><strong>Easner Connect</strong> – paying payees into their own Easner accounts</li>
           <li><strong>Banking API</strong> – accounts, verification, and payouts a platform embeds for its own customers</li>
           <li><strong>White-label</strong> – a branded payments product on Easner infrastructure</li>
+          <li><strong>Affiliate Program</strong> – a commission for referring businesses to Easner, on the terms in Section 19</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
           Depending on your verification status, location, product availability, and any signed agreement, the Services may include the products listed below. Banking API and White-label are enabled under a signed contract.
@@ -333,8 +334,41 @@ export function TermsPolicyPage() {
         </p>
       </section>
 
+      <section id="affiliate-program" className="scroll-mt-24">
+        <h2 className="font-display text-2xl font-bold text-web-ink mb-4">19. Affiliate Program</h2>
+        <p className="text-web-body leading-relaxed mb-4">
+          The <strong>Easner Affiliate Program</strong> is part of these Terms. You join by applying at the affiliate portal and accepting this section. Easner reviews every application. Approval, a code, and payouts can be withheld or ended as set out below.
+        </p>
+        <p className="text-web-body leading-relaxed mb-4">The program, in plain words:</p>
+        <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
+          <li>20% of net revenue from each referred account for 12 months</li>
+          <li>90-day tracking window from the last click on your link</li>
+          <li>Earnings count once the referred account is verified and pays its first fee</li>
+          <li>Paid monthly, 60 days after the month closes, from $20</li>
+          <li>Free to join, no traffic minimum</li>
+          <li>Introduced a company that wants white-label, API or Ease Gold? We pay a one-time finder&apos;s fee when it signs. Talk to us first.</li>
+        </ul>
+        <p className="text-web-body leading-relaxed mb-4">
+          Net revenue is plan fees plus Easner transaction fees, minus refunds, chargebacks, and passthrough provider fees. The 12 months start in the month of the first fee. The rate on a referral is the rate in effect when that referral qualifies. One level only. You cannot refer yourself or a business you control.
+        </p>
+        <p className="text-web-body leading-relaxed mb-4">You agree that:</p>
+        <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
+          <li>You will tell people you earn a commission when you share your link. Every post with your link needs &quot;#ad&quot; or &quot;I earn a commission if you sign up&quot;.</li>
+          <li>You will not run paid ads on the Easner name.</li>
+          <li>You will not refer yourself or businesses you control.</li>
+          <li>You will only describe Easner the way easner.com does, and you will not make claims about stablecoins or crypto.</li>
+          <li>You will not give financial advice or fill in anyone&apos;s sign-up for them.</li>
+        </ul>
+        <p className="text-web-body leading-relaxed mb-4">
+          Earnings are paid in US dollars into your own Easner account through Easner Connect. You sign a W-9, W-8BEN, or W-8BEN-E in the Easner app before the first payment. Amounts under $20 roll to the next month. Easner can claw back commission that was paid on revenue that is later refunded or reversed.
+        </p>
+        <p className="text-web-body leading-relaxed">
+          Program terms apply, and Easner can change or end the program with notice.
+        </p>
+      </section>
+
       <section>
-        <h2 className="font-display text-2xl font-bold text-web-ink mb-4">19. Contact</h2>
+        <h2 className="font-display text-2xl font-bold text-web-ink mb-4">20. Contact</h2>
         <PolicyContactBlock />
       </section>
     </PolicyPageShell>

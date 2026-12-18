@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { AuthCard } from "@/components/auth/auth-card"
+import { AuthFrame } from "@/components/auth/auth-frame"
 import { OtpInput } from "@/components/auth/otp-input"
 import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
@@ -52,8 +53,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
-      <AuthCard title="Affiliate sign in" description="We'll email you a 6-digit code.">
+    <AuthFrame>
+      <AuthCard title="Affiliate sign in" description="We'll email you a 6-digit code." spacious>
         {step === "email" ? (
           <form
             className="grid gap-4"
@@ -66,7 +67,7 @@ export default function LoginPage() {
               <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </Field>
             {error ? <p className="text-sm text-destructive-text">{error}</p> : null}
-            <Button type="submit" loading={busy}>
+            <Button type="submit" size="lg" className="w-full" loading={busy}>
               Send code
             </Button>
           </form>
@@ -80,12 +81,12 @@ export default function LoginPage() {
           >
             <OtpInput value={code} onChange={setCode} ariaLabel="Email code" autoFocus />
             {error ? <p className="text-sm text-destructive-text">{error}</p> : null}
-            <Button type="submit" loading={busy} disabled={code.length !== 6}>
+            <Button type="submit" size="lg" className="w-full" loading={busy} disabled={code.length !== 6}>
               Sign in
             </Button>
           </form>
         )}
       </AuthCard>
-    </main>
+    </AuthFrame>
   )
 }

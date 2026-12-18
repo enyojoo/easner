@@ -86,6 +86,25 @@ export function inferDestinationType(
   return "internal"
 }
 
+export function captureAffiliateApplyClicked(location: string, label: string, destination: string) {
+  if (typeof window === "undefined") return
+  posthog.capture("affiliate_apply_clicked", {
+    ...getCurrentPageContext(),
+    cta_location: location,
+    cta_label: label,
+    destination,
+  })
+}
+
+export function isAffiliateApplyUrl(href: string) {
+  try {
+    const url = new URL(href, "https://www.easner.com")
+    return url.pathname === "/apply" && (url.hostname === "affiliate.easner.com" || url.hostname === "localhost")
+  } catch {
+    return href.includes("/apply")
+  }
+}
+
 export function captureCtaClicked(properties: {
   cta_location: string
   cta_label?: string

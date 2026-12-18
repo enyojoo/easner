@@ -25,8 +25,8 @@ import { stablecoinContent } from "@/lib/marketing/content/stablecoin"
 import { EUR_PAYOUT_COUNTRIES, PAYOUT_COUNTRIES } from "@/lib/marketing/corridors"
 import { EASNER_CANONICAL_DEFINITION } from "@/lib/marketing/positioning"
 import type { FaqItem, ProductPageContent } from "@/lib/marketing/types"
+import { affiliatesContent } from "@/lib/marketing/content/affiliates"
 import { NAV_SECTIONS } from "@/lib/nav-config"
-import { affiliatesPageEnabled } from "@/lib/marketing/affiliates-flag"
 
 const SITE = "https://www.easner.com"
 
@@ -42,6 +42,7 @@ const PAGE_CONTENT: Record<string, ProductPageContent> = {
   "/connect": connectContent,
   "/developers": developersContent,
   "/white-label": partnersContent,
+  "/affiliates": affiliatesContent,
 }
 
 const faqLines = (items: FaqItem[]) => items.map((item) => `- **${item.question}** ${markdownAnswer(item.answer, SITE)}`)
@@ -88,6 +89,7 @@ function productBlocks(): ProductBlock[] {
     { title: "Cards", path: "/cards", faqs: faqsFor(cardsContent) },
     { title: "White-label", path: "/white-label", faqs: faqsFor(partnersContent) },
     { title: "Developers", path: "/developers", faqs: faqsFor(developersContent) },
+    { title: "Affiliate program", path: "/affiliates", faqs: faqsFor(affiliatesContent) },
   ]
 }
 
@@ -225,9 +227,7 @@ export function buildLlmsTxt(blogLines: string[] = [], mode: "index" | "full" = 
     `- [Blog](${SITE}/blog): Guides and product updates.`,
     `- [Developer docs](https://docs.easner.com/llms.txt): API, Checkout and Connect documentation, with test keys.`,
     `- [Contact](${SITE}/contact): Sales, partnerships and booking a call.`,
-    ...(affiliatesPageEnabled()
-      ? [`- [Affiliate program](${SITE}/affiliates): Earn 20% of what referred businesses pay Easner, for 12 months.`]
-      : []),
+    `- [Affiliate program](${SITE}/affiliates): Earn 20% of what referred businesses pay Easner, for 12 months.`,
     "",
     "## Optional",
     "",

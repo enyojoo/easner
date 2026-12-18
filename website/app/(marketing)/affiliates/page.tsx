@@ -1,13 +1,11 @@
 import { AffiliatesPage } from "@/components/marketing/affiliates-page"
-import { affiliatesFaq, affiliatesMetadata } from "@/lib/marketing/content/affiliates"
-import { affiliatesPageEnabled } from "@/lib/marketing/affiliates-flag"
+import { affiliatesContent } from "@/lib/marketing/content/affiliates"
 import { marketingMetadata } from "@/lib/marketing/metadata"
-import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScript } from "@/lib/marketing/structured-data"
+import { breadcrumbJsonLd, faqPageJsonLd, financialServiceJsonLd, jsonLdScript, productAnswerJsonLd } from "@/lib/marketing/structured-data"
 
 export const metadata = marketingMetadata({
-  metadata: affiliatesMetadata,
+  metadata: affiliatesContent.metadata,
   path: "/affiliates",
-  noindex: !affiliatesPageEnabled(),
 })
 
 export default function AffiliatesRoute() {
@@ -16,11 +14,18 @@ export default function AffiliatesRoute() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript([
+          financialServiceJsonLd({
+            name: "Easner Affiliate Program",
+            description: affiliatesContent.metadata.description,
+            path: "/affiliates",
+            serviceType: "Affiliate program for referring businesses to Easner",
+          }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Affiliates", path: "/affiliates" },
           ]),
-          faqPageJsonLd(affiliatesFaq),
+          ...(affiliatesContent.faq ? [faqPageJsonLd(affiliatesContent.faq)] : []),
+          ...productAnswerJsonLd(affiliatesContent, "/affiliates"),
         ])}
       />
       <AffiliatesPage />

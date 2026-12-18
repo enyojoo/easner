@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { PortalShell } from "@/components/layout/portal-shell"
+import { Card } from "@/components/ui/card"
+import { EmptyState } from "@/components/ui/empty-state"
 import { PageHeader } from "@/components/ui/page-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useAuth } from "@/lib/auth-context"
@@ -47,7 +49,11 @@ export default function ReferralsPage() {
   return (
     <PortalShell>
       <PageHeader title="Referrals" description="Masked details only. Names, emails and business names are never shown." />
-      <Table className="mt-6">
+      <Card padding="none" className="mt-6">
+      {rows.length === 0 ? (
+        <EmptyState title="No referrals yet" message="When someone opens an account from your link, they show up here." />
+      ) : (
+      <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Type</TableHead>
@@ -69,6 +75,8 @@ export default function ReferralsPage() {
           ))}
         </TableBody>
       </Table>
+      )}
+      </Card>
     </PortalShell>
   )
 }

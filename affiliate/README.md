@@ -30,7 +30,7 @@ Apply the SQL in `sql/20261218120000_affiliate.sql` (also at `supabase/migration
 | `AFFILIATE_PUBLIC_ORIGIN` | `https://affiliate.easner.com` |
 | SES / PostHog | see `.env.example` |
 
-Website flag: `AFFILIATES_PAGE_ENABLED=1` on the website project when founders turn the public page on.
+The public page is https://www.easner.com/affiliates. It is in the site menu, sitemap and llms.txt.
 
 Admin (`admin.easner.com`) needs `NEXT_PUBLIC_AFFILIATE_ORIGIN=https://affiliate.easner.com` so approve-run and finder-fee calls reach this app. Locally use `http://localhost:3020`.
 

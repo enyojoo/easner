@@ -132,6 +132,15 @@ export const OG_CARDS: OgCard[] = [
     alt: "Easner White-label – the Easner app under a partner's brand.",
   },
   {
+    slug: "affiliates",
+    route: "affiliates",
+    headline: ["Earn 20%", "for 12 months"],
+    accentLine: 1,
+    line: "Paid monthly in US dollars, straight into your own Easner account.",
+    visual: { kind: "screen", slot: "mkt-hero-business-01" },
+    alt: "Easner Affiliate Program – earn 20% for 12 months, paid into your Easner account.",
+  },
+  {
     slug: "app",
     route: "app",
     headline: ["Download", "the Easner app"],
