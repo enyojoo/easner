@@ -8,7 +8,7 @@ import { safeEqual } from "@/lib/blog/secrets"
  *   200 {"revalidated": true} · 401 wrong secret · 400 bad body
  */
 const TAG = /^blog(:(post|category|author):[a-z0-9][a-z0-9._-]*)?$/
-const PATHS = ["/blog", "/sitemap.xml", "/llms.txt", "/llms-full.txt"]
+const PATHS = ["/", "/blog", "/sitemap.xml", "/llms.txt", "/llms-full.txt"]
 const MAX = 50
 
 export async function POST(request: NextRequest) {

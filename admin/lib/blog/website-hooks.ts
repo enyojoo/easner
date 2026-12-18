@@ -13,7 +13,7 @@ export interface RevalidateChange {
 
 export function revalidateBody(change: RevalidateChange): { tags: string[]; paths: string[] } {
   const tags = new Set<string>(["blog"])
-  const paths = new Set<string>(["/blog"])
+  const paths = new Set<string>(["/", "/blog"])
   const addPost = (slug?: string | null) => {
     if (!slug) return
     tags.add(`blog:post:${slug}`)

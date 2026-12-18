@@ -9,6 +9,7 @@ import { SolutionsByAudience } from "@/components/marketing/solutions-by-audienc
 import { CorridorStory } from "@/components/marketing/corridor-story"
 import { ComplianceStrip } from "@/components/marketing/compliance-strip"
 import { FaqSection } from "@/components/marketing/faq-section"
+import { HomeBlog } from "@/components/blog/home-blog"
 import { CtaBand } from "@/components/marketing/cta-band"
 import { homeMetadata, homeCtaBand, homeFaq, homeHowItWorks } from "@/lib/marketing/content/home"
 import { marketingMetadata } from "@/lib/marketing/metadata"
@@ -91,6 +92,7 @@ export default function HomePage() {
       <WhyEasner />
       <CorridorStory />
       <ComplianceStrip />
+      <HomeBlog />
       <FaqSection items={homeFaq} />
       <CtaBand content={homeCtaBand} />
     </>

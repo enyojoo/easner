@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { PartnerKit } from "@easner/shared/affiliate-kit-ui"
 import { Headline } from "@/components/ds/headline"
 import { ProductPageSections } from "@/components/marketing/product-page-sections"
@@ -21,6 +22,16 @@ function PartnerKitSection() {
   )
 }
 
-export function AffiliatesPage() {
-  return <ProductPageSections content={affiliatesContent} beforeFaq={<PartnerKitSection />} />
+export function AffiliatesPage({ afterKit }: { afterKit?: ReactNode }) {
+  return (
+    <ProductPageSections
+      content={affiliatesContent}
+      beforeFaq={
+        <>
+          <PartnerKitSection />
+          {afterKit}
+        </>
+      }
+    />
+  )
 }

@@ -32,15 +32,17 @@ export type InlineNode = TextNode | HardBreakNode
 
 export type ProductSlug =
   | "personal"
+  | "cards"
   | "business"
   | "checkout"
   | "payment-links"
   | "invoicing"
   | "payroll"
-  | "stablecoin"
-  | "cards"
-  | "developers"
+  | "connect"
   | "partners"
+  | "affiliates"
+  | "developers"
+  | "stablecoin"
 
 export type ImageWidth = "column" | "wide" | "full"
 export type CalloutVariant = "info" | "warning" | "success"
@@ -243,15 +245,17 @@ export const BLOG_RESERVED_SLUGS = ["categories", "authors", "feed.xml", "page",
 
 export const PRODUCT_PAGES: Record<ProductSlug, { label: string; path: string }> = {
   personal: { label: "Personal Banking", path: "/personal" },
+  cards: { label: "Cards", path: "/cards" },
   business: { label: "Business Banking", path: "/business" },
   checkout: { label: "Checkout", path: "/checkout" },
   "payment-links": { label: "Payment Links", path: "/payment-links" },
   invoicing: { label: "Invoicing", path: "/invoicing" },
   payroll: { label: "Payroll", path: "/payroll" },
-  stablecoin: { label: "Stablecoin", path: "/stablecoin" },
-  cards: { label: "Cards", path: "/cards" },
-  developers: { label: "Developers", path: "/developers" },
+  connect: { label: "Connect", path: "/connect" },
   partners: { label: "White-label", path: "/white-label" },
+  affiliates: { label: "Affiliates", path: "/affiliates" },
+  developers: { label: "Developers", path: "/developers" },
+  stablecoin: { label: "Stablecoin", path: "/stablecoin" },
 }
 
 export const SITE_ORIGIN = "https://www.easner.com"

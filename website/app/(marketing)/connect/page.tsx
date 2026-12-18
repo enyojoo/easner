@@ -1,3 +1,4 @@
+import { ProductRelatedReading } from "@/components/blog/product-related-reading"
 import { ProductPageSections } from "@/components/marketing/product-page-sections"
 import { connectContent } from "@/lib/marketing/content/connect"
 import { marketingMetadata } from "@/lib/marketing/metadata"
@@ -25,7 +26,7 @@ export default function ConnectPage() {
           ...productAnswerJsonLd(connectContent, "/connect"),
         ])}
       />
-      <ProductPageSections content={connectContent} />
+      <ProductPageSections content={connectContent} beforeFaq={<ProductRelatedReading product="connect" />} />
     </>
   )
 }

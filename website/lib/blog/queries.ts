@@ -320,6 +320,19 @@ export async function getRelated(post: BlogPostSummary, count = 3): Promise<Blog
 }
 
 /**
+ * Featured posts for the homepage, topped up with the newest. Never throws: the homepage must still render when the
+ * blog cannot be read, so a failure logs and returns [].
+ */
+export async function getHomePosts(count = 3): Promise<BlogPostSummary[]> {
+  try {
+    return pickFeatured(await getAllPosts()).slice(0, count)
+  } catch (error) {
+    console.error("[blog] homepage posts unavailable", error)
+    return []
+  }
+}
+
+/**
  * Latest posts linked to a product page (`product_page`), for the product page's "Related reading". Never throws:
  * product pages are static and must still build and render when Supabase is unreachable, so a failure logs and returns [].
  */

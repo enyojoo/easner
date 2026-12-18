@@ -1,3 +1,4 @@
+import { ProductRelatedReading } from "@/components/blog/product-related-reading"
 import { AffiliatesPage } from "@/components/marketing/affiliates-page"
 import { affiliatesContent } from "@/lib/marketing/content/affiliates"
 import { marketingMetadata } from "@/lib/marketing/metadata"
@@ -28,7 +29,7 @@ export default function AffiliatesRoute() {
           ...productAnswerJsonLd(affiliatesContent, "/affiliates"),
         ])}
       />
-      <AffiliatesPage />
+      <AffiliatesPage afterKit={<ProductRelatedReading product="affiliates" />} />
     </>
   )
 }

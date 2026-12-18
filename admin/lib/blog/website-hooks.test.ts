@@ -4,10 +4,10 @@ import { createHmac } from "node:crypto"
 import { revalidateBody, signPreviewToken, verifyPreviewToken, websiteEnv } from "./website-hooks.ts"
 
 test("revalidateBody tags and paths", () => {
-  assert.deepEqual(revalidateBody({ slug: "a" }), { tags: ["blog", "blog:post:a"], paths: ["/blog", "/blog/a"] })
+  assert.deepEqual(revalidateBody({ slug: "a" }), { tags: ["blog", "blog:post:a"], paths: ["/", "/blog", "/blog/a"] })
   const b = revalidateBody({ slug: "new", oldSlug: "old", categorySlug: "business", oldCategorySlug: "personal", authorSlugs: ["ada", "bo"] })
   assert.deepEqual(b.tags, ["blog", "blog:post:new", "blog:post:old", "blog:category:business", "blog:category:personal", "blog:author:ada", "blog:author:bo"])
-  assert.deepEqual(b.paths, ["/blog", "/blog/new", "/blog/old"])
+  assert.deepEqual(b.paths, ["/", "/blog", "/blog/new", "/blog/old"])
   assert.deepEqual(revalidateBody({ slug: "a", oldSlug: "a" }).tags, ["blog", "blog:post:a"])
 })
 test("preview token matches the documented format", () => {
