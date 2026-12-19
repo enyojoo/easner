@@ -20,3 +20,23 @@ export async function getRedirects(): Promise<Map<string, string>> {
   const rows = (await response.json()) as { from_slug: string; blog_posts: { slug: string } | null }[]
   return new Map(rows.filter((r) => r.blog_posts?.slug).map((r) => [r.from_slug, r.blog_posts!.slug]))
 }
+
+/**
+ * Archived category → the category its posts moved to, from `blog_category_redirects` (the admin's "Archive with
+ * posts"). Only redirects to a category still on the blog are readable.
+ */
+export async function getCategoryRedirects(): Promise<Map<string, string>> {
+  const source = blogSource()
+  if (source !== "supabase") return new Map()
+  const base = (process.env.SUPABASE_URL ?? "").replace(/\/$/, "")
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY ?? ""
+  const response = await fetch(`${base}/rest/v1/blog_category_redirects?select=from_slug,blog_categories(slug)&limit=500`, {
+    headers: { apikey: key, ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}), Accept: "application/json" },
+    cache: "no-store",
+  })
+  // Before the migration is applied the table doesn't exist yet: no redirects, not an error page.
+  if (response.status === 404) return new Map()
+  if (!response.ok) throw new Error(`blog_category_redirects read failed: ${response.status}`)
+  const rows = (await response.json()) as { from_slug: string; blog_categories: { slug: string } | null }[]
+  return new Map(rows.filter((r) => r.blog_categories?.slug).map((r) => [r.from_slug, r.blog_categories!.slug]))
+}

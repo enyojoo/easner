@@ -1,3 +1,4 @@
+import { resolveAffiliateCountry } from "@easner/shared/affiliate-country"
 import { isAffiliateCode, normalizeAffiliateCode } from "@easner/shared"
 import { createPayee } from "@/lib/connect"
 import { affiliateAdmin, secretClient, userFromRequest } from "@/lib/server/secret"
@@ -29,13 +30,23 @@ export async function POST(request: Request) {
   const code = normalizeAffiliateCode(body.code || affiliate.name.split(/\s+/)[0] || "partner")
   if (!isAffiliateCode(code)) return Response.json({ error: "Code must be 3–32 characters: a-z, 0-9, hyphen." }, { status: 400 })
 
+  // Connect pays into an Easner account, which can only be opened from a supported country. Old applications typed
+  // the country, so resolve the name too; anything else can't be paid and isn't approved.
+  const country = resolveAffiliateCountry(affiliate.country)
+  if (!country) {
+    return Response.json(
+      { error: `Easner can't pay affiliates in ${affiliate.country || "this country"}. Ask them to apply from a country on the list.` },
+      { status: 400 },
+    )
+  }
+
   let payeeId = affiliate.payee_id
   try {
     const payee = await createPayee({
       reference: affiliate.id,
       name: affiliate.name,
       email: affiliate.email,
-      country: affiliate.country,
+      country: country.code,
     })
     payeeId = payee.id
   } catch {
@@ -46,7 +57,7 @@ export async function POST(request: Request) {
   await db.from("codes").insert({ affiliate_id: affiliate.id, code, active: true })
   await db
     .from("affiliates")
-    .update({ status: "approved", code, payee_id: payeeId, updated_at: new Date().toISOString() })
+    .update({ status: "approved", code, payee_id: payeeId, country: country.code, updated_at: new Date().toISOString() })
     .eq("id", affiliate.id)
   await db.from("audit_log").insert({ actor: user.id, action: "affiliate_approved", detail: { id: affiliate.id, code } })
   await captureAffiliateEvent("affiliate_approved", affiliate.id, { code })

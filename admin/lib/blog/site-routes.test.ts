@@ -26,8 +26,8 @@ test("known paths match the pages the marketing site actually serves", async () 
   const { corridorGuides } = await import(pathToFileURL(`${repo}website/lib/marketing/corridor-guides.ts`).href)
   const { comparePages } = await import(pathToFileURL(`${repo}website/lib/marketing/content/compare.ts`).href)
   const live = [
-    ...corridorGuides.map((guide) => `/business/${guide.slug}`),
-    ...comparePages.map((page) => `/compare/${page.slug}`),
+    ...corridorGuides.map((guide: { slug: string }) => `/business/${guide.slug}`),
+    ...comparePages.map((page: { slug: string }) => `/compare/${page.slug}`),
   ]
   const useCases = fs.readFileSync(`${repo}website/lib/marketing/content/use-cases.ts`, "utf8")
   for (const match of useCases.matchAll(/parent: "(connect|business)",\s*slug: "([^"]+)"/g)) live.push(`/${match[1]}/${match[2]}`)
@@ -37,7 +37,7 @@ test("known paths match the pages the marketing site actually serves", async () 
   for (const path of live) assert.ok(isKnownPath(path), path)
 
   const root = `${repo}website/app/(marketing)`
-  const walk = (dir, prefix) => {
+  const walk = (dir: string, prefix: string): void => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name.startsWith("[")) continue
       const next = `${prefix}/${entry.name}`

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { AlertTriangle, Lock, X } from "lucide-react"
+import { AlertTriangle, CircleCheck, CircleDashed, Lock, X } from "lucide-react"
 import {
   PRODUCT_PAGES,
   headings,
@@ -29,6 +29,8 @@ import {
   serpPreview,
 } from "@/lib/blog/serp"
 import { deriveFields } from "@/lib/blog/derive"
+import { aeoChecks } from "@/lib/blog/aeo"
+import { CopyField } from "@/components/ui/copy-field"
 import { slugLocked, validateSlug } from "@/lib/blog/slug"
 import { bioToText } from "@/lib/queries-pages"
 import { cn } from "@/lib/utils"
@@ -554,6 +556,54 @@ export function SeoTab({
 // ---------------------------------------------------------------------------------------------------------------
 // Share preview: shown at the end of the SEO tab (Phase 4 adds the platform previews)
 // ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * Answer engines (OffBlogEditor "AEO"): Summary, FAQ → FAQPage, Steps → HowTo, sources and author profile, with the
+ * post's llms.txt line and its Markdown copy. Updates from the draft as you type; it never blocks publishing.
+ */
+export function AeoSection({
+  doc, title, excerpt, slug, authors, live,
+}: {
+  doc: DocNode | null
+  title: string
+  excerpt: string | null
+  slug: string
+  authors: AuthorOption[]
+  live: boolean
+}) {
+  const result = useMemo(() => aeoChecks({ doc, title, excerpt, slug, authors }), [doc, title, excerpt, slug, authors])
+  const passed = result.checks.filter((c) => c.ok).length
+  return (
+    <>
+      <Section title="Answer engines" hint={`${passed} of ${result.checks.length} in place. How search and AI answers read this post.`}>
+        <ul className="grid gap-3">
+          {result.checks.map((check) => (
+            <li key={check.id} className="flex items-start gap-2.5 text-sm">
+              {check.ok ? (
+                <CircleCheck className="mt-0.5 size-4 shrink-0 text-success-text" aria-label="In place" />
+              ) : (
+                <CircleDashed className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="Not yet" />
+              )}
+              <span className="min-w-0">
+                <span className="block font-medium text-foreground">{check.title}</span>
+                <span className="block text-xs text-muted-foreground">{check.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="llms.txt line" hint="What answer engines read about this post in easner.com/llms.txt.">
+        <p className="break-words rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground">{result.llmsLine}</p>
+      </Section>
+      <Section
+        title="Markdown version"
+        hint={live ? "A plain copy of the post for answer engines, linked from the page." : "Available once the post is published."}
+      >
+        <CopyField label="Markdown URL" value={result.markdownUrl} />
+      </Section>
+    </>
+  )
+}
 
 export function SocialTab({ post, title }: { post: PostFull; title: string }) {
   const url = fileUrl(post.cover_path)

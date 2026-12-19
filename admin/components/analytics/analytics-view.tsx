@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { CalendarRange, ChartLine, PlugZap } from "lucide-react"
+import { CalendarRange, ChartLine, PlugZap, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -17,12 +17,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { FilterBar, activeDimension, hasBreakdowns, nextFilterPatch, readFilters, type SiteFilters } from "@/components/analytics/filters"
 import { HelpfulSection, LocationSection, SearchSection, SharesSection, SourcesSection, TechSection, VitalsSection } from "@/components/analytics/sections"
 import { BarList, Kpi, Section, SectionTitle, TrafficChart } from "@/components/analytics/parts"
+import { PageSheet } from "@/components/analytics/page-sheet"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   PERIODS, fillDays, formatCount, formatDay, formatDuration, formatPercent, formatRange, parseRange, previousRange, readDepthPercent, sumDaily,
   type Period,
 } from "@/lib/analytics/aggregate"
-import { useAnalyticsMode, useAnalyticsStatus, useDaily, useDailyBy, useFeedback, usePages, useTopPosts } from "@/lib/analytics/hooks"
-import type { DateRange, TopPostRow } from "@/lib/analytics/source"
+import { AnalyticsSourceProvider, useAnalyticsContext, useAnalyticsMode, useAnalyticsStatus, useDaily, useDailyBy, useFeedback, useLive, usePages, useToday, useTopPosts } from "@/lib/analytics/hooks"
+import type { DateRange, PageRow, TopPostRow } from "@/lib/analytics/source"
+import { createTodaySource } from "@/lib/analytics/today-source"
+import { usePosts } from "@/lib/queries"
 import { isoDay } from "@/lib/analytics/paths"
 import { BLOG_PATH, SITE_PATH } from "@/lib/analytics/types"
 
@@ -99,7 +103,7 @@ function RangePicker({ range, active, onApply }: { range: DateRange; active: boo
   )
 }
 
-function PagesTable({ range }: { range: DateRange }) {
+function PagesTable({ range, onOpen }: { range: DateRange; onOpen: (page: PageRow) => void }) {
   const query = usePages(range)
   const [find, setFind] = useState("")
   const rows = useMemo(() => (query.data ?? []).filter((r) => r.path.toLowerCase().includes(find.trim().toLowerCase())), [query.data, find])
@@ -107,7 +111,7 @@ function PagesTable({ range }: { range: DateRange }) {
     <Section
       flush
       title="Pages"
-      description={query.data ? `${query.data.length} pages · sorted by page views` : "Every page on easner.com."}
+      description={query.data ? `${query.data.length} pages · sorted by page views · open a page for its details` : "Every page on easner.com."}
       actions={<SearchField value={find} onChange={setFind} placeholder="Find a page" aria-label="Find a page" className="w-56" />}
     >
       {query.isLoading ? (
@@ -129,7 +133,19 @@ function PagesTable({ range }: { range: DateRange }) {
           </TableHeader>
           <TableBody>
             {rows.slice(0, 15).map((r) => (
-              <TableRow key={r.path}>
+              <TableRow
+                key={r.path}
+                className="cursor-pointer"
+                tabIndex={0}
+                aria-label={`Open ${r.path}`}
+                onClick={() => onOpen(r)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    onOpen(r)
+                  }
+                }}
+              >
                 <TableCell className="max-w-[300px] truncate font-medium">{r.path}</TableCell>
                 <TableCell className="text-right tabular-nums">{formatCount(r.views)}</TableCell>
                 <TableCell className="text-right tabular-nums">{formatCount(r.visitors)}</TableCell>
@@ -147,7 +163,56 @@ function PagesTable({ range }: { range: DateRange }) {
   )
 }
 
-function WebsiteTab({ range, filters, compare }: { range: DateRange; filters: SiteFilters; compare: boolean }) {
+function EntryExitPages({ range }: { range: DateRange }) {
+  const query = usePages(range)
+  const rows = query.data
+  const entries = rows ? [...rows].filter((r) => r.entries > 0).sort((a, b) => b.entries - a.entries).map((r) => ({ value: r.path, visitors: r.entries, views: r.entries })) : undefined
+  const exits = rows ? [...rows].filter((r) => r.exits > 0).sort((a, b) => b.exits - a.exits).map((r) => ({ value: r.path, visitors: r.exits, views: r.exits })) : undefined
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Section title="Entry pages" description="Where visits start.">
+        <BarList rows={entries} loading={query.isLoading} noun="visits started here" empty="No visits in this period." />
+      </Section>
+      <Section title="Exit pages" description="Where visits end.">
+        <BarList rows={exits} loading={query.isLoading} noun="visits ended here" empty="No visits in this period." />
+      </Section>
+    </div>
+  )
+}
+
+/** "23 on the site now": green dot, refreshed every 30 seconds. Hidden when PostHog isn't connected. */
+export function LivePill() {
+  const live = useLive()
+  if (!live.data) return null
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card px-3 py-1 text-[13px] font-medium leading-[18px] text-foreground" aria-live="polite">
+      <span className="size-2 rounded-full bg-success" aria-hidden />
+      {formatCount(live.data.visitors)} on the site now
+    </span>
+  )
+}
+
+function LiveSection() {
+  const live = useLive()
+  if (live.data === null) return null
+  return (
+    <Section title="Live" description="Pages being read now (last 5 minutes). Updates every 30 seconds.">
+      {!live.data ? (
+        <p className="py-4 text-sm text-muted-foreground">{live.isError ? "Live visitors didn’t load." : "Loading."}</p>
+      ) : live.data.pages.length === 0 ? (
+        <p className="py-4 text-sm text-muted-foreground">No one is on the site right now.</p>
+      ) : (
+        <ul className="divide-y divide-border/60">
+          {live.data.pages.map((path) => (
+            <li key={path} className="truncate py-2 text-sm text-foreground">{path}</li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  )
+}
+
+function WebsiteTab({ range, filters, compare, onOpenPage, today }: { range: DateRange; filters: SiteFilters; compare: boolean; onOpenPage: (page: PageRow) => void; today: boolean }) {
   const prev = useMemo(() => previousRange(range), [range])
   const scope = filters.page || SITE_PATH
   // Lists (sources, places, devices) exist for the whole site, the blog and blog posts only.
@@ -184,6 +249,7 @@ function WebsiteTab({ range, filters, compare }: { range: DateRange; filters: Si
           Visitors are counted per day and added up, so someone who returns on another day counts again. Visits from EU and UK people who decline cookies are counted without cookies, so returning visitor figures are lower bounds. Conversions are clicks to open an account, sign up or download the app.
           {narrow ? " The source, location and technology lists ignore the country, device and source filter: the nightly rollups count each of those on its own." : ""}
           {!hasBreakdowns(scope) ? " Sources, places and devices are rolled up for the whole site, the blog and each post, not for other pages, so those lists show the whole site." : ""}
+          {today ? " Today comes straight from PostHog and refreshes every 10 minutes. Cities, regions, browsers, searches and web vitals arrive with tonight’s rollup." : ""}
         </p>
       </section>
 
@@ -191,7 +257,14 @@ function WebsiteTab({ range, filters, compare }: { range: DateRange; filters: Si
         {loading ? <Skeleton className="h-60 w-full" /> : <TrafficChart points={points} previous={previous} />}
       </Section>
 
-      <PagesTable range={range} />
+      <PagesTable range={range} onOpen={onOpenPage} />
+
+      <section aria-labelledby="entry-exit" className="space-y-3">
+        <SectionTitle id="entry-exit">Entry and exit pages</SectionTitle>
+        <EntryExitPages range={range} />
+      </section>
+
+      <LiveSection />
 
       <section aria-labelledby="sources" className="space-y-3">
         <SectionTitle id="sources">Sources</SectionTitle>
@@ -226,6 +299,58 @@ function sumTop(rows: TopPostRow[] | undefined) {
     d: [25, 50, 75, 100].map((n) => r.reduce((s, x) => s + (n === 25 ? x.depth_25 : n === 50 ? x.depth_50 : n === 75 ? x.depth_75 : x.depth_100), 0)),
     signups: r.reduce((s, x) => s + x.signups, 0), shares: r.reduce((s, x) => s + x.share_clicks, 0),
   }
+}
+
+/** Views, readers and sign-up clicks per author, from the period's posts. A post with two authors counts for both. */
+function AuthorsSection({ rows, loading }: { rows: TopPostRow[] | undefined; loading: boolean }) {
+  const posts = usePosts()
+  const byPost = useMemo(() => new Map((posts.data ?? []).map((p) => [p.id, p.authors])), [posts.data])
+  const authors = useMemo(() => {
+    const map = new Map<string, { name: string; posts: number; views: number; readers: number; signups: number }>()
+    for (const row of rows ?? []) {
+      for (const author of byPost.get(row.post_id) ?? []) {
+        const cur = map.get(author.id) ?? { name: author.name, posts: 0, views: 0, readers: 0, signups: 0 }
+        cur.posts += 1
+        cur.views += row.views
+        cur.readers += row.readers
+        cur.signups += row.signups
+        map.set(author.id, cur)
+      }
+    }
+    return [...map.entries()].sort((a, b) => b[1].views - a[1].views)
+  }, [rows, byPost])
+  return (
+    <Section flush title="Authors" description="Views of each author’s posts in the period.">
+      {loading ? (
+        <Skeleton className="mx-6 mb-6 h-24 w-auto" />
+      ) : authors.length === 0 ? (
+        <p className="px-6 pb-6 text-sm text-muted-foreground">No post views in this period.</p>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Author</TableHead>
+              <TableHead className="text-right">Posts read</TableHead>
+              <TableHead className="text-right">Views</TableHead>
+              <TableHead className="text-right">Readers</TableHead>
+              <TableHead className="text-right">Sign-up clicks</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {authors.slice(0, 10).map(([id, a]) => (
+              <TableRow key={id}>
+                <TableCell className="font-medium">{a.name}</TableCell>
+                <TableCell className="text-right tabular-nums">{formatCount(a.posts)}</TableCell>
+                <TableCell className="text-right tabular-nums">{formatCount(a.views)}</TableCell>
+                <TableCell className="text-right tabular-nums">{formatCount(a.readers)}</TableCell>
+                <TableCell className="text-right tabular-nums">{formatCount(a.signups)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </Section>
+  )
 }
 
 function BlogTab({ range, compare }: { range: DateRange; compare: boolean }) {
@@ -319,6 +444,8 @@ function BlogTab({ range, compare }: { range: DateRange; compare: boolean }) {
         <SharesSection range={range} path={BLOG_PATH} />
       </div>
 
+      <AuthorsSection rows={now.data} loading={loading} />
+
       <section aria-labelledby="blog-sources" className="space-y-3">
         <SectionTitle id="blog-sources">Where readers come from</SectionTitle>
         <SourcesSection range={range} path={BLOG_PATH} />
@@ -339,6 +466,19 @@ function BlogTab({ range, compare }: { range: DateRange; compare: boolean }) {
   )
 }
 
+/** A failed refresh keeps the cached numbers on screen and says so (cache first). */
+export function RefreshNotice({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Alert variant="warning" className="flex items-center justify-between gap-4">
+      <AlertDescription>Couldn’t refresh this data. You’re seeing the last numbers that loaded.</AlertDescription>
+      <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+        <RefreshCw aria-hidden />
+        Try again
+      </Button>
+    </Alert>
+  )
+}
+
 function AnalyticsInner() {
   const router = useRouter()
   const pathname = usePathname()
@@ -348,7 +488,14 @@ function AnalyticsInner() {
   const status = useAnalyticsStatus()
 
   const tab: Tab = params.get("tab") === "blog" ? "blog" : "website"
-  const { period, range } = useMemo(() => parseRange({ period: params.get("period"), from: params.get("from"), to: params.get("to") }, today), [params, today])
+  const isToday = params.get("period") === "today"
+  const parsed = useMemo(() => parseRange({ period: params.get("period"), from: params.get("from"), to: params.get("to") }, today), [params, today])
+  const period = parsed.period
+  const range = useMemo<DateRange>(() => (isToday ? { from: today, to: today } : parsed.range), [isToday, today, parsed.range])
+  const [openPage, setOpenPage] = useState<PageRow | null>(null)
+  const ctx = useAnalyticsContext()
+  const todayQuery = useToday(isToday)
+  const todaySource = useMemo(() => (todayQuery.data ? createTodaySource(ctx.source, todayQuery.data) : null), [todayQuery.data, ctx.source])
 
   const filters = useMemo(() => readFilters((key) => params.get(key)), [params])
   const compare = params.get("compare") !== "0"
@@ -376,14 +523,14 @@ function AnalyticsInner() {
         description={description}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <FilterTabs<Period>
+            <FilterTabs<Period | "today">
               variant="pills"
               ariaLabel="Period"
-              tabs={PERIODS.map((x) => ({ value: x.value, label: x.label }))}
-              value={(period === "custom" ? "" : period) as Period}
+              tabs={[{ value: "today" as const, label: "Today" }, ...PERIODS.map((x) => ({ value: x.value, label: x.label }))]}
+              value={isToday ? "today" : ((period === "custom" ? "" : period) as Period)}
               onChange={(value) => push({ period: value === "30d" ? null : value, from: null, to: null })}
             />
-            <RangePicker range={range} active={period === "custom"} onApply={(r) => push({ period: null, from: r.from, to: r.to })} />
+            <RangePicker range={range} active={!isToday && period === "custom"} onApply={(r) => push({ period: null, from: r.from, to: r.to })} />
           </div>
         }
       />
@@ -403,22 +550,66 @@ function AnalyticsInner() {
         <ConnectState missing={s.missing} />
       ) : s?.state === "waiting" ? (
         <ConnectState waiting />
-      ) : status.isError ? (
+      ) : status.isError && !s ? (
         <Card padding="none">
           <EmptyState icon={ChartLine} title="Analytics didn’t load" message="Check your connection and try again." actions={<Button type="button" variant="outline" size="sm" onClick={() => void status.refetch()}>Try again</Button>} />
         </Card>
       ) : (
         <>
+          {status.isError ? <RefreshNotice onRetry={() => void status.refetch()} /> : null}
           <FilterTabs<Tab> variant="underline" ariaLabel="Analytics section" tabs={TABS} value={tab} onChange={(value) => push({ tab: value === "website" ? null : value })} />
           <FilterBar
             range={range}
             filters={filters}
             compare={compare}
-            showFilters={tab === "website"}
+            showFilters={tab === "website" && !isToday}
+            live={<LivePill />}
             onFilter={(key, value) => push(nextFilterPatch(filters, key, value))}
             onCompare={(on) => push({ compare: on ? null : "0" })}
           />
-          {tab === "website" ? <WebsiteTab range={range} filters={filters} compare={compare} /> : <BlogTab range={range} compare={compare} />}
+          {(() => {
+            const body = (
+              <>
+                {tab === "website" ? (
+                  <WebsiteTab range={range} filters={isToday ? { country: "", device: "", source: "", page: "" } : filters} compare={compare} onOpenPage={setOpenPage} today={isToday} />
+                ) : (
+                  <BlogTab range={range} compare={compare} />
+                )}
+                <PageSheet
+                  page={openPage}
+                  range={range}
+                  onClose={() => setOpenPage(null)}
+                  onFilter={(path) => {
+                    setOpenPage(null)
+                    push({ ...nextFilterPatch(filters, "page", path), tab: null, period: isToday ? null : params.get("period") })
+                  }}
+                />
+              </>
+            )
+            if (!isToday) return body
+            if (todaySource) {
+              return (
+                <>
+                  {todayQuery.isError ? <RefreshNotice onRetry={() => void todayQuery.refetch()} /> : null}
+                  <AnalyticsSourceProvider id={mode === "sample" ? "today-sample" : "today-live"} source={todaySource}>
+                    {body}
+                  </AnalyticsSourceProvider>
+                </>
+              )
+            }
+            if (todayQuery.isError) {
+              return (
+                <Card padding="none">
+                  <EmptyState icon={ChartLine} title="Today’s numbers didn’t load" message={todayQuery.error instanceof Error ? todayQuery.error.message : "Try again in a minute."} actions={<Button type="button" variant="outline" size="sm" onClick={() => void todayQuery.refetch()}>Try again</Button>} />
+                </Card>
+              )
+            }
+            return (
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-6" aria-busy="true" aria-label="Loading today">
+                {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-24 rounded-xl" />)}
+              </div>
+            )
+          })()}
         </>
       )}
     </div>

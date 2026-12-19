@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { AuthProvider } from "@/lib/auth-context"
+import { PortalQueryProvider } from "@/components/providers"
 import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://affiliate.easner.com"),
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Easner Affiliate Program",
+    title: "Easner affiliate program",
     description,
     siteName: "Easner",
     locale: "en_US",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@easnerbanking",
     creator: "@easnerbanking",
-    title: "Easner Affiliate Program",
+    title: "Easner affiliate program",
     description,
   },
 }
@@ -40,8 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
         <AuthProvider>
-          {children}
-          <Toaster />
+          <PortalQueryProvider>
+            {children}
+            <Toaster />
+          </PortalQueryProvider>
         </AuthProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import { useAuth } from "@/lib/auth-context"
 import type { AdminRole } from "@/lib/roles"
 import { supabase } from "@/lib/supabase"
+import { helpfulDrops, seoProblems, type HelpfulTrend, type SeoHealthPost, type SeoProblem } from "@/lib/blog/seo-health"
 
 /** Queries for Authors, Media, Overview and the Posts nav count. Cache-first, same persisted cache as lib/queries.ts. */
 
@@ -14,6 +15,8 @@ export const pageKeys = {
   media: () => ["admin", "media"] as const,
   mediaUsage: () => ["admin", "media-usage"] as const,
   postFlags: () => ["admin", "post-flags"] as const,
+  seoHealth: () => ["admin", "seo-health"] as const,
+  helpful: () => ["admin", "helpful-votes"] as const,
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -43,6 +46,24 @@ export function textToBio(text: string): unknown {
   return { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: value }] }] }
 }
 
+/** Plain paragraphs (a blank line between them) → a doc, for the category intro. */
+export function textToParagraphs(text: string): unknown {
+  const paragraphs = text
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
+    .filter(Boolean)
+  if (paragraphs.length === 0) return null
+  return { type: "doc", content: paragraphs.map((p) => ({ type: "paragraph", content: [{ type: "text", text: p }] })) }
+}
+
+/** A doc → plain paragraphs separated by a blank line. */
+export function paragraphsToText(doc: unknown): string {
+  if (typeof doc === "string") return doc
+  if (!doc || typeof doc !== "object") return ""
+  const blocks = ((doc as { content?: unknown[] }).content ?? []).map((block) => bioToText({ type: "doc", content: [block] }))
+  return blocks.filter(Boolean).join("\n\n")
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Authors
 // ---------------------------------------------------------------------------------------------------------------
@@ -60,6 +81,8 @@ export type AuthorRow = {
   github_url: string | null
   website_url: string | null
   member_id: string | null
+  /** A byline for someone outside the team (20261218130000). Undefined before that migration is applied. */
+  is_guest?: boolean
   post_count: number
   member_role: AdminRole | null
 }
@@ -77,7 +100,15 @@ function mapAuthor({ blog_post_authors, admin_members, ...author }: RawAuthor): 
   return { ...author, post_count: blog_post_authors?.[0]?.count ?? 0, member_role: member?.role ?? null }
 }
 
+/** Postgres "column does not exist" (or PostgREST's schema-cache miss): a migration isn't applied yet. */
+export function isMissingColumn(error: { code?: string; message?: string } | null): boolean {
+  return Boolean(error && (error.code === "42703" || error.code === "PGRST204" || /column .* does not exist/i.test(error.message ?? "")))
+}
+
 async function fetchAuthors(): Promise<AuthorRow[]> {
+  const first = await supabase.from("blog_authors").select(`${AUTHOR_COLUMNS}, is_guest`).order("name")
+  if (!first.error) return ((first.data ?? []) as unknown as RawAuthor[]).map(mapAuthor)
+  if (!isMissingColumn(first.error)) throw first.error
   const { data, error } = await supabase.from("blog_authors").select(AUTHOR_COLUMNS).order("name")
   if (error) throw error
   return ((data ?? []) as unknown as RawAuthor[]).map(mapAuthor)
@@ -150,6 +181,8 @@ export type MediaRow = {
   size: number | null
   alt: string | null
   caption: string | null
+  /** Saved focal point (20261218130000); undefined before that migration is applied. */
+  focal_point?: { x: number; y: number } | null
   created_at: string
 }
 
@@ -160,13 +193,12 @@ export function useMedia() {
   return useQuery({
     queryKey: pageKeys.media(),
     queryFn: async (): Promise<MediaRow[]> => {
-      const { data, error } = await supabase
-        .from("blog_media")
-        .select("id, path, width, height, mime, size, alt, caption, created_at")
-        .order("created_at", { ascending: false })
-        .limit(2000)
+      const columns = "id, path, width, height, mime, size, alt, caption, created_at"
+      const read = (select: string) => supabase.from("blog_media").select(select).order("created_at", { ascending: false }).limit(2000)
+      let { data, error } = await read(`${columns}, focal_point`)
+      if (isMissingColumn(error)) ({ data, error } = await read(columns))
       if (error) throw error
-      return (data ?? []) as MediaRow[]
+      return (data ?? []) as unknown as MediaRow[]
     },
     enabled: adminQueriesEnabled,
     meta: { webPersist: "reduced" },
@@ -229,4 +261,49 @@ export function usePostsAttentionCount(): number {
   if (!data || !role) return 0
   if (role === "writer") return data.filter((p) => p.status === "changes_requested" && p.created_by === user?.id).length
   return data.filter((p) => p.status === "in_review").length
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// SEO health and helpful votes (Overview Needs you, Posts quick view)
+// ---------------------------------------------------------------------------------------------------------------
+
+/** SEO problems per published post (missing Summary, shared description, broken internal links). */
+export function useSeoHealth() {
+  const { adminQueriesEnabled } = useAuth()
+  return useQuery({
+    queryKey: pageKeys.seoHealth(),
+    queryFn: async (): Promise<Array<[string, SeoProblem[]]>> => {
+      const { data, error } = await supabase
+        .from("blog_posts")
+        .select("id, slug, title, status, summary, seo_description, excerpt, content")
+        .eq("status", "published")
+        .limit(1000)
+      if (error) throw error
+      return [...seoProblems((data ?? []) as SeoHealthPost[]).entries()]
+    },
+    enabled: adminQueriesEnabled,
+    staleTime: 5 * 60_000,
+    meta: { webPersist: "reduced" },
+  })
+}
+
+/** Helpful votes from the last 60 days, reduced to the posts whose score fell (the raw votes never leave the hook). */
+export function useHelpfulDrops() {
+  const { adminQueriesEnabled } = useAuth()
+  return useQuery({
+    queryKey: pageKeys.helpful(),
+    queryFn: async (): Promise<HelpfulTrend[]> => {
+      const since = new Date(Date.now() - 60 * 86_400_000).toISOString()
+      const { data, error } = await supabase
+        .from("blog_feedback")
+        .select("post_id, helpful, reason, created_at")
+        .gte("created_at", since)
+        .limit(20000)
+      if (error) throw error
+      return helpfulDrops((data ?? []) as Array<{ post_id: string; helpful: boolean; reason: string | null; created_at: string }>, Date.now())
+    },
+    enabled: adminQueriesEnabled,
+    staleTime: 10 * 60_000,
+    meta: { webPersist: "reduced" },
+  })
 }

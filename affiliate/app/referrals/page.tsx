@@ -1,82 +1,69 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Users } from "lucide-react"
+import { formatUsdCents } from "@easner/shared"
 import { PortalShell } from "@/components/layout/portal-shell"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
 import { PageHeader } from "@/components/ui/page-header"
+import { TableSkeleton } from "@/components/ui/skeleton"
+import { StatusBadge } from "@/components/ui/status-badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { useAuth } from "@/lib/auth-context"
-import { affiliateDb } from "@/lib/supabase"
+import { formatMonth, useReferrals } from "@/lib/queries"
 
-type Row = {
-  id: string
-  account_type: string
-  country: string | null
-  signed_up_at: string
-  status: string
-  earned: number
-}
+const COLUMNS = ["Account", "Country", "Joined", "Status", "Earned"]
 
 export default function ReferralsPage() {
-  const { affiliate } = useAuth()
-  const [rows, setRows] = useState<Row[]>([])
-
-  useEffect(() => {
-    if (!affiliate) return
-    void (async () => {
-      const db = affiliateDb()
-      const { data: referrals } = await db
-        .from("referrals")
-        .select("id, account_type, country, signed_up_at, status")
-        .eq("affiliate_id", affiliate.id)
-        .order("signed_up_at", { ascending: false })
-      const { data: lines } = await db.from("commission_lines").select("referral_id, amount_cents").eq("affiliate_id", affiliate.id)
-      const earned = new Map<string, number>()
-      for (const line of lines ?? []) {
-        if (!line.referral_id) continue
-        earned.set(line.referral_id, (earned.get(line.referral_id) ?? 0) + line.amount_cents)
-      }
-      setRows(
-        (referrals ?? []).map((row) => ({
-          ...row,
-          earned: earned.get(row.id) ?? 0,
-        })),
-      )
-    })()
-  }, [affiliate])
+  const referrals = useReferrals()
+  const rows = referrals.data
 
   return (
     <PortalShell>
-      <PageHeader title="Referrals" description="Masked details only. Names, emails and business names are never shown." />
-      <Card padding="none" className="mt-6">
-      {rows.length === 0 ? (
-        <EmptyState title="No referrals yet" message="When someone opens an account from your link, they show up here." />
-      ) : (
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Type</TableHead>
-            <TableHead>Country</TableHead>
-            <TableHead>Joined</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Earned</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell>{row.account_type}</TableCell>
-              <TableCell>{row.country ?? "–"}</TableCell>
-              <TableCell>{row.signed_up_at.slice(0, 7)}</TableCell>
-              <TableCell>{row.status}</TableCell>
-              <TableCell>${(row.earned / 100).toFixed(2)}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      )}
+      <PageHeader title="Referrals" description="Accounts opened from your links. Names, emails and business names are never shown." />
+      {rows && rows.length > 0 ? (
+        <p className="mt-6 text-[13px] text-muted-foreground" aria-live="polite">
+          {rows.length === 1 ? "1 referral" : `${rows.length.toLocaleString("en-US")} referrals`}
+        </p>
+      ) : null}
+      <Card padding="none" className={rows && rows.length > 0 ? "mt-3" : "mt-6"}>
+        {!rows ? (
+          referrals.isError ? (
+            <EmptyState title="Couldn’t load your referrals" message="Check your connection and reload the page." />
+          ) : (
+            <TableSkeleton columns={COLUMNS} label="Loading referrals" />
+          )
+        ) : rows.length === 0 ? (
+          <EmptyState icon={Users} title="No referrals yet" message="When someone opens an account from your link, they show up here." />
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                {COLUMNS.map((column) => (
+                  <TableHead key={column} className={column === "Earned" ? "text-right" : undefined}>
+                    {column}
+                  </TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell>{row.account_type === "business" ? "Business" : "Personal"}</TableCell>
+                  <TableCell>{row.country ?? "–"}</TableCell>
+                  <TableCell className="tabular-nums text-muted-foreground">{formatMonth(row.signed_up_at)}</TableCell>
+                  <TableCell>
+                    <StatusBadge kind="referral" status={row.status} />
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">{formatUsdCents(row.earned)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </Card>
+      <p className="mt-3 text-[13px] text-muted-foreground">
+        A referral is Signed up, then Verified once the account is checked. Earning starts with its first fee and runs for 12 months.
+      </p>
     </PortalShell>
   )
 }

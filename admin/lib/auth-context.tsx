@@ -6,6 +6,13 @@ import { supabase } from "@/lib/supabase"
 import { isAdminRole, type AdminRole } from "@/lib/roles"
 import { clearBrowserQueryClient } from "@/lib/query/query-client"
 import { clearAllAdminBrowserState, probeStoredAdminUserId } from "@/lib/query/web-persist"
+import {
+  currentSessionEndReason,
+  endSessionClock,
+  markSessionActive,
+  markSessionStarted,
+  type SessionEndReason,
+} from "@/lib/session-timeout"
 
 /**
  * Who is signed in and what they may do. Office's auth-context pattern, for the admin's own sign-in:
@@ -142,6 +149,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // A newer auth event won: a stale aal1 answer must not demote a just-verified session.
     if (generation !== generationRef.current) return resolved.access
     if (nextUser) writeCachedRole(nextUser.id, resolved.access === "ready" ? resolved.role : null)
+    // No session left (expired refresh token, signed out elsewhere): the next sign-in starts a fresh clock.
+    if (resolved.access === "signed-out") endSessionClock(null)
     setRole(resolved.role)
     setHasVerifiedFactor(resolved.hasVerifiedFactor)
     setAccess(resolved.access)
@@ -175,8 +184,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return sync(session)
   }, [sync])
 
-  const signOut = useCallback(async () => {
+  const endSession = useCallback(async (reason: SessionEndReason | null) => {
     const userId = userIdRef.current
+    endSessionClock(reason)
     if (userId) writeCachedRole(userId, null)
     await supabase.auth.signOut({ scope: "local" })
     clearAllAdminBrowserState(userId)
@@ -188,6 +198,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       window.location.replace("/auth/login")
     }
   }, [])
+
+  const signOut = useCallback(() => endSession(null), [endSession])
+
+  // Session limits (OffBlogAuth): 8 hours after sign-in, or 60 minutes without activity. Activity in any tab counts;
+  // the check runs every 30 seconds and when the tab comes back into view.
+  useEffect(() => {
+    if (access !== "ready") return
+    const expired = currentSessionEndReason()
+    if (expired) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- a session past its limit signs out as soon as it's seen.
+      void endSession(expired)
+      return
+    }
+    markSessionStarted()
+    let lastMark = Date.now()
+    const onActivity = () => {
+      const now = Date.now()
+      if (now - lastMark < 15_000) return
+      lastMark = now
+      markSessionActive(now)
+    }
+    const check = () => {
+      const reason = currentSessionEndReason()
+      if (reason) void endSession(reason)
+    }
+    const events = ["pointerdown", "keydown", "scroll", "wheel"] as const
+    for (const name of events) window.addEventListener(name, onActivity, { passive: true })
+    const onVisible = () => {
+      if (document.visibilityState === "visible") check()
+    }
+    document.addEventListener("visibilitychange", onVisible)
+    const timer = window.setInterval(check, 30_000)
+    return () => {
+      for (const name of events) window.removeEventListener(name, onActivity)
+      document.removeEventListener("visibilitychange", onVisible)
+      window.clearInterval(timer)
+    }
+  }, [access, endSession])
 
   const sessionUserId = user?.id ?? bootUserId
   const adminQueriesEnabled = access === "ready" && Boolean(sessionUserId)

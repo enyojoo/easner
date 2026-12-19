@@ -35,7 +35,8 @@ function ProfileCell({ author }: { author: AuthorRow }) {
 }
 
 function loginLabel(author: AuthorRow): string {
-  return author.member_role ? ROLE_LABEL[author.member_role] : "No login"
+  if (author.member_role) return ROLE_LABEL[author.member_role]
+  return author.is_guest ? "No login · guest" : "No login"
 }
 
 function AuthorsPageInner() {

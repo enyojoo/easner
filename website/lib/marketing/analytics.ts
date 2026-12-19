@@ -52,7 +52,6 @@ const PAGE_NAMES: Record<string, string> = {
   "/answers": "answers",
   "/blog": "blog",
   "/legal": "legal",
-  "/contact": "contact",
 }
 
 export function getMarketingPageName(pathname: string): string {

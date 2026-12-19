@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { REGION_COOKIE, regionForCountry, type AnalyticsRegion } from "@/lib/analytics-consent"
-import { getRedirects } from "@/lib/blog/redirects"
+import { getCategoryRedirects, getRedirects } from "@/lib/blog/redirects"
 import { resolveAppPathResponse } from "@/lib/short-link-redirect"
 
 /**
@@ -59,8 +59,33 @@ async function redirectFor(slug: string): Promise<string | undefined> {
   return redirects.map.get(slug)
 }
 
+/** Archived categories whose posts moved, from `blog_category_redirects`. Same one-minute copy as the post redirects. */
+const CATEGORY_PATH = /^\/blog\/categories\/([^/]+)(\/.*)?$/
+let categoryRedirects: { at: number; map: Map<string, string> } | null = null
+async function categoryRedirectFor(slug: string): Promise<string | undefined> {
+  if (!categoryRedirects || Date.now() - categoryRedirects.at > 60_000) {
+    try {
+      categoryRedirects = { at: Date.now(), map: await getCategoryRedirects() }
+    } catch (error) {
+      console.error("[blog] category redirects lookup failed", error)
+      categoryRedirects = { at: Date.now() - 50_000, map: categoryRedirects?.map ?? new Map() }
+    }
+  }
+  return categoryRedirects.map.get(slug)
+}
+
 async function blogResponse(request: NextRequest): Promise<NextResponse | null> {
   const { pathname, searchParams } = request.nextUrl
+
+  const category = CATEGORY_PATH.exec(pathname)
+  if (category) {
+    const to = await categoryRedirectFor(decodeURIComponent(category[1]))
+    if (to) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/blog/categories/${to}${category[2] ?? ""}`
+      return NextResponse.redirect(url, 301)
+    }
+  }
 
   const direct = PAGE_ROUTE.exec(pathname)
   if (direct) {

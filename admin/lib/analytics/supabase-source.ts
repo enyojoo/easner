@@ -2,7 +2,7 @@
 
 /** The live analytics source: rollup tables and aggregate functions in Supabase, read as the signed-in member (RLS decides). */
 import { supabase } from "@/lib/supabase"
-import type { AnalyticsSource, AnalyticsStatus, BreakdownValue, DateRange, FeedbackRow, PageRow, SearchQueryRow, TopPostRow, VitalAgg } from "./source"
+import type { AnalyticsSource, AnalyticsStatus, BreakdownValue, DateRange, FeedbackRow, LiveNow, PageRow, SearchQueryRow, TodayPayload, TopPostRow, VitalAgg } from "./source"
 import type { BlogStatsRow, SiteStatsRow } from "./types"
 
 const n = (value: unknown) => (value === null || value === undefined ? 0 : Number(value))
@@ -12,6 +12,14 @@ async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T[]>
   const { data, error } = await supabase.rpc(name, args)
   if (error) throw new Error(error.message)
   return (data ?? []) as T[]
+}
+
+/** GET an admin route as the signed-in member. */
+async function memberFetch(path: string): Promise<Response> {
+  const { data } = await supabase.auth.getSession()
+  const token = data.session?.access_token
+  if (!token) throw new Error("Sign in again to continue.")
+  return fetch(path, { headers: { authorization: `Bearer ${token}` } })
 }
 
 async function fetchStatus(): Promise<AnalyticsStatus> {
@@ -93,6 +101,40 @@ export function createSupabaseSource(): AnalyticsSource {
     async feedback(postId) {
       const rows = await rpc<Record<string, unknown>>("analytics_feedback", { p_post: postId ?? null })
       return rows.map((r): FeedbackRow => ({ post_id: String(r.post_id), helpful: Boolean(r.helpful), reason: (r.reason as string | null) ?? null, votes: n(r.votes) }))
+    },
+    async pageSearch(range, path) {
+      const { data, error } = await supabase
+        .from("site_search_daily")
+        .select("query, impressions, clicks, position")
+        .eq("path", path)
+        .gte("date", range.from)
+        .lte("date", range.to)
+        .limit(5000)
+      if (error) throw new Error(error.message)
+      const map = new Map<string, { impressions: number; clicks: number; weighted: number }>()
+      for (const r of data ?? []) {
+        const cur = map.get(r.query) ?? { impressions: 0, clicks: 0, weighted: 0 }
+        cur.impressions += n(r.impressions)
+        cur.clicks += n(r.clicks)
+        cur.weighted += n(r.position) * n(r.impressions)
+        map.set(r.query, cur)
+      }
+      return [...map.entries()]
+        .map(([query, q]): SearchQueryRow => ({ query, impressions: q.impressions, clicks: q.clicks, avg_position: q.impressions ? Math.round((q.weighted / q.impressions) * 10) / 10 : null }))
+        .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
+    },
+    async live(): Promise<LiveNow | null> {
+      const response = await memberFetch("/api/analytics/live")
+      if (!response.ok) throw new Error("Live visitors didn’t load.")
+      const body = (await response.json()) as { connected: boolean } & Partial<LiveNow>
+      if (!body.connected) return null
+      return { visitors: n(body.visitors), pages: Array.isArray(body.pages) ? body.pages : [], at: String(body.at ?? "") }
+    },
+    async today(): Promise<TodayPayload> {
+      const response = await memberFetch("/api/analytics/today")
+      const body = (await response.json().catch(() => ({}))) as Partial<TodayPayload> & { error?: string }
+      if (!response.ok) throw new Error(body.error ?? "Today’s numbers didn’t load.")
+      return { day: String(body.day), siteStats: body.siteStats ?? [], breakdowns: body.breakdowns ?? [], topPosts: body.topPosts ?? [] }
     },
     async vitals(range) {
       const rows = await rpc<Record<string, unknown>>("analytics_vitals", { p_from: range.from, p_to: range.to })

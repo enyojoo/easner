@@ -22,6 +22,9 @@ export type RedirectItem = {
   created_at: string
   created_by_name: string | null
   to_post: { id: string; slug: string; title: string; status: string } | null
+  /** "category": an archived category's page, leading to the category its posts moved to. */
+  kind?: "post" | "category"
+  to_category?: { id: string; slug: string; name: string } | null
 }
 export type RedirectPostOption = { id: string; slug: string; title: string; status: string }
 
@@ -46,7 +49,7 @@ export function RedirectsView({
   canEdit: boolean
   loading?: boolean
   onAdd: (from: string, toPostId: string) => Promise<void>
-  onRemove: (from: string) => Promise<void>
+  onRemove: (from: string, kind?: "post" | "category") => Promise<void>
 }) {
   const [adding, setAdding] = useState(false)
   const [from, setFrom] = useState("")
@@ -89,7 +92,7 @@ export function RedirectsView({
     if (!removing) return
     setPending(true)
     try {
-      await onRemove(removing.from_slug)
+      await onRemove(removing.from_slug, removing.kind ?? "post")
       toast.success("Redirect removed")
       setRemoving(null)
     } catch (error) {
@@ -141,10 +144,22 @@ export function RedirectsView({
             </TableHeader>
             <TableBody>
               {redirects.map((row) => (
-                <TableRow key={row.from_slug}>
-                  <TableCell className="font-mono text-[13px]">/blog/{row.from_slug}</TableCell>
+                <TableRow key={`${row.kind ?? "post"}:${row.from_slug}`}>
+                  <TableCell className="font-mono text-[13px]">{row.kind === "category" ? `/blog/categories/${row.from_slug}` : `/blog/${row.from_slug}`}</TableCell>
                   <TableCell>
-                    {row.to_post ? (
+                    {row.kind === "category" ? (
+                      row.to_category ? (
+                        <div className="flex min-w-0 items-center gap-2">
+                          <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-foreground">{row.to_category.name}</p>
+                            <p className="truncate font-mono text-xs text-muted-foreground">/blog/categories/{row.to_category.slug}</p>
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-sm text-muted-foreground">The category was deleted</span>
+                      )
+                    ) : row.to_post ? (
                       <div className="flex min-w-0 items-center gap-2">
                         <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                         <div className="min-w-0">
@@ -159,7 +174,7 @@ export function RedirectsView({
                   </TableCell>
                   <TableCell>
                     <StatusBadge status="draft" showIcon={false}>
-                      {row.created_by_name ? "Manual" : "Slug changed"}
+                      {row.kind === "category" ? "Category archived" : row.created_by_name ? "Manual" : "Slug changed"}
                     </StatusBadge>
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
@@ -167,7 +182,7 @@ export function RedirectsView({
                   </TableCell>
                   <TableCell className="text-right">
                     {canEdit ? (
-                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the redirect from /blog/${row.from_slug}`} onClick={() => setRemoving(row)}>
+                      <Button type="button" variant="ghost" size="sm" aria-label={`Remove the redirect from ${row.kind === "category" ? "/blog/categories/" : "/blog/"}${row.from_slug}`} onClick={() => setRemoving(row)}>
                         <Trash2 aria-hidden />
                       </Button>
                     ) : null}
@@ -220,7 +235,7 @@ export function RedirectsView({
         open={removing !== null}
         onOpenChange={(next) => !next && !pending && setRemoving(null)}
         title="Remove this redirect?"
-        description={removing ? `/blog/${removing.from_slug} stops leading anywhere and shows the not found page. Links that still use it break.` : undefined}
+        description={removing ? `${removing.kind === "category" ? "/blog/categories/" : "/blog/"}${removing.from_slug} stops leading anywhere and shows the not found page. Links that still use it break.` : undefined}
         confirmLabel="Remove redirect"
         tone="destructive"
         pending={pending}

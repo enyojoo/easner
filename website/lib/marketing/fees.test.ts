@@ -20,7 +20,7 @@ const plus = SELF_SERVE_PLANS.ease_plus
 const pro = SELF_SERVE_PLANS.ease_pro
 
 test("public test vectors match the fee brief exactly", () => {
-  const cases: [number, keyof typeof ease, [number, number, number]][] = [
+  const cases: [number, "transfer" | "deposit" | "expressDeposit" | "checkoutCard" | "checkoutBank" | "connect", [number, number, number]][] = [
     [10_000, "checkoutCard", [470, 450, 430]],
     [10_000, "checkoutBank", [250, 220, 190]],
     [1_000_000, "checkoutBank", [5000, 4000, 3000]],

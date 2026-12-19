@@ -19,7 +19,7 @@ export function RedirectsTab() {
       canEdit={canManageRedirects}
       loading={isLoading || posts.isLoading}
       onAdd={(from, toPostId) => add.mutateAsync({ from, toPostId })}
-      onRemove={(from) => remove.mutateAsync(from)}
+      onRemove={(from, kind) => remove.mutateAsync({ from, kind: kind ?? "post" })}
     />
   )
 }

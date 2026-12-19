@@ -1,57 +1,77 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useMemo } from "react"
+import Link from "next/link"
+import { ShieldCheck } from "lucide-react"
+import { SimpleTableSkeleton } from "@/components/admin-skeletons"
+import { AffiliateStatusBadge } from "@/components/affiliates/affiliate-status-badge"
+import { Card } from "@/components/ui/card"
+import { EmptyState } from "@/components/ui/empty-state"
 import { PageHeader } from "@/components/ui/page-header"
-import { affiliateDb } from "@/lib/affiliate"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { CLICK_CLUSTER_MIN, FRAUD_KIND_LABEL, RATIO_MAX, RATIO_MIN_CLICKS, fraudFlags } from "@/lib/affiliate-book"
+import { useAffiliateActivity, useAffiliates } from "@/lib/affiliate-queries"
+
+const COLUMNS = ["Flag", "Affiliate", "Standing", "What we saw"]
 
 export default function FraudPage() {
-  const [items, setItems] = useState<string[]>([])
-
-  useEffect(() => {
-    void (async () => {
-      const db = affiliateDb()
-      const [{ data: affiliates }, { data: referrals }, { data: clicks }] = await Promise.all([
-        db.from("affiliates").select("id, name, linked_account_id"),
-        db.from("referrals").select("id, affiliate_id, account_id, status, dropped_reason"),
-        db.from("clicks").select("affiliate_id, ip_ua_hash"),
-      ])
-      const notes: string[] = []
-      for (const referral of referrals ?? []) {
-        const affiliate = (affiliates ?? []).find((row) => row.id === referral.affiliate_id)
-        if (affiliate?.linked_account_id && affiliate.linked_account_id === referral.account_id) {
-          notes.push(`Self-referral match: ${affiliate.name} / ${referral.account_id}`)
-        }
-        if (referral.status === "fraud" || referral.dropped_reason === "self_referral") {
-          notes.push(`Closed or dropped for fraud: ${referral.account_id} (${referral.status})`)
-        }
-      }
-      const hashCounts = new Map<string, number>()
-      for (const click of clicks ?? []) {
-        const key = `${click.affiliate_id}:${click.ip_ua_hash}`
-        hashCounts.set(key, (hashCounts.get(key) ?? 0) + 1)
-      }
-      for (const [key, count] of hashCounts) {
-        if (count >= 20) notes.push(`Click-hash cluster ${key}: ${count} clicks`)
-      }
-      const clicksBy = new Map<string, number>()
-      const signupsBy = new Map<string, number>()
-      for (const click of clicks ?? []) clicksBy.set(click.affiliate_id, (clicksBy.get(click.affiliate_id) ?? 0) + 1)
-      for (const referral of referrals ?? []) signupsBy.set(referral.affiliate_id, (signupsBy.get(referral.affiliate_id) ?? 0) + 1)
-      for (const affiliate of affiliates ?? []) {
-        const c = clicksBy.get(affiliate.id) ?? 0
-        const s = signupsBy.get(affiliate.id) ?? 0
-        if (c >= 50 && s / c > 0.4) notes.push(`Unusual click/signup ratio for ${affiliate.name}: ${s} sign-ups from ${c} clicks`)
-      }
-      setItems(notes)
-    })()
-  }, [])
+  const affiliates = useAffiliates()
+  const activity = useAffiliateActivity()
+  const byId = useMemo(() => new Map((affiliates.data ?? []).map((row) => [row.id, row])), [affiliates.data])
+  const flags = useMemo(() => (affiliates.data && activity.data ? fraudFlags(affiliates.data, activity.data) : null), [affiliates.data, activity.data])
 
   return (
-    <div>
-      <PageHeader title="Fraud review" description="Self-referral matches, click-hash clusters, fraud closures and unusual ratios." />
-      <ul className="mt-6 grid gap-2 text-sm">
-        {items.length === 0 ? <li>Nothing flagged.</li> : items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
+    <div className="space-y-6">
+      <PageHeader title="Fraud review" description="Self-referrals, fraud closures, click clusters and unusual sign-up rates. Open an affiliate to suspend them." />
+
+      <Card padding="none" className="overflow-hidden">
+        {!flags ? (
+          affiliates.isError || activity.isError ? (
+            <EmptyState title="Couldn’t run the checks" message="Check your connection and reload the page." />
+          ) : (
+            <SimpleTableSkeleton columns={COLUMNS} rows={3} label="Running fraud checks" />
+          )
+        ) : flags.length === 0 ? (
+          <EmptyState icon={ShieldCheck} title="Nothing flagged" message="Every referral and click passes the checks below." />
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                {COLUMNS.map((column) => (
+                  <TableHead key={column}>{column}</TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {flags.map((flag) => {
+                const affiliate = byId.get(flag.affiliateId)
+                return (
+                  <TableRow key={flag.key} className="h-14">
+                    <TableCell>
+                      <span className="inline-flex items-center rounded-full bg-destructive-surface px-3 py-1 text-xs font-medium text-destructive-text">
+                        {FRAUD_KIND_LABEL[flag.kind]}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Link href={`/affiliates?id=${flag.affiliateId}`} className="font-medium text-foreground underline-offset-4 hover:underline">
+                        {affiliate?.name ?? "Unknown affiliate"}
+                      </Link>
+                      {affiliate?.code ? <p className="font-mono text-xs text-muted-foreground">{affiliate.code}</p> : null}
+                    </TableCell>
+                    <TableCell>{affiliate ? <AffiliateStatusBadge kind="affiliate" status={affiliate.status} /> : "–"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{flag.detail}</TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        )}
+      </Card>
+
+      <p className="max-w-3xl text-[13px] leading-5 text-muted-foreground">
+        The checks: a referred account that is the affiliate’s own linked account; referrals closed for fraud or dropped as self-referrals; {CLICK_CLUSTER_MIN} or more
+        clicks from one device and network; and more than {Math.round(RATIO_MAX * 100)}% of clicks becoming sign-ups once an affiliate has {RATIO_MIN_CLICKS} clicks.
+      </p>
     </div>
   )
 }

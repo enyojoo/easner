@@ -8,8 +8,10 @@ import type { AnalyticsSource, DateRange } from "./source"
 import type { Dimension } from "./types.ts"
 
 /** The dashboard reads through a source: live Supabase by default, sample data in the dev harness (/dev/analytics). */
+export type SourceId = "live" | "sample" | "today-live" | "today-sample"
+
 interface Ctx {
-  id: "live" | "sample"
+  id: SourceId
   source: AnalyticsSource
   /** Sample data needs no sign-in. */
   alwaysEnabled: boolean
@@ -18,13 +20,19 @@ interface Ctx {
 const liveSource = createSupabaseSource()
 const AnalyticsContext = createContext<Ctx>({ id: "live", source: liveSource, alwaysEnabled: false })
 
-export function AnalyticsSourceProvider({ id, source, children }: { id: "live" | "sample"; source: AnalyticsSource; children: React.ReactNode }) {
-  const value = useMemo(() => ({ id, source, alwaysEnabled: id === "sample" }), [id, source])
+export function AnalyticsSourceProvider({ id, source, children }: { id: SourceId; source: AnalyticsSource; children: React.ReactNode }) {
+  const value = useMemo(() => ({ id, source, alwaysEnabled: id === "sample" || id === "today-sample" }), [id, source])
   return <AnalyticsContext.Provider value={value}>{children}</AnalyticsContext.Provider>
 }
 
 export function useAnalyticsMode(): "live" | "sample" {
-  return useContext(AnalyticsContext).id
+  const { id } = useContext(AnalyticsContext)
+  return id === "sample" || id === "today-sample" ? "sample" : "live"
+}
+
+/** The current source, for wrapping it (the Today period). */
+export function useAnalyticsContext(): Ctx {
+  return useContext(AnalyticsContext)
 }
 
 const FIVE_MIN = 5 * 60_000
@@ -37,7 +45,7 @@ function useRollup<T>(key: unknown[], run: (source: AnalyticsSource) => Promise<
     queryFn: () => run(ctx.source),
     enabled: enabled && (ctx.alwaysEnabled || adminQueriesEnabled),
     staleTime: FIVE_MIN,
-    meta: ctx.id === "live" ? { webPersist: "reduced" } : undefined,
+    meta: ctx.id === "live" || ctx.id === "today-live" ? { webPersist: "reduced" } : undefined,
   })
 }
 
@@ -55,3 +63,32 @@ export const useTopPosts = (range: DateRange, limit: number, enabled = true) => 
 export const usePostDaily = (postId: string, range: DateRange) => useRollup(["post-daily", postId, r(range)], (s) => s.postDaily(postId, range))
 export const useFeedback = (postId?: string) => useRollup(["feedback", postId ?? "all"], (s) => s.feedback(postId))
 export const useVitals = (range: DateRange) => useRollup(["vitals", r(range)], (s) => s.vitals(range))
+export const usePageSearch = (range: DateRange, path: string, enabled = true) =>
+  useRollup(["page-search", path, r(range)], (s) => s.pageSearch(range, path), enabled && path !== "")
+
+/** Today so far, from PostHog (refreshed every 10 minutes on the server; kept in the cache between visits). */
+export function useToday(enabled: boolean) {
+  const ctx = useContext(AnalyticsContext)
+  const { adminQueriesEnabled } = useAuth()
+  return useQuery({
+    queryKey: ["admin", "analytics", ctx.id, "today-payload"],
+    queryFn: () => ctx.source.today(),
+    enabled: enabled && (ctx.alwaysEnabled || adminQueriesEnabled),
+    staleTime: 5 * 60_000,
+    refetchInterval: enabled ? 10 * 60_000 : false,
+  })
+}
+
+/** People on the site now. Every 30 seconds while the tab is visible; the server shares one PostHog query a minute. */
+export function useLive() {
+  const ctx = useContext(AnalyticsContext)
+  const { adminQueriesEnabled } = useAuth()
+  return useQuery({
+    queryKey: ["admin", "analytics", ctx.id === "today-sample" ? "sample" : ctx.id === "today-live" ? "live" : ctx.id, "live-now"],
+    queryFn: () => ctx.source.live(),
+    enabled: ctx.alwaysEnabled || adminQueriesEnabled,
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: false,
+    staleTime: 25_000,
+  })
+}

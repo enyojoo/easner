@@ -26,7 +26,7 @@ import { useEditLock } from "@/components/editor/use-edit-lock"
 import { fileUrl } from "@/components/editor/cover-field"
 import { buildExtensions } from "@/components/editor/extensions"
 import { PublishDialog } from "@/components/editor/publish-dialog"
-import { PostTab, SeoTab, SocialTab } from "@/components/editor/settings-tabs"
+import { PostTab, AeoSection, SeoTab, SocialTab } from "@/components/editor/settings-tabs"
 import { SlashCommand } from "@/components/editor/slash-menu"
 import { TableMenu } from "@/components/editor/table-menu"
 import { TopBar, type TopBarAction } from "@/components/editor/top-bar"
@@ -929,6 +929,14 @@ export function PostEditor({
                 </TabsContent>
                 <TabsContent value="seo" className="mt-2">
                   <SeoTab post={post} title={title} excerpt={excerpt} readOnly={readOnly} patch={patch} patchSoon={patchSoon} otherPosts={lookups.otherPosts} />
+                  <AeoSection
+                    doc={doc}
+                    title={title}
+                    excerpt={excerpt}
+                    slug={post.slug}
+                    authors={lookups.authors.filter((a) => post.authorIds.includes(a.id))}
+                    live={post.status === "published"}
+                  />
                   <SocialTab post={post} title={title} />
                 </TabsContent>
                 <TabsContent value="performance" className="mt-2">

@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import { Info } from "lucide-react"
 import { BrandLogo } from "@easner/shared"
 import { AuthCard } from "@/components/auth/auth-card"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { OtpInput } from "@/components/auth/otp-input"
 import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
@@ -11,6 +13,8 @@ import { Input } from "@/components/ui/input"
 import { useAuth } from "@/lib/auth-context"
 import { ADMIN_HOME } from "@/lib/nav-config"
 import { supabase } from "@/lib/supabase"
+import { endSessionClock, sessionEndedMessage, takeSessionEndedReason } from "@/lib/session-timeout"
+import { ROLE_LABEL, isAdminRole } from "@/lib/roles"
 
 /**
  * Sign-in (OffAuth, admin variant): email → 6-digit email code → authenticator (set up once, then a code every
@@ -22,6 +26,32 @@ const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const FACTOR_NAME = "Easner"
 
 type Enrollment = { factorId: string; qrCode: string; secret: string }
+
+/** Seconds before "Send a new code" is offered again. */
+const RESEND_SECONDS = 60
+/** Wrong email codes before the code is treated as spent (OffBlogAuth). */
+const MAX_CODE_TRIES = 5
+const WRONG_AUTHENTICATOR_CODE = "That code did not match. Try the current code."
+const TOO_MANY_TRIES = "Too many tries. Send a new code."
+/** An invited member lands on My profile after their first sign-in. Kept across the steps in this tab. */
+const INVITE_LANDING_KEY = "easner_admin_invite_landing"
+
+type Invite = { by: string; role: string }
+
+/**
+ * The invite email links to /auth/login?invite=1&by=<inviter>&role=<role>. These only label the card; access is
+ * still decided by admin_invites in the database on the first sign-in.
+ */
+function readInvite(): Invite | null {
+  if (typeof window === "undefined") return null
+  const params = new URLSearchParams(window.location.search)
+  if (params.get("invite") !== "1") return null
+  const by = (params.get("by") ?? "").trim().slice(0, 80)
+  const role = params.get("role") ?? ""
+  return { by, role: isAdminRole(role) ? ROLE_LABEL[role].toLowerCase() : "" }
+}
+
+const formatCountdown = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
 
 function authErrorText(error: { message?: string; status?: number; code?: string } | null, fallback: string): string {
   if (!error) return fallback
@@ -43,15 +73,53 @@ export default function LoginPage() {
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null)
+  const [twoFactorOn, setTwoFactorOn] = useState(false)
+  const [resendIn, setResendIn] = useState(0)
+  const [wrongTries, setWrongTries] = useState(0)
+  const [ended, setEnded] = useState<string | null>(null)
+  const [invite, setInvite] = useState<Invite | null>(null)
   const enrolling = useRef(false)
   const verifying = useRef(false)
+
+  // Read once on mount: why the last session ended (shown once), and the invite the email link carries.
+  useEffect(() => {
+    const reason = takeSessionEndedReason()
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read from storage after mount, so the server render matches.
+    if (reason) setEnded(sessionEndedMessage(reason))
+    const fromLink = readInvite()
+    if (fromLink) {
+      setInvite(fromLink)
+      try {
+        window.sessionStorage.setItem(INVITE_LANDING_KEY, "1")
+      } catch {
+        // Blocked storage: the member lands on Overview instead of My profile.
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (resendIn <= 0) return
+    const timer = window.setTimeout(() => setResendIn((left) => left - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [resendIn])
 
   const needsMfa = access === "needs-mfa"
   const mfaStep: "enroll" | "verify" | null = needsMfa ? (hasVerifiedFactor ? "verify" : "enroll") : null
 
+  const goHome = useCallback(() => {
+    let invited = false
+    try {
+      invited = window.sessionStorage.getItem(INVITE_LANDING_KEY) === "1"
+      window.sessionStorage.removeItem(INVITE_LANDING_KEY)
+    } catch {
+      invited = false
+    }
+    router.replace(invited ? "/authors/me" : ADMIN_HOME)
+  }, [router])
+
   useEffect(() => {
-    if (access === "ready") router.replace(ADMIN_HOME)
-  }, [access, router])
+    if (access === "ready" && !twoFactorOn) goHome()
+  }, [access, twoFactorOn, goHome])
 
   // First sign-in: create the authenticator factor and show its QR code. Abandoned set-ups are cleared first.
   useEffect(() => {
@@ -99,6 +167,8 @@ export default function LoginPage() {
     }
     setEmail(normalized)
     setCode("")
+    setWrongTries(0)
+    setResendIn(RESEND_SECONDS)
     setEmailStep("code")
   }
 
@@ -113,15 +183,21 @@ export default function LoginPage() {
         verifying.current = false
         setBusy(false)
         setCode("")
-        setError(authErrorText(verifyError, "That code didn’t work. Check it, or send a new one."))
+        const tries = wrongTries + 1
+        setWrongTries(tries)
+        setError(
+          tries >= MAX_CODE_TRIES ? TOO_MANY_TRIES : authErrorText(verifyError, "That code didn’t work. Check it, or send a new one."),
+        )
         return
       }
+      // A fresh sign-in starts a fresh 8-hour clock, whatever an earlier session left behind.
+      endSessionClock(null)
       await refresh()
       verifying.current = false
       setBusy(false)
       setCode("")
     },
-    [email, refresh],
+    [email, refresh, wrongTries],
   )
 
   const verifyAuthenticator = useCallback(
@@ -144,28 +220,56 @@ export default function LoginPage() {
         verifying.current = false
         setBusy(false)
         setCode("")
-        setError(authErrorText(mfaError, "That code didn’t work. Use the newest code from your authenticator app."))
+        const rateLimited = mfaError.status === 429 || /rate limit/i.test(mfaError.message ?? "")
+        setError(rateLimited ? authErrorText(mfaError, WRONG_AUTHENTICATOR_CODE) : WRONG_AUTHENTICATOR_CODE)
         return
       }
+      // First set-up: confirm two-factor is on before opening the admin.
+      if (enrollment) setTwoFactorOn(true)
       const next = await refresh()
       verifying.current = false
       setBusy(false)
-      if (next === "ready") router.replace(ADMIN_HOME)
+      setCode("")
+      if (next === "ready" && !enrollment) goHome()
     },
-    [enrollment, refresh, router],
+    [enrollment, refresh, goHome],
   )
 
-  const onCodeChange = (digits: string) => {
-    setCode(digits)
-    if (error) setError("")
-    if (digits.length !== 6) return
+  const codeSpent = !mfaStep && wrongTries >= MAX_CODE_TRIES
+
+  const submitCode = (digits: string) => {
+    if (digits.length !== 6 || codeSpent) return
     if (mfaStep) void verifyAuthenticator(digits)
     else void verifyEmailCode(digits)
   }
 
+  // The sixth digit verifies at once; Verify is there for anyone who expects a button.
+  const onCodeChange = (digits: string) => {
+    setCode(digits)
+    if (error && !codeSpent) setError("")
+    submitCode(digits)
+  }
+
+  const verifyButton = (
+    <Button
+      type="button"
+      variant="primary"
+      size="lg"
+      className="w-full"
+      disabled={code.length !== 6 || codeSpent}
+      loading={busy}
+      loadingLabel="Verifying…"
+      onClick={() => submitCode(code)}
+    >
+      Verify
+    </Button>
+  )
+
   const startOver = async () => {
     await signOut()
     setEnrollment(null)
+    setTwoFactorOn(false)
+    setWrongTries(0)
     setEmailStep("email")
     setCode("")
     setError("")
@@ -180,25 +284,42 @@ export default function LoginPage() {
 
   // Hold a blank frame while the session resolves or the shell opens. The logo lives in `page`, so showing it
   // here flashes the mark alone before the card.
+  if (twoFactorOn && access === "ready") {
+    return page(
+      <AuthCard title="Two-factor is on" description="You’ll enter a code from your authenticator app each time you sign in.">
+        <p className="text-center text-sm text-muted-foreground">
+          Keep your authenticator app backed up. If you lose your phone, ask an Owner to get you back in.
+        </p>
+        <Button type="button" variant="primary" size="lg" className="w-full" onClick={goHome}>
+          Continue
+        </Button>
+      </AuthCard>,
+    )
+  }
+
   if (access === "loading" || access === "ready") {
     return <main className="min-h-dvh bg-background" />
   }
 
   if (access === "no-access") {
     return page(
-      <AuthCard
-        title="No access"
-        description={
-          <>
-            You’re signed in as <span className="text-foreground">{user?.email}</span>, but this email isn’t on the
-            Easner Website Admin team.
-          </>
-        }
-      >
-        <p className="text-center text-sm text-muted-foreground">Ask an owner to invite you, then sign in again.</p>
-        <Button type="button" variant="outline" size="lg" className="w-full" onClick={() => void startOver()}>
-          Sign out
-        </Button>
+      <AuthCard title="This email can’t use the admin" description="The website admin is for Easner’s content team.">
+        <p className="text-center text-sm text-muted-foreground">
+          If you should have access, ask an Owner to invite you from Settings → Team.
+        </p>
+        {user?.email ? (
+          <p className="text-center text-xs text-muted-foreground">
+            Signed in as <span className="text-foreground">{user.email}</span>
+          </p>
+        ) : null}
+        <div className="grid gap-2">
+          <Button type="button" variant="primary" size="lg" className="w-full" onClick={() => void signOut()}>
+            Sign out
+          </Button>
+          <Button type="button" variant="ghost" className="w-full" onClick={() => void startOver()}>
+            Back to sign in
+          </Button>
+        </div>
       </AuthCard>,
     )
   }
@@ -212,7 +333,7 @@ export default function LoginPage() {
   if (mfaStep === "enroll") {
     return page(
       <AuthCard
-        title="Set up your authenticator"
+        title="Set up two-factor"
         description="Scan the code with an authenticator app (1Password, Google Authenticator, Authy), then enter the 6-digit code it shows."
       >
         {enrollment ? (
@@ -236,9 +357,12 @@ export default function LoginPage() {
           describedBy="admin-code-error"
         />
         {codeError}
-        <Button type="button" variant="ghost" className="w-full" onClick={() => void startOver()}>
-          Use a different email
-        </Button>
+        <div className="grid gap-2">
+          {verifyButton}
+          <Button type="button" variant="ghost" className="w-full" onClick={() => void startOver()}>
+            Use a different account
+          </Button>
+        </div>
       </AuthCard>,
     )
   }
@@ -256,9 +380,12 @@ export default function LoginPage() {
           autoFocus
         />
         {codeError}
-        <Button type="button" variant="ghost" className="w-full" onClick={() => void startOver()}>
-          Use a different email
-        </Button>
+        <div className="grid gap-2">
+          {verifyButton}
+          <Button type="button" variant="ghost" className="w-full" onClick={() => void startOver()}>
+            Use a different account
+          </Button>
+        </div>
       </AuthCard>,
     )
   }
@@ -278,15 +405,23 @@ export default function LoginPage() {
           ariaLabel="Email code"
           value={code}
           onChange={onCodeChange}
-          disabled={busy}
+          disabled={busy || codeSpent}
           invalid={Boolean(error)}
           describedBy="admin-code-error"
           autoFocus
         />
         {codeError}
         <div className="grid gap-2">
-          <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={() => void sendCode()}>
-            Send a new code
+          {verifyButton}
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={busy || resendIn > 0}
+            onClick={() => void sendCode()}
+            aria-live="polite"
+          >
+            {resendIn > 0 ? `Send a new code in ${formatCountdown(resendIn)}` : "Send a new code"}
           </Button>
           <Button
             type="button"
@@ -306,8 +441,30 @@ export default function LoginPage() {
     )
   }
 
+  const endedNotice = ended ? (
+    <Alert variant="info">
+      <Info aria-hidden />
+      <AlertDescription>{ended}</AlertDescription>
+    </Alert>
+  ) : null
+
   return page(
-    <AuthCard title="Sign in" description="Easner website admin" spacious>
+    <AuthCard
+      title={invite ? "You’re invited" : "Sign in"}
+      description={
+        invite ? (
+          <>
+            {invite.by ? <span className="text-foreground">{invite.by}</span> : "An Owner"} invited you to the Easner website admin
+            {invite.role ? ` as ${/^[aeiou]/.test(invite.role) ? "an" : "a"} ${invite.role}` : ""}. Sign in with the email the
+            invite went to.
+          </>
+        ) : (
+          "Easner website admin"
+        )
+      }
+      spacious
+    >
+      {endedNotice}
       <form
         className="grid gap-4"
         onSubmit={(event) => {
@@ -329,7 +486,11 @@ export default function LoginPage() {
         <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy} loadingLabel="Sending…">
           Email me a code
         </Button>
-        <p className="text-center text-sm text-muted-foreground">No passwords. We email a 6-digit code to sign in.</p>
+        <p className="text-center text-sm text-muted-foreground">
+          {invite
+            ? "No passwords. We email a 6-digit code, then you set up an authenticator app and your author profile."
+            : "No passwords. We email a 6-digit code to sign in."}
+        </p>
       </form>
     </AuthCard>,
   )

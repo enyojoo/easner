@@ -581,6 +581,8 @@ export function blogPostJsonLd(input: BlogPostingInput & { hasSummary: boolean }
       timeRequired: `PT${input.readingMinutes}M`,
       inLanguage: "en-US",
       mainEntityOfPage: { "@id": `${url}#webpage` },
+      // The Summary block (WebBlogPost): the direct answer voice assistants and answer engines read out.
+      ...(input.hasSummary ? { speakable: { "@type": "SpeakableSpecification", cssSelector: [".aeo-answer"] } } : {}),
       ...(input.sources.length
         ? {
             citation: input.sources.map((source) => ({

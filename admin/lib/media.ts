@@ -53,18 +53,24 @@ export function readImageSize(file: Blob): Promise<{ width: number; height: numb
   })
 }
 
-async function putObject(path: string, file: Blob, mime: string, onProgress?: (fraction: number) => void) {
+async function putObject(
+  path: string,
+  file: Blob,
+  mime: string,
+  onProgress?: (fraction: number) => void,
+  opts: { upsert?: boolean; cacheControl?: string } = {},
+) {
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
   if (!token) throw new Error("You’re signed out. Sign in again to upload.")
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open("POST", `${SUPABASE_URL}/storage/v1/object/blog/${path.split("/").map(encodeURIComponent).join("/")}`)
+    xhr.open(opts.upsert ? "PUT" : "POST", `${SUPABASE_URL}/storage/v1/object/blog/${path.split("/").map(encodeURIComponent).join("/")}`)
     xhr.setRequestHeader("Authorization", `Bearer ${token}`)
     xhr.setRequestHeader("apikey", process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "")
-    xhr.setRequestHeader("x-upsert", "false")
+    xhr.setRequestHeader("x-upsert", opts.upsert ? "true" : "false")
     xhr.setRequestHeader("Content-Type", mime)
-    xhr.setRequestHeader("cache-control", "max-age=31536000")
+    xhr.setRequestHeader("cache-control", opts.cacheControl ?? "max-age=31536000")
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress?.(event.loaded / event.total)
     }
@@ -122,6 +128,34 @@ export async function updateMediaAlt(id: string, alt: string, caption?: string |
   if (caption !== undefined) patch.caption = caption?.trim() || null
   const { error } = await supabase.from("blog_media").update(patch).eq("id", id)
   if (error) throw error
+}
+
+/**
+ * Replace file (OffBlogMedia): the new image goes to the same storage path, so every post, crop and link that uses it
+ * keeps working. Supabase purges its CDN copy on overwrite; the replaced file is served with a one-hour browser cache
+ * so readers who saw the old one get the new one soon.
+ */
+export async function replaceBlogImage(
+  media: { id: string; path: string },
+  file: File,
+  onProgress?: (fraction: number) => void,
+): Promise<{ width: number; height: number }> {
+  const problem = validateUpload(file)
+  if (problem) throw new Error(problem)
+  const { width, height } = await readImageSize(file)
+  onProgress?.(0)
+  await putObject(media.path, file, file.type, onProgress, { upsert: true, cacheControl: "max-age=3600" })
+  onProgress?.(1)
+  const { error } = await supabase.from("blog_media").update({ width, height, mime: file.type, size: file.size }).eq("id", media.id)
+  if (error) throw error
+  return { width, height }
+}
+
+/** Saves the focal point on the image and on every post using it as the cover; returns the live posts that changed. */
+export async function saveMediaFocalPoint(mediaId: string, x: number, y: number): Promise<string[]> {
+  const { data, error } = await supabase.rpc("set_media_focal_point", { p_media_id: mediaId, p_x: x, p_y: y })
+  if (error) throw error
+  return ((data ?? []) as unknown[]).map((row) => (typeof row === "string" ? row : String((row as Record<string, unknown>).set_media_focal_point ?? ""))).filter(Boolean)
 }
 
 /** Uploads a cropped square (a Blob from a canvas) as an author photo and returns its storage path. */

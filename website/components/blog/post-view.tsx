@@ -49,6 +49,8 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
 
   const heads = headings(post.content)
   const hasSummary = post.content.content[0]?.type === "summary"
+  // Any Summary block renders with .aeo-answer, so the speakable markup follows it wherever it sits.
+  const hasSpeakable = hasSummary || (post.content.content ?? []).some((block) => block.type === "summary")
   const toc: TocItem[] = [
     ...(hasSummary ? [{ id: "summary", text: "Summary", level: 2 as const }] : []),
     ...heads.filter((h) => h.level <= 3).map((h) => ({ id: h.id, text: h.text, level: h.level })),
@@ -86,7 +88,7 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
             wordCount: post.wordCount,
             readingMinutes: post.readingMinutes,
             sources,
-            hasSummary,
+            hasSummary: hasSpeakable,
           }),
           ...(faq.length ? [faqPageJsonLd(faq)] : []),
           ...(steps.length

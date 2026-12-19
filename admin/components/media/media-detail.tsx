@@ -13,7 +13,8 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { StatusBadge } from "@/components/ui/status-badge"
 import { Textarea } from "@/components/ui/textarea"
 import { safeArea, type Focal } from "@/lib/blog/crops"
-import { updateMediaAlt } from "@/lib/media"
+import { replaceBlogImage, saveMediaFocalPoint, updateMediaAlt } from "@/lib/media"
+import { callBlogAction } from "@/lib/blog/post-api"
 import { errorMessage, type PostRow } from "@/lib/queries"
 import { pageKeys, type MediaRow, type MediaUsageRow } from "@/lib/queries-pages"
 import { blogFileUrl, supabase } from "@/lib/supabase"
@@ -33,10 +34,14 @@ export function fileNameOf(path: string): string {
 /** Detail sheet: focal point preview, the crops it produces, alt text and caption, usage, delete. */
 export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) {
   const queryClient = useQueryClient()
+  const savedFocal: Focal = media?.focal_point ? { x: media.focal_point.x, y: media.focal_point.y } : { x: 0.5, y: 0.5 }
   const [alt, setAlt] = useState("")
   const [caption, setCaption] = useState("")
   const [focal, setFocal] = useState<Focal>({ x: 0.5, y: 0.5 })
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [replaceProgress, setReplaceProgress] = useState<number | null>(null)
+  const [version, setVersion] = useState(0)
+  const fileInput = useRef<HTMLInputElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
 
@@ -44,8 +49,9 @@ export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) 
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reseed the form for the newly opened image.
     setAlt(media?.alt ?? "")
     setCaption(media?.caption ?? "")
-    setFocal({ x: 0.5, y: 0.5 })
-  }, [media?.id, media?.alt, media?.caption])
+    setFocal(savedFocal)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reseed only when a different image (or its saved values) opens.
+  }, [media?.id, media?.alt, media?.caption, media?.focal_point?.x, media?.focal_point?.y])
 
   const refresh = () =>
     Promise.all([
@@ -53,13 +59,42 @@ export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) 
       queryClient.invalidateQueries({ queryKey: pageKeys.mediaUsage() }),
     ])
 
+  const focalChanged = Math.abs(focal.x - savedFocal.x) > 0.001 || Math.abs(focal.y - savedFocal.y) > 0.001
+  const textChanged = media ? alt.trim() !== (media.alt ?? "") || caption.trim() !== (media.caption ?? "") : false
+
   const save = useMutation({
-    mutationFn: () => updateMediaAlt(media!.id, alt, caption),
+    mutationFn: async () => {
+      if (textChanged) await updateMediaAlt(media!.id, alt, caption)
+      if (focalChanged) {
+        // Live posts using it as their cover get new crops: refresh their pages on the website.
+        const live = await saveMediaFocalPoint(media!.id, focal.x, focal.y)
+        await Promise.allSettled(live.map((postId) => callBlogAction("revalidate", postId)))
+      }
+    },
     onSuccess: async () => {
-      await refresh()
-      toast.success("Saved")
+      await Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: ["admin", "posts"] })])
+      toast.success(focalChanged ? "Saved. Covers using this image now crop from the new focal point." : "Saved")
     },
     onError: (e) => toast.error(errorMessage(e, "Couldn’t save. Try again.")),
+  })
+
+  // Replace file: same path, so posts, crops and links keep working.
+  const replace = useMutation({
+    mutationFn: async (file: File) => {
+      await replaceBlogImage(media!, file, setReplaceProgress)
+      const live = usage
+        .filter((u) => u.media_id === media!.id)
+        .map((u) => posts.find((p) => p.id === u.post_id))
+        .filter((p): p is PostRow => Boolean(p && p.status === "published"))
+      await Promise.allSettled(live.map((p) => callBlogAction("revalidate", p.id)))
+    },
+    onSuccess: async () => {
+      await refresh()
+      setVersion((v) => v + 1)
+      toast.success("File replaced. Posts using it show the new image.")
+    },
+    onError: (e) => toast.error(errorMessage(e, "Couldn’t replace the file. Try again.")),
+    onSettled: () => setReplaceProgress(null),
   })
 
   const used = media ? usage.filter((u) => u.media_id === media.id) : []
@@ -90,11 +125,13 @@ export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) 
     })
   }
 
-  const url = media ? blogFileUrl(media.path) : null
+  const baseUrl = media ? blogFileUrl(media.path) : null
+  // After a replace, bust the browser's copy in this sheet.
+  const url = baseUrl && version > 0 ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}v=${version}` : baseUrl
   const w = media?.width ?? 0
   const h = media?.height ?? 0
   const safe = w && h ? safeArea(w, h) : null
-  const dirty = media ? (alt.trim() !== (media.alt ?? "") || caption.trim() !== (media.caption ?? "")) : false
+  const dirty = textChanged || focalChanged
 
   return (
     <>
@@ -140,8 +177,8 @@ export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) 
                     />
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Drag the focal point to see the crops it produces. The dashed box is the safe area, the centre 80%.
-                    The focal point itself is set per post, on its cover.
+                    Drag the focal point to set the crops it produces. The dashed box is the safe area, the centre 80%.
+                    Saving it updates the cover crops of every post that uses this image.
                   </p>
                 </div>
 
@@ -198,9 +235,33 @@ export function MediaDetail({ media, usage, posts, canDelete, onClose }: Props) 
                 ) : (
                   <span />
                 )}
-                <Button type="button" variant="primary" disabled={!dirty} loading={save.isPending} loadingLabel="Saving…" onClick={() => save.mutate()}>
-                  Save
-                </Button>
+                <div className="flex items-center gap-2">
+                  <input
+                    ref={fileInput}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+                    className="sr-only"
+                    tabIndex={-1}
+                    aria-hidden
+                    onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      event.target.value = ""
+                      if (file) replace.mutate(file)
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    loading={replace.isPending}
+                    loadingLabel={replaceProgress !== null ? `Uploading ${Math.round(replaceProgress * 100)}%` : "Uploading…"}
+                    onClick={() => fileInput.current?.click()}
+                  >
+                    Replace file
+                  </Button>
+                  <Button type="button" variant="primary" disabled={!dirty} loading={save.isPending} loadingLabel="Saving…" onClick={() => save.mutate()}>
+                    Save
+                  </Button>
+                </div>
               </SheetFooter>
             </>
           ) : null}

@@ -18,7 +18,68 @@ import { adminKeys, errorMessage, formatListDate, type PostRow } from "@/lib/que
 import { pageKeys } from "@/lib/queries-pages"
 import { permissionsFor } from "@/lib/roles"
 import { blogFileUrl } from "@/lib/supabase"
-import { SITE_ORIGIN } from "@easner/blog-content"
+import { PRODUCT_PAGES, SITE_ORIGIN } from "@easner/blog-content"
+import { formatCount, formatPercent, readDepthPercent } from "@/lib/analytics/aggregate"
+import { useFeedback, usePostDaily, useSearch } from "@/lib/analytics/hooks"
+import { addDays, isoDay } from "@/lib/analytics/paths"
+import { SEO_PROBLEM_LABEL } from "@/lib/blog/seo-health"
+import { useSeoHealth } from "@/lib/queries-pages"
+
+/** The last 30 complete days (the rollups end yesterday). */
+function last30() {
+  const to = addDays(isoDay(new Date()), -1)
+  return { from: addDays(to, -29), to }
+}
+
+/** Last 30 days (Views, Read depth, Sign-up clicks), then Helpful %, top Google query and SEO checks. */
+function QuickViewStats({ post }: { post: PostRow }) {
+  const [range] = useState(last30)
+  const daily = usePostDaily(post.id, range)
+  const feedback = useFeedback(post.id)
+  const search = useSearch(range, "blog", post.id)
+  const seo = useSeoHealth()
+  const rows = daily.data ?? []
+  const views = rows.reduce((s, r) => s + r.views, 0)
+  const readers = rows.reduce((s, r) => s + r.readers, 0)
+  const depth = readDepthPercent(
+    rows.reduce((s, r) => s + r.depth_25, 0),
+    rows.reduce((s, r) => s + r.depth_50, 0),
+    rows.reduce((s, r) => s + r.depth_75, 0),
+    rows.reduce((s, r) => s + r.depth_100, 0),
+    readers,
+  )
+  const signups = rows.reduce((s, r) => s + r.signups, 0)
+  const votes = feedback.data ?? []
+  const yes = votes.filter((v) => v.helpful).reduce((s, v) => s + v.votes, 0)
+  const total = votes.reduce((s, v) => s + v.votes, 0)
+  const top = search.data?.[0]
+  const problems = seo.data ? (new Map(seo.data).get(post.id) ?? []) : null
+  const stat = (label: string, value: string) => (
+    <div className="rounded-md border border-border/60 px-3 py-2">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-base font-semibold tabular-nums text-foreground">{value}</p>
+    </div>
+  )
+  return (
+    <>
+      <div>
+        <p className="mb-2 text-xs text-muted-foreground">Last 30 days</p>
+        <div className="grid grid-cols-3 gap-2">
+          {stat("Views", daily.data ? formatCount(views) : "–")}
+          {stat("Read depth", depth === null ? "n/a" : `${Math.round(depth)}%`)}
+          {stat("Sign-up clicks", daily.data ? formatCount(signups) : "–")}
+        </div>
+      </div>
+      <DetailList>
+        <DetailRow label="Helpful">{total ? `${formatPercent(yes / total)} helpful · ${formatCount(total)} ${total === 1 ? "vote" : "votes"}` : "No votes yet"}</DetailRow>
+        <DetailRow label="Top query">{top ? `${top.query} (${formatCount(top.clicks)} clicks)` : "None yet"}</DetailRow>
+        <DetailRow label="SEO checks">
+          {problems === null ? "–" : problems.length === 0 ? "Passed" : problems.map((p) => SEO_PROBLEM_LABEL[p]).join(", ")}
+        </DetailRow>
+      </DetailList>
+    </>
+  )
+}
 
 /** Published with a working copy reads "Changes not published" (plan §4, Posts list). */
 export function displayStatus(post: PostRow): string {
@@ -26,6 +87,12 @@ export function displayStatus(post: PostRow): string {
 }
 
 type Props = { post: PostRow | null; categoryName?: string; onClose: () => void }
+
+function productLabel(path: string | null | undefined): string | undefined {
+  if (!path) return undefined
+  const product = Object.values(PRODUCT_PAGES).find((p) => p.path === path)
+  return product ? `${product.label} (${path})` : path
+}
 type Confirm = "unpublish" | "archive" | "delete" | null
 
 /** The quick view (OffBlog): details, Copy link, Duplicate, Unpublish, Archive; View live or Copy preview link; Edit. */
@@ -148,11 +215,13 @@ export function PostQuickView({ post, categoryName, onClose }: Props) {
                     </span>
                   )}
                 </div>
+                {post.status === "published" ? <QuickViewStats post={post} /> : null}
                 <DetailList>
                   <DetailRow label="Slug" mono copyValue={post.slug}>
                     {post.slug}
                   </DetailRow>
                   <DetailRow label="Category">{categoryName}</DetailRow>
+                  <DetailRow label="Product page">{productLabel(post.product_page)}</DetailRow>
                   <DetailRow label="Authors">{post.authors.map((a) => a.name).join(", ")}</DetailRow>
                   <DetailRow label="Updated">{formatListDate(post.updated_at)}</DetailRow>
                   <DetailRow label="Published">{formatListDate(post.published_at)}</DetailRow>

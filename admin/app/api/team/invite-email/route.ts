@@ -33,12 +33,15 @@ export async function POST(request: Request) {
   const configured = process.env.ADMIN_URL?.trim()
   const origin = configured || (process.env.NODE_ENV === "development" ? new URL(request.url).origin : "https://admin.easner.com")
 
+  const inviterName = me.name?.trim() || me.email || "An Easner owner"
+  // The link opens the invite card (OffBlogAuth): who invited them and the role. Labels only; access is still the invite row.
+  const landing = new URLSearchParams({ invite: "1", by: me.name?.trim() || "", role: String(invite.role ?? "") })
   const result = await sendInviteEmail({
     to: invite.email,
     inviteeName: invite.name,
-    inviterName: me.name?.trim() || me.email || "An Easner owner",
+    inviterName,
     roleLabel: ROLE_LABEL[invite.role as AdminRole] ?? "member",
-    signInUrl: `${origin.replace(/\/$/, "")}/auth/login`,
+    signInUrl: `${origin.replace(/\/$/, "")}/auth/login?${landing.toString()}`,
   })
   if (!result.ok) return fail(result.message, result.reason === "not-configured" ? 503 : 502)
   return Response.json({ sent: true })

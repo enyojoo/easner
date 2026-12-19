@@ -1,5 +1,5 @@
 /** What the dashboard reads. The production source is Supabase (supabase-source.ts); the dev harness swaps in sample data. */
-import type { BlogStatsRow, Dimension, SiteStatsRow, VitalMetric } from "./types.ts"
+import type { BlogStatsRow, BreakdownRow, Dimension, SiteStatsRow, VitalMetric } from "./types.ts"
 
 export interface DateRange {
   from: string
@@ -57,6 +57,21 @@ export interface VitalAgg {
   samples: number
 }
 
+/** Who is on the site now (last 5 minutes), from PostHog. */
+export interface LiveNow {
+  visitors: number
+  pages: string[]
+  at: string
+}
+
+/** Today so far, from PostHog: the same shapes as the rollups, for one day. */
+export interface TodayPayload {
+  day: string
+  siteStats: SiteStatsRow[]
+  breakdowns: BreakdownRow[]
+  topPosts: TopPostRow[]
+}
+
 export type AnalyticsStatus =
   | { state: "ready"; lastDay: string | null; gsc: boolean | null }
   | { state: "connect"; missing: string[] }
@@ -80,4 +95,10 @@ export interface AnalyticsSource {
   /** Helpful votes for one post, or every post. */
   feedback(postId?: string): Promise<FeedbackRow[]>
   vitals(range: DateRange): Promise<VitalAgg[]>
+  /** Google searches that landed on one page (Search Console, site_search_daily). */
+  pageSearch(range: DateRange, path: string): Promise<SearchQueryRow[]>
+  /** People on the site in the last 5 minutes; null when PostHog isn't connected. */
+  live(): Promise<LiveNow | null>
+  /** Today so far, straight from PostHog. */
+  today(): Promise<TodayPayload>
 }

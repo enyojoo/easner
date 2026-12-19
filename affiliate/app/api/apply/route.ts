@@ -1,5 +1,6 @@
 import { affiliateAdmin } from "@/lib/server/secret"
 import { captureAffiliateEvent } from "@/lib/server/posthog"
+import { affiliateCountry } from "@easner/shared/affiliate-country"
 
 export async function POST(request: Request) {
   const db = affiliateAdmin()
@@ -9,9 +10,14 @@ export async function POST(request: Request) {
     .trim()
     .toLowerCase()
   const name = String(body.name ?? "").trim()
-  const country = String(body.country ?? "").trim()
-  if (!email || !name || !country || body.accepted !== true) {
+  const rawCountry = String(body.country ?? "").trim()
+  if (!email || !name || !rawCountry || body.accepted !== true) {
     return Response.json({ error: "Name, email, country and the terms checkbox are required." }, { status: 400 })
+  }
+  // Affiliates are paid by Easner Connect into their Easner account, so only countries where a person can open one.
+  const country = affiliateCountry(rawCountry)?.code
+  if (!country) {
+    return Response.json({ error: "Easner can't pay affiliates in that country yet. Choose a country from the list." }, { status: 400 })
   }
   const { data: settings } = await db.from("settings").select("current_terms_id").eq("id", 1).maybeSingle()
   if (!settings?.current_terms_id) return Response.json({ error: "Terms are not published." }, { status: 503 })

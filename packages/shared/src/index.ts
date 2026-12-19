@@ -23,6 +23,7 @@ export {
   roundHalfUp,
 } from "./fees"
 export type { FeeComponent, SelfServePlanFees, SelfServePlanId } from "./fees"
+export { formatUsdCents, parseUsdToCents } from "./money"
 export {
   AFFILIATE_CODE_PATTERN,
   AFFILIATE_SITE_ORIGIN,

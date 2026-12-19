@@ -8,7 +8,7 @@ import { BrandLogo } from "@easner/shared"
 import { Button } from "@/components/ui/button"
 import { AuthFrame } from "@/components/auth/auth-frame"
 import { AuthCard } from "@/components/auth/auth-card"
-import { useAuth } from "@/lib/auth-context"
+import { useAuth, type AffiliateRow } from "@/lib/auth-context"
 import { cn } from "@/lib/utils"
 
 const TERMS_HREF = "https://www.easner.com/terms#affiliate-program"
@@ -21,6 +21,26 @@ const LINKS: { href: string; label: string; icon: LucideIcon; external?: boolean
   { href: "/assets", label: "Assets", icon: Images },
   { href: TERMS_HREF, label: "Terms", icon: FileText, external: true },
 ]
+
+/** What an affiliate sees before (or instead of) the portal, one card per status. */
+const STATUS_GATE: Record<Exclude<AffiliateRow["status"], "approved">, { title: string; message: string }> = {
+  pending: {
+    title: "Your application is in review",
+    message: "We review every application within 48 hours and email you the answer. Your link appears here once you’re approved.",
+  },
+  rejected: {
+    title: "Your application wasn’t approved",
+    message: "Thanks for applying. This program isn’t a fit right now.",
+  },
+  suspended: {
+    title: "Your affiliate account is paused",
+    message: "Links don’t earn while the account is paused, and payouts wait. Email support@easner.com to talk it through.",
+  },
+  closed: {
+    title: "Your affiliate account is closed",
+    message: "Links no longer earn. Anything you were owed before closing is still paid as normal.",
+  },
+}
 
 const navItemBase =
   "flex w-full min-h-11 items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm transition-[background-color,color,box-shadow,border-color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.5]"
@@ -72,9 +92,15 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   if (access === "no-access") {
     return (
       <AuthFrame>
-        <AuthCard title="No affiliate account" description="This email is not on the affiliate program. Apply first, then sign in.">
-          <Button className="w-full" size="lg" asChild>
+        <AuthCard
+          title="This email isn’t an affiliate yet"
+          description={`${user?.email ?? "This address"} isn’t on the Easner affiliate program. Apply with it, or sign in with the email you applied with.`}
+        >
+          <Button className="w-full" size="lg" variant="primary" asChild>
             <Link href="/apply">Apply</Link>
+          </Button>
+          <Button className="w-full" size="lg" variant="ghost" onClick={() => void signOut()}>
+            Use a different email
           </Button>
         </AuthCard>
       </AuthFrame>
@@ -82,19 +108,12 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   }
 
   if (affiliate && affiliate.status !== "approved") {
+    const gate = STATUS_GATE[affiliate.status]
     return (
       <AuthFrame>
         <AuthCard
-          title={`Application ${affiliate.status}`}
-          description={
-            affiliate.status === "pending"
-              ? "We review every application within 48 hours."
-              : affiliate.status === "rejected"
-                ? affiliate.rejection_reason || "This application was not approved."
-                : affiliate.status === "suspended"
-                  ? "This affiliate account is suspended."
-                  : "This affiliate account is closed."
-          }
+          title={gate.title}
+          description={affiliate.status === "rejected" && affiliate.rejection_reason ? `${gate.message} Reason: ${affiliate.rejection_reason}` : gate.message}
         >
           <Button className="w-full" size="lg" variant="outline" onClick={() => void signOut()}>
             Sign out

@@ -9,7 +9,8 @@ import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { uploadAvatarBlob } from "@/lib/media"
-import { BIO_MAX, bioToText, textToBio, type AuthorRow, type MemberLite } from "@/lib/queries-pages"
+import { BIO_MAX, bioToText, isMissingColumn, textToBio, type AuthorRow, type MemberLite } from "@/lib/queries-pages"
+import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { blogFileUrl, supabase } from "@/lib/supabase"
 
@@ -25,6 +26,7 @@ export type AuthorDraft = {
   github_url: string
   website_url: string
   member_id: string | null
+  is_guest: boolean
 }
 
 export const EMPTY_AUTHOR: AuthorDraft = {
@@ -39,6 +41,7 @@ export const EMPTY_AUTHOR: AuthorDraft = {
   github_url: "",
   website_url: "",
   member_id: null,
+  is_guest: true,
 }
 
 export function draftFromAuthor(a: AuthorRow | null): AuthorDraft {
@@ -55,6 +58,7 @@ export function draftFromAuthor(a: AuthorRow | null): AuthorDraft {
     github_url: a.github_url ?? "",
     website_url: a.website_url ?? "",
     member_id: a.member_id,
+    is_guest: Boolean(a.is_guest),
   }
 }
 
@@ -97,17 +101,18 @@ export async function saveAuthor(id: string | null, draft: AuthorDraft, editor: 
     github_url: draft.github_url.trim() || null,
     website_url: draft.website_url.trim() || null,
   }
+  // The guest flag needs migration 20261218130000; before it's applied the save goes through without it.
+  const guest = { is_guest: draft.member_id ? false : draft.is_guest }
   if (!id) {
-    const { data, error } = await supabase
-      .from("blog_authors")
-      .insert({ ...base, slug: draft.slug, member_id: draft.member_id })
-      .select("id")
-      .single()
-    if (error) throw error
-    return (data as { id: string }).id
+    const insert = (row: Record<string, unknown>) => supabase.from("blog_authors").insert(row).select("id").single()
+    let result = await insert({ ...base, slug: draft.slug, member_id: draft.member_id, ...guest })
+    if (isMissingColumn(result.error)) result = await insert({ ...base, slug: draft.slug, member_id: draft.member_id })
+    if (result.error) throw result.error
+    return (result.data as { id: string }).id
   }
-  const patch = editor ? { ...base, slug: draft.slug, member_id: draft.member_id } : base
-  const { error } = await supabase.from("blog_authors").update(patch).eq("id", id)
+  const patch = editor ? { ...base, slug: draft.slug, member_id: draft.member_id, ...guest } : base
+  let { error } = await supabase.from("blog_authors").update(patch).eq("id", id)
+  if (editor && isMissingColumn(error)) ({ error } = await supabase.from("blog_authors").update({ ...base, slug: draft.slug, member_id: draft.member_id }).eq("id", id))
   if (error) throw error
   return id
 }
@@ -255,6 +260,15 @@ export function AuthorFields({ draft, onChange, errors, editor, isNew, members =
             </SelectContent>
           </Select>
         </Field>
+      ) : null}
+      {editor && !draft.member_id ? (
+        <label className="flex items-start justify-between gap-4 text-sm">
+          <span>
+            <span className="block font-medium text-foreground">Guest author</span>
+            <span className="block text-xs text-muted-foreground">Someone outside the team. Shows as “No login · guest” here.</span>
+          </span>
+          <Switch checked={draft.is_guest} onCheckedChange={(on) => onChange({ is_guest: on })} aria-label="Guest author" />
+        </label>
       ) : null}
     </div>
   )

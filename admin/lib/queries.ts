@@ -27,6 +27,8 @@ export type PostRow = {
   published_at: string | null
   scheduled_for: string | null
   has_unpublished_changes: boolean
+  /** The product page the post links to (feeds Related reading). */
+  product_page?: string | null
   authors: Array<{ id: string; name: string; avatar_path?: string | null }>
 }
 
@@ -38,6 +40,8 @@ export type CategoryRow = {
   sort_order: number
   seo_title: string | null
   seo_description: string | null
+  /** The intro on the category page (a rich-text doc; plain paragraphs in the admin). */
+  intro?: unknown
   archived_at: string | null
   updated_at: string
 }
@@ -63,7 +67,7 @@ type RawPost = Omit<PostRow, "authors"> & {
 }
 
 const POST_LIST_COLUMNS =
-  "id, slug, title, status, cover_path, cover_alt, category_id, created_by, updated_at, published_at, scheduled_for, has_unpublished_changes, blog_post_authors(position, blog_authors(id, name, avatar_path))"
+  "id, slug, title, status, cover_path, cover_alt, category_id, product_page, created_by, updated_at, published_at, scheduled_for, has_unpublished_changes, blog_post_authors(position, blog_authors(id, name, avatar_path))"
 
 async function fetchPosts(): Promise<PostRow[]> {
   const { data, error } = await supabase
@@ -85,7 +89,7 @@ async function fetchPosts(): Promise<PostRow[]> {
 async function fetchCategories(): Promise<CategoryRow[]> {
   const { data, error } = await supabase
     .from("blog_categories")
-    .select("id, slug, name, description, sort_order, seo_title, seo_description, archived_at, updated_at")
+    .select("id, slug, name, description, intro, sort_order, seo_title, seo_description, archived_at, updated_at")
     .order("sort_order", { ascending: true })
     .order("name", { ascending: true })
   if (error) throw error

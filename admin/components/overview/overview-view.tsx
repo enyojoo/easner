@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Calendar, CircleCheck, LayoutDashboard, Pencil, Send, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react"
+import { Calendar, CircleCheck, LayoutDashboard, MessageSquareWarning, Pencil, SearchCheck, Send, ShieldCheck, Sparkles, ThumbsDown, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardBody } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -12,7 +12,8 @@ import { PageHeader } from "@/components/ui/page-header"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { AffiliatesCard } from "@/components/overview/affiliates-card"
-import { ConnectState } from "@/components/analytics/analytics-view"
+import { ConnectState, RefreshNotice } from "@/components/analytics/analytics-view"
+import { HELPFUL_REASON_LABEL, SEO_PROBLEM_LABEL, type HelpfulTrend, type SeoProblem } from "@/lib/blog/seo-health"
 import { ViewsChart } from "@/components/overview/views-chart"
 import { fillDays, formatCount, formatDay, formatPercent, previousRange, rangeForPeriod, readDepthPercent, sumDaily, type Period } from "@/lib/analytics/aggregate"
 import { useAnalyticsStatus, useBreakdown, useDaily, usePages, useSearch, useTopPosts } from "@/lib/analytics/hooks"
@@ -50,6 +51,10 @@ export interface OverviewViewProps {
   updatedAt?: number
   error?: boolean
   onRetry?: () => void
+  /** SEO problems per published post id (missing Summary, duplicate description, broken internal link). */
+  seoIssues?: Map<string, SeoProblem[]>
+  /** Posts whose "Was this helpful?" score fell (last 30 days against the 30 before). */
+  helpfulDrops?: HelpfulTrend[]
 }
 
 const overline = "text-[11px] font-medium uppercase leading-4 tracking-[0.08em] text-muted-foreground"
@@ -69,10 +74,19 @@ function formatWhen(value: string): string {
 
 type NeedsRow = { key: string; icon: LucideIcon; tone: "work" | "info"; strong: string; rest: string; detail: string; action: string; href: string }
 
-function buildRows(posts: OverviewPost[], role: string | null, userId: string | undefined, now: number): NeedsRow[] {
+function buildRows(
+  posts: OverviewPost[],
+  role: string | null,
+  userId: string | undefined,
+  now: number,
+  seoIssues: Map<string, SeoProblem[]> = new Map(),
+  drops: HelpfulTrend[] = [],
+): NeedsRow[] {
   const rows: NeedsRow[] = []
   const editor = role === "owner" || role === "editor"
   const title = (p: OverviewPost) => p.title || "Untitled"
+  // Editors look after every live post; a writer sees only their own.
+  const mine = (p: OverviewPost) => editor || p.created_by === userId
   if (editor) {
     const waiting = posts.filter((p) => p.status === "in_review")
     const plain = waiting.filter((p) => !p.claims_flagged)
@@ -105,7 +119,56 @@ function buildRows(posts: OverviewPost[], role: string | null, userId: string | 
       })
     }
   }
-  // Writers get no card here: their changes-requested posts sit under "Needs you" on the Posts list and in the nav count.
+  if (!editor) {
+    const sentBack = posts.filter((p) => p.status === "changes_requested" && p.created_by === userId)
+    if (sentBack.length) {
+      rows.push({
+        key: "changes", icon: MessageSquareWarning, tone: "work",
+        strong: sentBack.length === 1 ? title(sentBack[0]) : plural(sentBack.length, "of your drafts", "of your drafts"),
+        rest: sentBack.length === 1 ? " came back with changes requested" : " came back with changes requested",
+        detail: "Read the comments, make the changes, then submit it again.",
+        action: "Open", href: sentBack.length === 1 ? `/posts/${sentBack[0].id}` : "/posts?status=needs-you",
+      })
+    }
+    const waiting = posts.filter((p) => p.status === "in_review" && p.created_by === userId)
+    if (waiting.length) {
+      rows.push({
+        key: "waiting", icon: Send, tone: "info",
+        strong: waiting.length === 1 ? title(waiting[0]) : plural(waiting.length, "of your posts", "of your posts"),
+        rest: waiting.length === 1 ? " is waiting for an Editor" : " are waiting for an Editor",
+        detail: waiting.slice(0, 2).map(title).join(" · "),
+        action: "Open", href: waiting.length === 1 ? `/posts/${waiting[0].id}` : "/posts?status=review",
+      })
+    }
+  }
+
+  // Published posts with SEO problems.
+  const seo = posts.filter((p) => p.status === "published" && mine(p) && seoIssues.has(p.id))
+  if (seo.length) {
+    const labels = [...new Set(seo.flatMap((p) => seoIssues.get(p.id) ?? []))].map((k) => SEO_PROBLEM_LABEL[k].toLowerCase())
+    rows.push({
+      key: "seo", icon: SearchCheck, tone: "work",
+      strong: seo.length === 1 ? title(seo[0]) : plural(seo.length, "published post", "published posts"),
+      rest: seo.length === 1 ? " has an SEO problem" : " have SEO problems",
+      detail: `${labels.join(", ").replace(/^./, (c) => c.toUpperCase())}${seo.length > 1 ? ` · ${seo.slice(0, 2).map(title).join(" · ")}` : ""}`,
+      action: "Open", href: seo.length === 1 ? `/posts/${seo[0].id}` : "/posts?status=published",
+    })
+  }
+
+  // "Was this helpful?" fell: the post needs a refresh.
+  const byId = new Map(posts.map((p) => [p.id, p]))
+  const fell = drops.map((d) => ({ d, p: byId.get(d.post_id) })).filter((x): x is { d: HelpfulTrend; p: OverviewPost } => Boolean(x.p && mine(x.p)))
+  if (fell.length) {
+    const { d, p } = fell[0]
+    const reason = d.topReason ? ` · top reason: ${HELPFUL_REASON_LABEL[d.topReason] ?? d.topReason}` : ""
+    rows.push({
+      key: "helpful", icon: ThumbsDown, tone: "info",
+      strong: fell.length === 1 ? title(p) : plural(fell.length, "post", "posts"),
+      rest: fell.length === 1 ? " needs a refresh" : " need a refresh",
+      detail: `${fell.length === 1 ? "" : `${title(p)}: `}helpful fell from ${Math.round(d.earlierShare * 100)}% to ${Math.round(d.recentShare * 100)}% in the last 30 days${reason}`,
+      action: "Open", href: `/posts/${p.id}`,
+    })
+  }
   return rows
 }
 
@@ -587,7 +650,7 @@ function AnalyticsBlocks({ scope, posts, categories, today, now }: { scope: Scop
 // Page
 // ---------------------------------------------------------------------------------------------------------------
 
-function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, error, onRetry }: OverviewViewProps) {
+function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, error, onRetry, seoIssues, helpfulDrops }: OverviewViewProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -603,7 +666,7 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
     return { period, range, prev: previousRange(range), label: PERIODS.find((p) => p.value === period)?.label ?? "" }
   }, [period, today])
 
-  const rows = useMemo(() => buildRows(posts, role, userId, now), [posts, role, userId, now])
+  const rows = useMemo(() => buildRows(posts, role, userId, now, seoIssues, helpfulDrops), [posts, role, userId, now, seoIssues, helpfulDrops])
   const firstLoad = postsProp === undefined && !error
   const minutes = updatedAt ? Math.max(0, Math.round((now - updatedAt) / 60000)) : null
   const updated = minutes === null ? "" : minutes === 0 ? "Updated just now." : `Updated ${minutes} min ago.`
@@ -652,6 +715,7 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
         </Card>
       ) : (
         <>
+          {error ? <RefreshNotice onRetry={() => onRetry?.()} /> : null}
           <NeedsYou rows={rows} />
           {status.isLoading ? (
             <div className="grid gap-4" aria-busy="true" aria-label="Loading analytics">
@@ -661,7 +725,10 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
               <Skeleton className="h-72 w-full rounded-xl" />
             </div>
           ) : s?.state === "ready" ? (
-            <AnalyticsBlocks scope={scope} posts={posts} categories={categories} today={today} now={now} />
+            <>
+              {status.isError ? <RefreshNotice onRetry={() => void status.refetch()} /> : null}
+              <AnalyticsBlocks scope={scope} posts={posts} categories={categories} today={today} now={now} />
+            </>
           ) : (
             <>
               {s?.state === "connect" ? <ConnectState missing={s.missing} /> : s?.state === "waiting" ? <ConnectState waiting /> : null}

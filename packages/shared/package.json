@@ -20,6 +20,16 @@
       "require": "./src/affiliate-kit.ts",
       "types": "./src/affiliate-kit.ts"
     },
+    "./affiliate-country": {
+      "import": "./src/affiliate-country.ts",
+      "require": "./src/affiliate-country.ts",
+      "types": "./src/affiliate-country.ts"
+    },
+    "./money": {
+      "import": "./src/money.ts",
+      "require": "./src/money.ts",
+      "types": "./src/money.ts"
+    },
     "./affiliate-code": {
       "import": "./src/affiliate-code.ts",
       "require": "./src/affiliate-code.ts",
@@ -44,7 +54,7 @@
     "react": "^18 || ^19"
   },
   "devDependencies": {
-    "@types/react": "^18",
+    "@types/react": "^19",
     "typescript": "^5"
   }
 }

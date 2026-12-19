@@ -1,97 +1,101 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import Link from "next/link"
 import { Check, Copy } from "lucide-react"
-import { defaultAffiliateLink } from "@easner/shared"
+import { toast } from "sonner"
+import { defaultAffiliateLink, formatUsdCents } from "@easner/shared"
 import { KIT_DISCLOSURE } from "@easner/shared/affiliate-kit"
 import { PortalShell } from "@/components/layout/portal-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card"
 import { PageHeader } from "@/components/ui/page-header"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useAuth } from "@/lib/auth-context"
-import { affiliateDb } from "@/lib/supabase"
+import { useDashboard } from "@/lib/queries"
+
+function Stat({ label, value, hint }: { label: string; value: string | null; hint?: string }) {
+  return (
+    <Card>
+      <CardBody className="grid gap-2">
+        <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+        <dd className="text-2xl font-semibold tabular-nums tracking-[-0.015em] text-foreground">
+          {value === null ? <Skeleton className="h-8 w-24" aria-label={`Loading ${label.toLowerCase()}`} /> : value}
+        </dd>
+        {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      </CardBody>
+    </Card>
+  )
+}
 
 export default function DashboardPage() {
   const { affiliate } = useAuth()
-  const [totals, setTotals] = useState({ clicks: 0, signups: 0, verified: 0, earned: 0, hold: 0, available: 0, paid: 0 })
-
-  useEffect(() => {
-    if (!affiliate) return
-    void (async () => {
-      const db = affiliateDb()
-      const [clicks, referrals, lines, credits, payouts] = await Promise.all([
-        db.from("clicks").select("id", { count: "exact", head: true }).eq("affiliate_id", affiliate.id),
-        db.from("referrals").select("status").eq("affiliate_id", affiliate.id),
-        db.from("commission_lines").select("amount_cents").eq("affiliate_id", affiliate.id),
-        db.from("credits").select("amount_cents, status").eq("affiliate_id", affiliate.id),
-        db.from("payouts").select("amount_cents, status").eq("affiliate_id", affiliate.id),
-      ])
-      const refs = referrals.data ?? []
-      setTotals({
-        clicks: clicks.count ?? 0,
-        signups: refs.length,
-        verified: refs.filter((row) => row.status === "verified" || row.status === "qualified").length,
-        earned: (lines.data ?? []).reduce((sum, row) => sum + (row.amount_cents ?? 0), 0),
-        hold: (credits.data ?? []).filter((row) => row.status === "on_hold" || row.status === "pending").reduce((sum, row) => sum + row.amount_cents, 0),
-        available: (credits.data ?? []).filter((row) => row.status === "available").reduce((sum, row) => sum + row.amount_cents, 0),
-        paid: (payouts.data ?? []).filter((row) => row.status === "completed").reduce((sum, row) => sum + row.amount_cents, 0),
-      })
-    })()
-  }, [affiliate])
-
+  const dashboard = useDashboard()
+  const totals = dashboard.data
   const link = affiliate?.code ? defaultAffiliateLink(affiliate.code) : ""
   const [copied, setCopied] = useState(false)
 
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link)
+      setCopied(true)
+      toast.success("Link copied")
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      toast.error("Couldn’t copy the link. Select it and copy it instead.")
+    }
+  }
+
+  const count = (value: number | undefined) => (value === undefined ? null : value.toLocaleString("en-US"))
+  const money = (value: number | undefined) => (value === undefined ? null : formatUsdCents(value))
+
   return (
     <PortalShell>
-      <PageHeader
-        title="Dashboard"
-        description="Your link, results and earnings."
-        actions={
-          link ? (
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label={copied ? "Copied" : "Copy link"}
-              title={copied ? "Copied" : "Copy link"}
-              onClick={() => {
-                void navigator.clipboard.writeText(link)
-                setCopied(true)
-                window.setTimeout(() => setCopied(false), 1600)
-              }}
-            >
-              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            </Button>
-          ) : null
-        }
-      />
+      <PageHeader title="Dashboard" description="Your link, your results and what you’ve earned." />
       <Card className="mt-6">
         <CardHeader>
           <CardTitle>Your link</CardTitle>
         </CardHeader>
-        <CardBody className="grid gap-2">
-          <p className="text-sm text-muted-foreground">{KIT_DISCLOSURE}</p>
-          <p className="break-all text-sm font-medium">{link || "Your code is set when the application is approved."}</p>
+        <CardBody className="grid gap-3">
+          {link ? (
+            <div className="flex items-center gap-2 rounded-md border border-input bg-card py-1.5 pl-4 pr-1.5">
+              <p className="min-w-0 flex-1 truncate font-mono text-[13px] text-foreground">{link}</p>
+              <Button variant="outline" size="sm" onClick={() => void copy()}>
+                {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+                {copied ? "Copied" : "Copy link"}
+              </Button>
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Your code is set when your application is approved.</p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {KIT_DISCLOSURE}{" "}
+            <Link href="/links" className="font-medium text-primary-text underline-offset-4 hover:underline">
+              Build a link to any page
+            </Link>
+          </p>
         </CardBody>
       </Card>
-      <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          ["Clicks", totals.clicks],
-          ["Sign-ups", totals.signups],
-          ["Verified", totals.verified],
-          ["Earned", `$${(totals.earned / 100).toFixed(2)}`],
-          ["On hold", `$${(totals.hold / 100).toFixed(2)}`],
-          ["Available", `$${(totals.available / 100).toFixed(2)}`],
-          ["Paid", `$${(totals.paid / 100).toFixed(2)}`],
-        ].map(([label, value]) => (
-          <Card key={String(label)}>
-            <CardBody>
-              <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-              <dd className="mt-2 text-2xl font-semibold tabular-nums tracking-[-0.015em]">{value}</dd>
-            </CardBody>
-          </Card>
-        ))}
+
+      <h2 className="mt-8 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Results</h2>
+      <dl className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Stat label="Clicks" value={count(totals?.clicks)} />
+        <Stat label="Sign-ups" value={count(totals?.signups)} />
+        <Stat label="Verified" value={count(totals?.verified)} hint="Accounts that finished verification." />
       </dl>
+
+      <h2 className="mt-8 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Earnings</h2>
+      <dl className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Stat label="Earned" value={money(totals?.earned)} hint="All commission so far." />
+        <Stat label="On hold" value={money(totals?.hold)} hint="Released after the hold period." />
+        <Stat label="Available" value={money(totals?.available)} hint="Goes out in the next monthly payout." />
+        <Stat label="Paid" value={money(totals?.paid)} hint="Sent to your Easner account." />
+      </dl>
+      {dashboard.isError && totals ? (
+        <p className="mt-4 text-xs text-muted-foreground" role="status">
+          Couldn’t refresh these figures. They’re from your last visit.
+        </p>
+      ) : null}
     </PortalShell>
   )
 }

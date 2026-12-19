@@ -1,44 +1,56 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { formatUsdCents } from "@easner/shared"
 import { Card, CardBody } from "@/components/ui/card"
-import { affiliateDb } from "@/lib/affiliate"
+import { Skeleton } from "@/components/ui/skeleton"
+import { overviewTotals } from "@/lib/affiliate-book"
+import { useAffiliateActivity, useAffiliates } from "@/lib/affiliate-queries"
 
+/** The Affiliates card on Overview: program totals from the persisted cache, a skeleton only on a cold load. */
 export function AffiliatesCard() {
-  const [stats, setStats] = useState({ clicks: 0, signups: 0, verified: 0, qualified: 0, owed: 0, paid: 0 })
+  const affiliates = useAffiliates()
+  const activity = useAffiliateActivity()
+  const pending = (affiliates.data ?? []).filter((row) => row.status === "pending").length
+  const totals = activity.data ? overviewTotals(activity.data, pending) : null
 
-  useEffect(() => {
-    void (async () => {
-      const db = affiliateDb()
-      const [clicks, referrals, lines, payouts] = await Promise.all([
-        db.from("clicks").select("id", { count: "exact", head: true }),
-        db.from("referrals").select("status"),
-        db.from("commission_lines").select("amount_cents"),
-        db.from("payouts").select("amount_cents, status"),
-      ])
-      const refs = referrals.data ?? []
-      setStats({
-        clicks: clicks.count ?? 0,
-        signups: refs.length,
-        verified: refs.filter((row) => row.status === "verified" || row.status === "qualified").length,
-        qualified: refs.filter((row) => row.status === "qualified").length,
-        owed: (lines.data ?? []).reduce((sum, row) => sum + row.amount_cents, 0),
-        paid: (payouts.data ?? []).filter((row) => row.status === "completed").reduce((sum, row) => sum + row.amount_cents, 0),
-      })
-    })()
-  }, [])
+  const items: Array<[string, string | null]> = [
+    ["Clicks", totals ? totals.clicks.toLocaleString("en-US") : null],
+    ["Sign-ups", totals ? totals.signups.toLocaleString("en-US") : null],
+    ["Verified", totals ? totals.verified.toLocaleString("en-US") : null],
+    ["Earning", totals ? totals.qualified.toLocaleString("en-US") : null],
+    ["Commission earned", totals ? formatUsdCents(totals.owed) : null],
+    ["Paid out", totals ? formatUsdCents(totals.paid) : null],
+  ]
 
   return (
     <Card>
-      <CardBody className="grid gap-3">
-        <h2 className="text-base font-semibold">Affiliates</h2>
-        <dl className="grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
-          <div><dt className="text-muted-foreground">Clicks</dt><dd className="font-semibold tabular-nums">{stats.clicks}</dd></div>
-          <div><dt className="text-muted-foreground">Sign-ups</dt><dd className="font-semibold tabular-nums">{stats.signups}</dd></div>
-          <div><dt className="text-muted-foreground">Verified</dt><dd className="font-semibold tabular-nums">{stats.verified}</dd></div>
-          <div><dt className="text-muted-foreground">Qualified</dt><dd className="font-semibold tabular-nums">{stats.qualified}</dd></div>
-          <div><dt className="text-muted-foreground">Commission owed</dt><dd className="font-semibold tabular-nums">${(stats.owed / 100).toFixed(2)}</dd></div>
-          <div><dt className="text-muted-foreground">Paid</dt><dd className="font-semibold tabular-nums">${(stats.paid / 100).toFixed(2)}</dd></div>
+      <CardBody className="grid gap-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-semibold text-foreground">Affiliates</h2>
+          <div className="flex items-center gap-3">
+            {affiliates.data && pending > 0 ? (
+              <Link
+                href="/affiliates/applications"
+                className="inline-flex h-6 items-center rounded-full bg-warning-surface px-2.5 text-xs font-medium text-warning-text"
+              >
+                {pending === 1 ? "1 application waiting" : `${pending} applications waiting`}
+              </Link>
+            ) : null}
+            <Link href="/affiliates" className="inline-flex items-center gap-1 text-sm font-medium text-primary-text underline-offset-4 hover:underline">
+              Open
+              <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          </div>
+        </div>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm md:grid-cols-3">
+          {items.map(([label, value]) => (
+            <div key={label} className="grid gap-0.5">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="font-semibold tabular-nums text-foreground">{value === null ? <Skeleton className="h-5 w-16" /> : value}</dd>
+            </div>
+          ))}
         </dl>
       </CardBody>
     </Card>

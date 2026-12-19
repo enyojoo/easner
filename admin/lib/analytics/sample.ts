@@ -222,6 +222,32 @@ export function createSampleSource(today: string, seed?: number): AnalyticsSourc
     },
     postDaily: (postId, range) => wait(data.blog.filter((r) => r.post_id === postId && inRange(r.date, range)).sort((a, b) => a.date.localeCompare(b.date))),
     feedback: (postId) => wait(data.feedback.filter((f) => !postId || f.post_id === postId)),
+    pageSearch: (range, path) => {
+      const map = new Map<string, { query: string; impressions: number; clicks: number; pos: number }>()
+      for (const r of data.siteSearch) {
+        if (r.path !== path || !inRange(r.date, range)) continue
+        const cur = map.get(r.query) ?? { query: r.query, impressions: 0, clicks: 0, pos: 0 }
+        cur.impressions += r.impressions; cur.clicks += r.clicks; cur.pos += (r.position ?? 0) * r.impressions
+        map.set(r.query, cur)
+      }
+      return wait([...map.values()].map((q): SearchQueryRow => ({ query: q.query, impressions: q.impressions, clicks: q.clicks, avg_position: q.impressions ? Math.round((q.pos / q.impressions) * 10) / 10 : null })).sort((a, b) => b.clicks - a.clicks))
+    },
+    live: () => wait({ visitors: 23, pages: ["/", "/pricing", "/blog/send-money-to-nigeria", "/business", "/connect"], at: new Date().toISOString() }),
+    today: () => {
+      // Sample "today" is the newest sample day, relabelled.
+      const last = addDays(today, -1)
+      const relabel = <T extends { date: string }>(row: T): T => ({ ...row, date: today })
+      return wait({
+        day: today,
+        siteStats: data.site.filter((r) => r.date === last).map(relabel),
+        breakdowns: data.breakdowns.filter((b) => b.date === last).map(relabel),
+        topPosts: SAMPLE_POSTS.map((p) => {
+          const rows = data.blog.filter((r) => r.post_id === p.id && r.date === last)
+          const sum = (key: "views" | "readers" | "depth_25" | "depth_50" | "depth_75" | "depth_100" | "cta_clicks" | "signups" | "share_clicks" | "share_visits") => rows.reduce((s, r) => s + r[key], 0)
+          return { post_id: p.id, slug: p.slug, title: p.title, category_name: p.category, published_at: `${addDays(today, -p.ageDays)}T09:00:00Z`, views: sum("views"), readers: sum("readers"), depth_25: sum("depth_25"), depth_50: sum("depth_50"), depth_75: sum("depth_75"), depth_100: sum("depth_100"), cta_clicks: sum("cta_clicks"), signups: sum("signups"), share_clicks: sum("share_clicks"), share_visits: sum("share_visits") }
+        }).filter((p) => p.views > 0).sort((a, b) => b.views - a.views),
+      })
+    },
     vitals: (range) => {
       const map = new Map<string, { path: string; metric: VitalMetric; w: number; samples: number }>()
       for (const v of data.vitals) {

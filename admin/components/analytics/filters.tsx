@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { CHANNEL_LABELS } from "@/lib/analytics/classify"
@@ -35,7 +36,7 @@ function FilterSelect({ label, allLabel, value, options, onChange }: { label: st
 }
 
 export function FilterBar({
-  range, filters, compare, onFilter, onCompare, showFilters = true,
+  range, filters, compare, onFilter, onCompare, showFilters = true, live,
 }: {
   range: DateRange
   filters: SiteFilters
@@ -43,6 +44,8 @@ export function FilterBar({
   onFilter: (key: FilterKey, value: string) => void
   onCompare: (value: boolean) => void
   showFilters?: boolean
+  /** The Live pill, beside the compare switch. */
+  live?: React.ReactNode
 }) {
   const countries = useBreakdown(range, SITE_PATH, "country", showFilters)
   const devices = useBreakdown(range, SITE_PATH, "device", showFilters)
@@ -58,10 +61,13 @@ export function FilterBar({
           <FilterSelect label="Page" allLabel="All pages" value={filters.page} onChange={(v) => onFilter("page", v)} options={(pages.data ?? []).slice(0, 40).map((r) => ({ value: r.path, label: r.path }))} />
         </>
       ) : null}
-      <label className="ml-auto flex items-center gap-3 text-[13px] font-medium leading-[18px] text-foreground">
+      <div className="ml-auto flex items-center gap-4">
+      {live}
+      <label className="flex items-center gap-3 text-[13px] font-medium leading-[18px] text-foreground">
         <Switch checked={compare} onCheckedChange={onCompare} aria-label="Compare with previous period" />
         Compare with previous period
       </label>
+      </div>
     </div>
   )
 }

@@ -10,6 +10,7 @@ import { PostsTableSkeleton } from "@/components/admin-skeletons"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
+import { RefreshNotice } from "@/components/analytics/analytics-view"
 import { useAuth } from "@/lib/auth-context"
 import { FilterTabs, type FilterTab } from "@/components/ui/filter-tabs"
 import { PageHeader } from "@/components/ui/page-header"
@@ -239,6 +240,8 @@ function PostsPageInner() {
           {settled ? `${filtered.length.toLocaleString("en-US")} ${filtered.length === 1 ? "post" : "posts"}` : " "}
         </p>
       </div>
+
+      {postsQuery.isError && settled ? <RefreshNotice onRetry={() => void postsQuery.refetch()} /> : null}
 
       <Card padding="none" className="gap-0 overflow-hidden">
         {postsQuery.isError && !settled ? (
