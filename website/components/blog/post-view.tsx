@@ -101,7 +101,7 @@ export async function PostView({ slug, draft }: { slug: string; draft: boolean }
 
       <header className="mx-auto grid w-full max-w-7xl justify-items-center gap-4 px-4 pt-10 text-center sm:px-6 md:pt-12 lg:px-8">
         <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.category.name, href: categoryPath(post.category.slug), accent: true }]} />
-        <h1 className="max-w-[900px] text-balance font-sans text-[34px] font-bold leading-[42px] tracking-[-0.02em] text-web-ink sm:text-[40px] sm:leading-[50px] lg:text-[46px] lg:leading-[56px]">
+        <h1 className="max-w-[900px] text-balance font-sans text-[34px] font-extrabold leading-[42px] tracking-[-0.02em] text-web-ink sm:text-[40px] sm:leading-[50px] lg:text-[46px] lg:leading-[56px]">
           {post.title}
         </h1>
         {post.excerpt && <p className="max-w-[46rem] text-[17px] leading-7 text-web-body sm:text-[19px] sm:leading-8 lg:text-[21px] lg:leading-[33px]">{post.excerpt}</p>}

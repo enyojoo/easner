@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { CONTACT_PATH, DEMO_SCREEN_CAPTION } from "../constants"
+import { CONTACT_PATH } from "../constants"
 
 export const partnersDefinition: AnswerDefinition = {
   term: "Easner White-label",
@@ -61,7 +61,6 @@ export const partnersContent: ProductPageContent = {
       "Launch a payments product under your name, logo, and colour. Easner runs the stablecoin infrastructure, verification, screening, payout connections, and operations. You run the brand and the customer relationship.",
     visualSlot: "mkt-hero-partners-01",
     altText: "The Easner app under a fictional partner's brand, beside the brand settings a partner chooses",
-    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Talk to our team", href: CONTACT_PATH, analyticsLocation: "partners_hero_contact" },
       { label: "Developer API Model", href: "/developers", analyticsLocation: "partners_hero_developers" },

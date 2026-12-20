@@ -851,7 +851,7 @@ export function PostEditor({
               maxLength={200}
               onChange={onTitleChange}
               onEnter={() => document.getElementById("post-dek")?.focus()}
-              className="block w-full resize-none overflow-hidden bg-transparent text-[40px] font-semibold leading-[1.15] tracking-[-0.01em] text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+              className="block w-full resize-none overflow-hidden bg-transparent text-[40px] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
             />
             <AutoTextarea
               id="post-dek"

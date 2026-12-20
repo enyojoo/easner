@@ -860,7 +860,7 @@ const baseGuides: CorridorGuide[] = [
     titleTail: "USD Instant and ACH Payouts",
     cardLine: "Dollars, instant or ACH",
     intro:
-      "Businesses outside the US pay US contractors, agencies and suppliers all the time. Easner pays your contractor in US dollars, to a US bank account over the instant networks RTP and FedNow, or by ACH. You pay from your Easner Business balance, and your company can be based in any of 174 countries.",
+      "Businesses outside the US pay US contractors, agencies and suppliers all the time. Easner pays your contractor in US dollars, to a US bank account over the instant networks RTP and FedNow, or by ACH. You pay from your Easner Business balance, and your company can be based in any of 177 countries.",
     asks: {
       headline: "What to ask your contractor for",
       body: "Ask for these details before you pay. Your contractor doesn't need an Easner account.",
@@ -895,7 +895,7 @@ const baseGuides: CorridorGuide[] = [
     ],
     faq: [
       { question: "What bank details do I need to pay a contractor in the United States?", answer: "The account holder's name, the 9-digit routing number, the account number, whether the account is checking or savings, and the contractor's address. The contractor does not need an Easner account." },
-      { question: "Can a business outside the US pay a contractor in the US?", answer: "Yes. A company can open Easner Business from 174 countries, subject to verification, and pay a US contractor in US dollars by bank. Opening an account needs each owner to verify their identity. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
+      { question: "Can a business outside the US pay a contractor in the US?", answer: "Yes. A company can open Easner Business from 177 countries, subject to verification, and pay a US contractor in US dollars by bank. Opening an account needs each owner to verify their identity. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
       { question: "Can I pay a US contractor instantly?", answer: "Easner pays US bank accounts over the instant networks RTP and FedNow, as well as by ACH. Instant payments depend on the contractor's bank taking part in those networks. The transfer fee is 1% on Ease, 0.5% on Ease Plus and 0.35% on Ease Pro. Ease Plus and Ease Pro have a monthly plan fee. See pricing." },
     ],
     keywords: [

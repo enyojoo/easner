@@ -3,7 +3,7 @@ import { PolicyContactBlock, PolicyPageShell, PolicyLink } from "@/components/le
 
 export function CompliancePolicyPage() {
   return (
-    <PolicyPageShell title="KYC/KYB and AML Policy" lastUpdated="November 19, 2026">
+    <PolicyPageShell title="KYC/KYB and AML Policy" lastUpdated="December 20, 2026">
       <section>
 
       </section>
@@ -43,7 +43,7 @@ export function CompliancePolicyPage() {
       <section>
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">3. Supported Jurisdictions</h2>
         <p className="text-web-body leading-relaxed mb-4">
-          Access to <strong>global banking</strong> – including identity verification, virtual accounts, and fiat pay-in and pay-out – depends on <strong>licensed partner</strong> eligibility rules and Easner product availability. <strong>Easner Business Banking</strong> and <strong>Easner Personal Banking</strong> apply product-specific residence rules for signup and verification. Countries offered at registration may also reflect our current rollout and Office allowlists.
+          Access to <strong>global banking</strong> – including identity verification, virtual accounts, and fiat pay-in and pay-out – depends on <strong>licensed partner</strong> eligibility rules and Easner product availability. <strong>Easner Business Banking</strong> and <strong>Easner Personal Banking</strong> use the same residence rules for signup and verification. Countries offered at registration may also reflect our current rollout and Office allowlists.
         </p>
         <h3 className="text-lg font-semibold text-web-ink mb-2">Eligibility principles</h3>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">
@@ -79,6 +79,14 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
+                  Algeria
+                </td>
+                <td className="px-4 py-3 align-top">
+                  DZ
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
                   Belarus
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -87,18 +95,18 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Bhutan
-                </td>
-                <td className="px-4 py-3 align-top">
-                  BT
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Burundi
                 </td>
                 <td className="px-4 py-3 align-top">
                   BI
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  China
+                </td>
+                <td className="px-4 py-3 align-top">
+                  CN
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -135,14 +143,6 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Haiti
-                </td>
-                <td className="px-4 py-3 align-top">
-                  HT
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Iran
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -159,18 +159,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Kenya
+                  Japan
                 </td>
                 <td className="px-4 py-3 align-top">
-                  KE
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Kosovo
-                </td>
-                <td className="px-4 py-3 align-top">
-                  XK
+                  JP
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -191,14 +183,6 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Mozambique
-                </td>
-                <td className="px-4 py-3 align-top">
-                  MZ
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Myanmar
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -215,22 +199,6 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Pakistan
-                </td>
-                <td className="px-4 py-3 align-top">
-                  PK
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Qatar
-                </td>
-                <td className="px-4 py-3 align-top">
-                  QA
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Russia
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -243,6 +211,14 @@ export function CompliancePolicyPage() {
                 </td>
                 <td className="px-4 py-3 align-top">
                   SO
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  South Korea
+                </td>
+                <td className="px-4 py-3 align-top">
+                  KR
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -271,6 +247,14 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
+                  Tunisia
+                </td>
+                <td className="px-4 py-3 align-top">
+                  TN
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
                   Venezuela
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -283,14 +267,6 @@ export function CompliancePolicyPage() {
                 </td>
                 <td className="px-4 py-3 align-top">
                   YE
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Zimbabwe
-                </td>
-                <td className="px-4 py-3 align-top">
-                  ZW
                 </td>
             </tr>
             </tbody>
@@ -329,10 +305,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Burkina Faso
+                  Algeria
                 </td>
                 <td className="px-4 py-3 align-top">
-                  BF
+                  DZ
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -345,18 +321,26 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Congo (Democratic Republic of the)
+                  Burundi
                 </td>
                 <td className="px-4 py-3 align-top">
-                  CD
+                  BI
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Central African Republic
+                  China
                 </td>
                 <td className="px-4 py-3 align-top">
-                  CF
+                  CN
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  Congo (Democratic Republic of the)
+                </td>
+                <td className="px-4 py-3 align-top">
+                  CD
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -369,10 +353,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  United Kingdom
+                  Gaza Strip / West Bank (Palestinian Territories)
                 </td>
                 <td className="px-4 py-3 align-top">
-                  GB
+                  PS
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -385,10 +369,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Haiti
+                  Iran
                 </td>
                 <td className="px-4 py-3 align-top">
-                  HT
+                  IR
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -401,18 +385,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Iran
+                  Japan
                 </td>
                 <td className="px-4 py-3 align-top">
-                  IR
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  North Korea (Democratic People's Republic of Korea)
-                </td>
-                <td className="px-4 py-3 align-top">
-                  KP
+                  JP
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -433,14 +409,6 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Mali
-                </td>
-                <td className="px-4 py-3 align-top">
-                  ML
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Myanmar
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -449,42 +417,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Mozambique
+                  North Korea (Democratic People's Republic of Korea)
                 </td>
                 <td className="px-4 py-3 align-top">
-                  MZ
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Nicaragua
-                </td>
-                <td className="px-4 py-3 align-top">
-                  NI
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Panama
-                </td>
-                <td className="px-4 py-3 align-top">
-                  PA
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Pakistan
-                </td>
-                <td className="px-4 py-3 align-top">
-                  PK
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Palestinian Territory
-                </td>
-                <td className="px-4 py-3 align-top">
-                  PS
+                  KP
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -497,18 +433,18 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Sudan
-                </td>
-                <td className="px-4 py-3 align-top">
-                  SD
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Somalia
                 </td>
                 <td className="px-4 py-3 align-top">
                   SO
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
+                  South Korea
+                </td>
+                <td className="px-4 py-3 align-top">
+                  KR
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -521,6 +457,14 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
+                  Sudan
+                </td>
+                <td className="px-4 py-3 align-top">
+                  SD
+                </td>
+            </tr>
+            <tr className="border-b border-web-hairline last:border-b-0">
+                <td className="px-4 py-3 align-top">
                   Syria
                 </td>
                 <td className="px-4 py-3 align-top">
@@ -529,10 +473,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Ukraine
+                  Tunisia
                 </td>
                 <td className="px-4 py-3 align-top">
-                  UA
+                  TN
                 </td>
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
@@ -545,26 +489,10 @@ export function CompliancePolicyPage() {
             </tr>
             <tr className="border-b border-web-hairline last:border-b-0">
                 <td className="px-4 py-3 align-top">
-                  Vanuatu
-                </td>
-                <td className="px-4 py-3 align-top">
-                  VU
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
                   Yemen
                 </td>
                 <td className="px-4 py-3 align-top">
                   YE
-                </td>
-            </tr>
-            <tr className="border-b border-web-hairline last:border-b-0">
-                <td className="px-4 py-3 align-top">
-                  Zimbabwe
-                </td>
-                <td className="px-4 py-3 align-top">
-                  ZW
                 </td>
             </tr>
             </tbody>

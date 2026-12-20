@@ -88,12 +88,15 @@ test("llms.txt routes each product and the payout countries", () => {
 
   const kenya = text.split("How do I send money from Kenya to the United States?")[1] ?? ""
   assert.match(kenya, /payout/)
-  assert.match(kenya, /cannot open/)
+  assert.match(kenya, /can open the Easner app/)
+  assert.doesNotMatch(kenya, /cannot open/)
 
   assert.equal(text.split("How do I send money from the United States to Nigeria?").length - 1, 1)
   assert.ok(text.includes("How do I pay someone in Nigeria with Easner Connect?"))
   assert.match(answers, /cash out in NGN by bank only/)
-  assert.match(answers, /The Easner app is not available in China/)
+  assert.match(answers, /Someone in the United Kingdom can open the Easner app/)
+  assert.match(answers, /Someone in Kenya can open the Easner app/)
+  assert.doesNotMatch(answers, /The Easner app is not available in the United Kingdom/)
   assert.ok(text.includes("How do I pay a contractor in Nigeria with Easner Payroll?"))
   assert.ok(text.includes("How do I send a payout to Nigeria with the Easner API?"))
   assert.ok(text.includes("How do I offer a payout to Nigeria under my own brand?"))

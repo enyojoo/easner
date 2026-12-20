@@ -1,6 +1,6 @@
 # KYC/KYB and AML Policy
 
-Last updated: November 19, 2026
+Last updated: December 20, 2026
 
 ---
 
@@ -30,7 +30,7 @@ Together, these programs help protect Easner, our partners, our users, and the i
 
 ## 3. Supported Jurisdictions
 
-Access to **global banking** – including identity verification, virtual accounts, and fiat pay-in and pay-out – depends on **licensed partner** eligibility rules and Easner product availability. **Easner Business Banking** and **Easner Personal Banking** apply product-specific residence rules for signup and verification. Countries offered at registration may also reflect our current rollout and Office allowlists.
+Access to **global banking** – including identity verification, virtual accounts, and fiat pay-in and pay-out – depends on **licensed partner** eligibility rules and Easner product availability. **Easner Business Banking** and **Easner Personal Banking** use the same residence rules for signup and verification. Countries offered at registration may also reflect our current rollout and Office allowlists.
 
 ### Eligibility principles
 
@@ -46,33 +46,30 @@ We do not onboard businesses located in, ordinarily resident in, or organized un
 | Jurisdiction | ISO |
 |----------------|-----|
 | Afghanistan | AF |
+| Algeria | DZ |
 | Belarus | BY |
-| Bhutan | BT |
 | Burundi | BI |
+| China | CN |
 | Congo (Democratic Republic of the) | CD |
 | Cuba | CU |
 | Gaza Strip / West Bank (Palestinian Territories) | PS |
 | Guinea-Bissau | GW |
-| Haiti | HT |
 | Iran | IR |
 | Iraq | IQ |
-| Kenya | KE |
-| Kosovo | XK |
+| Japan | JP |
 | Lebanon | LB |
 | Libya | LY |
-| Mozambique | MZ |
 | Myanmar | MM |
 | North Korea (Democratic People's Republic of Korea) | KP |
-| Pakistan | PK |
-| Qatar | QA |
 | Russia | RU |
 | Somalia | SO |
+| South Korea | KR |
 | South Sudan | SS |
 | Sudan | SD |
 | Syria | SY |
+| Tunisia | TN |
 | Venezuela | VE |
 | Yemen | YE |
-| Zimbabwe | ZW |
 
 We also do not provide Services in **Crimea, Sevastopol, Donetsk, Kherson, Luhansk, or Zaporizhzhia** (sub-national regions; not selectable as standalone countries in registration).
 
@@ -85,36 +82,30 @@ We do not onboard Personal Banking users located in, or ordinarily resident in:
 | Jurisdiction | ISO |
 |----------------|-----|
 | Afghanistan | AF |
-| Burkina Faso | BF |
+| Algeria | DZ |
 | Belarus | BY |
+| Burundi | BI |
+| China | CN |
 | Congo (Democratic Republic of the) | CD |
-| Central African Republic | CF |
 | Cuba | CU |
-| United Kingdom | GB |
+| Gaza Strip / West Bank (Palestinian Territories) | PS |
 | Guinea-Bissau | GW |
-| Haiti | HT |
-| Iraq | IQ |
 | Iran | IR |
-| North Korea (Democratic People's Republic of Korea) | KP |
+| Iraq | IQ |
+| Japan | JP |
 | Lebanon | LB |
 | Libya | LY |
-| Mali | ML |
 | Myanmar | MM |
-| Mozambique | MZ |
-| Nicaragua | NI |
-| Panama | PA |
-| Pakistan | PK |
-| Palestinian Territory | PS |
+| North Korea (Democratic People's Republic of Korea) | KP |
 | Russia | RU |
-| Sudan | SD |
 | Somalia | SO |
+| South Korea | KR |
 | South Sudan | SS |
+| Sudan | SD |
 | Syria | SY |
-| Ukraine | UA |
+| Tunisia | TN |
 | Venezuela | VE |
-| Vanuatu | VU |
 | Yemen | YE |
-| Zimbabwe | ZW |
 
 ### Other jurisdictions
 

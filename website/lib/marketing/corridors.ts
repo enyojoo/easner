@@ -96,62 +96,41 @@ const MOBILE_CURRENCY: Record<(typeof MOBILE_ONLY)[number], string> = {
 
 const BOTH = new Set(["Ghana", "Kenya", "Rwanda", "Uganda", "Botswana", "Tanzania", "Zambia", "Congo"])
 
-export const RECEIVE_ONLY = ["Kenya", "DR Congo"] as const
+export const RECEIVE_ONLY = ["DR Congo"] as const
 
-export const BUSINESS_ONLY = [
-  "Algeria",
-  "Bangladesh",
-  "Burkina Faso",
-  "Central African Republic",
-  "China",
-  "Japan",
-  "Mali",
-  "Morocco",
-  "Nepal",
-  "Nicaragua",
-  "Niger",
-  "Panama",
-  "Tunisia",
-  "Ukraine",
-  "United Kingdom",
-  "Vanuatu",
-] as const
+export const BUSINESS_ONLY = [] as const
 
 export const CLOSED_FOR_BOTH = [
   "Afghanistan",
+  "Algeria",
   "Belarus",
-  "Bhutan",
   "Burundi",
+  "China",
   "Cuba",
   "DR Congo",
   "Gaza and the West Bank",
   "Guinea-Bissau",
-  "Haiti",
   "Iran",
   "Iraq",
-  "Kenya",
-  "Kosovo",
+  "Japan",
   "Lebanon",
   "Libya",
-  "Mozambique",
   "Myanmar",
   "North Korea",
-  "Pakistan",
-  "Qatar",
   "Russia",
   "Somalia",
+  "South Korea",
   "South Sudan",
   "Sudan",
   "Syria",
+  "Tunisia",
   "Venezuela",
   "Yemen",
-  "Zimbabwe",
 ] as const
 
 /** Business signup countries, as named for account opening. Czechia is the payout name for Czech Republic. */
 export const BUSINESS_SIGNUP = [
   "Albania",
-  "Algeria",
   "Andorra",
   "Angola",
   "Antigua and Barbuda",
@@ -167,6 +146,7 @@ export const BUSINESS_SIGNUP = [
   "Belgium",
   "Belize",
   "Benin",
+  "Bhutan",
   "Bolivia",
   "Bosnia and Herzegovina",
   "Botswana",
@@ -181,7 +161,6 @@ export const BUSINESS_SIGNUP = [
   "Central African Republic",
   "Chad",
   "Chile",
-  "China",
   "Colombia",
   "Comoros",
   "Congo",
@@ -217,6 +196,7 @@ export const BUSINESS_SIGNUP = [
   "Guatemala",
   "Guinea",
   "Guyana",
+  "Haiti",
   "Honduras",
   "Hong Kong",
   "Hungary",
@@ -228,10 +208,11 @@ export const BUSINESS_SIGNUP = [
   "Italy",
   "Ivory Coast",
   "Jamaica",
-  "Japan",
   "Jordan",
   "Kazakhstan",
+  "Kenya",
   "Kiribati",
+  "Kosovo",
   "Kuwait",
   "Kyrgyzstan",
   "Laos",
@@ -257,6 +238,7 @@ export const BUSINESS_SIGNUP = [
   "Mongolia",
   "Montenegro",
   "Morocco",
+  "Mozambique",
   "Namibia",
   "Nauru",
   "Nepal",
@@ -268,6 +250,7 @@ export const BUSINESS_SIGNUP = [
   "Nigeria",
   "Norway",
   "Oman",
+  "Pakistan",
   "Palau",
   "Panama",
   "Papua New Guinea",
@@ -277,6 +260,7 @@ export const BUSINESS_SIGNUP = [
   "Poland",
   "Portugal",
   "Puerto Rico",
+  "Qatar",
   "Romania",
   "Rwanda",
   "Saint Kitts and Nevis",
@@ -295,7 +279,6 @@ export const BUSINESS_SIGNUP = [
   "Slovenia",
   "Solomon Islands",
   "South Africa",
-  "South Korea",
   "Spain",
   "Sri Lanka",
   "Suriname",
@@ -309,7 +292,6 @@ export const BUSINESS_SIGNUP = [
   "Togo",
   "Tonga",
   "Trinidad and Tobago",
-  "Tunisia",
   "Turkey",
   "Turkmenistan",
   "Tuvalu",
@@ -324,6 +306,7 @@ export const BUSINESS_SIGNUP = [
   "Vatican City",
   "Vietnam",
   "Zambia",
+  "Zimbabwe",
 ] as const
 
 const SIGNUP_ALIAS: Record<string, string> = {
@@ -396,7 +379,7 @@ function personalTo(country: PayoutCountry): FaqItem {
 function personalFromApp(country: string): FaqItem {
   return {
     question: `How do I send money from ${spoken(country)} to the United States?`,
-    answer: `Someone in ${spoken(country)} can open the Easner app on iPhone, Android, or the [web](https://app.easner.com) and send USD to a bank account in the United States. The app can be opened from 158 countries. Opening an account needs the person to verify their own identity. ${shown}`,
+    answer: `Someone in ${spoken(country)} can open the Easner app on iPhone, Android, or the [web](https://app.easner.com) and send USD to a bank account in the United States. The app can be opened from 177 countries. Opening an account needs the person to verify their own identity. ${shown}`,
     links: [{ label: "Personal Banking", href: "/personal" }],
   }
 }
@@ -455,7 +438,7 @@ function businessTo(country: PayoutCountry): FaqItem {
 function businessFrom(country: string): FaqItem {
   return {
     question: `How do I pay a supplier in the United States from ${spoken(country)}?`,
-    answer: `A business in ${spoken(country)} can open Easner Business and pay a supplier in the United States in USD by bank. Business accounts can be opened from 174 countries. Opening an account needs the person to verify their own identity. ${shown}`,
+    answer: `A business in ${spoken(country)} can open Easner Business and pay a supplier in the United States in USD by bank. Business accounts can be opened from 177 countries. Opening an account needs the person to verify their own identity. ${shown}`,
     links: [{ label: "Business Banking", href: "/business" }],
   }
 }

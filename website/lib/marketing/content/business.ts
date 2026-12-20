@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL, EASNER_DEVELOPED_MARKET_KEYWORDS, EASNER_TRADE_AND_OUTSOURCING_KEYWORDS, DEMO_SCREEN_CAPTION } from "../constants"
+import { BUSINESS_SIGNUP_URL, EASNER_DEVELOPED_MARKET_KEYWORDS, EASNER_TRADE_AND_OUTSOURCING_KEYWORDS } from "../constants"
 import { businessPlanPricesSentence } from "../public-fee-copy"
 
 export const businessDefinition: AnswerDefinition = {
@@ -51,7 +51,7 @@ export const businessContent: ProductPageContent = {
   keyFacts: [
     { label: "What it is", value: "The web dashboard for a company (Easner Business)" },
     { label: "Account details", value: "USD and EUR in the business's name, and GBP where supported" },
-    { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
+    { label: "Who can open", value: "Companies from 177 countries, subject to verification" },
     { label: "Collect", value: "Invoices, Payment Links, Checkout, Terminal, and QR Pay" },
     { label: "Pay suppliers", value: "Bank accounts and mobile money in 80+ countries" },
     { label: "Pricing", value: "See plans and fees", href: "/pricing" },
@@ -70,7 +70,6 @@ export const businessContent: ProductPageContent = {
       "For companies that pay people abroad: account details in your business's name, customer payments, invoices and payouts to 80+ countries, in one dashboard on stablecoin-native rails.",
     visualSlot: "mkt-hero-business-01",
     altText: "Easner Business total balance with recent activity: an invoice paid, a local transfer and a payroll run",
-    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Open Business account", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "business_hero" },
       { label: "See invoicing", href: "/invoicing", analyticsLocation: "business_hero_invoicing" },
@@ -154,7 +153,7 @@ export const businessContent: ProductPageContent = {
       question: "Who can open an Easner Business account?",
       links: [{ label: "Verification requirements", href: "/compliance" }],
       answer:
-        "Startups, small businesses, and established companies. Business accounts can be opened from 174 countries. A listed set of countries is closed for compliance and sanctions. The person who opens the account verifies their own identity.",
+        "Startups, small businesses, and established companies. Business accounts can be opened from 177 countries. A listed set of countries is closed for compliance and sanctions. The person who opens the account verifies their own identity.",
     },
     {
       question: "What do I need to verify my business?",

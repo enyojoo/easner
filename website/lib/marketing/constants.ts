@@ -70,6 +70,3 @@ export {
   EASNER_CORRIDOR_COVERAGE_FAQ,
   EASNER_SIGNUP_ELIGIBILITY_FAQ,
 } from "./positioning"
-
-/** Caption under product screens that show invented companies and balances. */
-export const DEMO_SCREEN_CAPTION = "Illustrative example. Not a real account or customer."

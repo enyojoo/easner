@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
+import { BUSINESS_SIGNUP_URL } from "../constants"
 
 export const paymentLinksDefinition: AnswerDefinition = {
   term: "Easner Payment Links",
@@ -62,7 +62,6 @@ export const paymentLinksContent: ProductPageContent = {
       "Create a payment page and share it by email, message, or social media. Collect one-time or recurring payments through Easner Business, without a website or code, on stablecoin infrastructure.",
     visualSlot: "mkt-hero-paylinks-01",
     altText: "Easner Payment Links hosted pay page",
-    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Create a payment link", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "paylinks_hero" },
       { label: "See how it works", href: "#features", analyticsLocation: "paylinks_hero_features" },

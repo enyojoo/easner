@@ -184,7 +184,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Should I open a personal or a business account?",
     answer:
-      "Choose Easner Personal Banking for your own money. It runs in the Easner app on iPhone, Android, and the [web](https://app.easner.com). Choose Easner Business Banking for company accounts, customer payments, invoicing, payroll and team access on the company dashboard. The app can be opened from 158 countries. A business account can be opened from 174 countries. A listed set of countries is closed.",
+      "Choose Easner Personal Banking for your own money. It runs in the Easner app on iPhone, Android, and the [web](https://app.easner.com). Choose Easner Business Banking for company accounts, customer payments, invoicing, payroll and team access on the company dashboard. The app can be opened from 177 countries. A business account can be opened from 177 countries. A listed set of countries is closed.",
     links: [
       { label: "Personal Banking", href: "/personal" },
       { label: "Business Banking", href: "/business" },

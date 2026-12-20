@@ -264,7 +264,7 @@ export const useCasePages: UseCasePage[] = [
         { label: "Reach", value: "Bank accounts and mobile money in 80+ countries" },
         { label: "Cost", value: "No exchange-rate markup. The fees on our pricing page are the whole cost. Each payment carries its own status", href: "/pricing" },
         { label: "Account details", value: "USD and EUR in the business's name, and GBP where supported" },
-        { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
+        { label: "Who can open", value: "Companies from 177 countries, subject to verification" },
         { label: "Your team", value: "Invite teammates with the access each one needs" },
         { label: "Pricing", value: "See plans and fees", href: "/pricing" },
       ],
@@ -325,7 +325,7 @@ export const useCasePages: UseCasePage[] = [
         { label: "Ways to collect", value: "Invoices, Payment Links, Checkout, Terminal, and QR Pay" },
         { label: "How customers pay", value: "Card, Apple Pay or Google Pay, bank transfer, or stablecoin on supported networks" },
         { label: "Settles to", value: "The same Easner Business ledger, whichever way they pay" },
-        { label: "Who can open", value: "Companies from 174 countries, subject to verification" },
+        { label: "Who can open", value: "Companies from 177 countries, subject to verification" },
         { label: "Pricing", value: "See plans and fees", href: "/pricing" },
       ],
       integrationSteps: [

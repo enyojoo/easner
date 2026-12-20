@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
+import { BUSINESS_SIGNUP_URL } from "../constants"
 
 export const invoicingDefinition: AnswerDefinition = {
   term: "Easner Invoicing",
@@ -62,7 +62,6 @@ export const invoicingContent: ProductPageContent = {
       "Create and share invoices from Easner Business, on the same stablecoin infrastructure behind every payment. Let customers pay online, by bank transfer, or with supported stablecoins, and track each payment from your dashboard.",
     visualSlot: "mkt-hero-invoicing-01",
     altText: "An invoice beside its Left to pay panel with Apple Pay and card",
-    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Start invoicing", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "invoicing_hero" },
       { label: "See Business banking", href: "/business", analyticsLocation: "invoicing_hero_business" },

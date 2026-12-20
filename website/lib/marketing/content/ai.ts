@@ -85,7 +85,7 @@ export const aiCompanyFaq: FaqItem[] = [
   {
     question: "Where does Easner pay out?",
     answer:
-      "To bank accounts and mobile money in 80+ countries across Africa, Latin America, Asia, the Middle East and Europe. When a country is named, the recipient currency and the rail are the ones switched on for that country. Kenya and DR Congo can receive a payout and cannot sign up. The United Kingdom can open a business account and cannot open the app. Payout coverage and account-opening eligibility are different.",
+      "To bank accounts and mobile money in 80+ countries across Africa, Latin America, Asia, the Middle East and Europe. When a country is named, the recipient currency and the rail are the ones switched on for that country. DR Congo can receive a payout and cannot sign up. Payout coverage and account-opening eligibility are different.",
     links: [{ label: "Check eligibility and restrictions", href: "/compliance" }],
   },
 ]

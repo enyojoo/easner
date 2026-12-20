@@ -76,7 +76,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Countries",
-        easner: "People in 158 countries can open the Easner app. Cash-out follows Easner's payout countries.",
+        easner: "People in 177 countries can open the Easner app. Cash-out follows Easner's payout countries.",
         other: "Stripe's Connect page says it supports 46+ countries for onboarding.",
         sourceUrl: "https://stripe.com/connect",
         easnerHref: "/answers/connect",
@@ -228,7 +228,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Reach",
-        easner: "People in 158 countries can open the Easner app. Cash-out follows Easner's payout countries.",
+        easner: "People in 177 countries can open the Easner app. Cash-out follows Easner's payout countries.",
         other:
           "PayPal's Payouts page says multiple recipients in 96 countries and 24 currencies. A separate Enterprise Payouts product lists 240+ countries and regions.",
         sourceUrl: "https://developer.paypal.com/docs/payouts/",
@@ -306,7 +306,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Countries",
-        easner: "People in 158 countries can open the Easner app. Cash-out follows Easner's payout countries.",
+        easner: "People in 177 countries can open the Easner app. Cash-out follows Easner's payout countries.",
         other: "Tipalti says payouts reach 200+ countries and territories, in 120 currencies.",
         sourceUrl: "https://tipalti.com/mass-payments/payout-api/",
         easnerHref: "/answers/connect",
@@ -387,7 +387,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Countries",
-        easner: "People in 158 countries can open the Easner app. Cash-out follows Easner's payout countries.",
+        easner: "People in 177 countries can open the Easner app. Cash-out follows Easner's payout countries.",
         other: "Trolley states 210+ countries and territories and 135+ currencies. Routes depend on where you send from.",
         sourceUrl: "https://trolley.com/platform/global-payout-network/",
         easnerHref: "/answers/connect",
@@ -541,7 +541,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Reach",
-        easner: "Business accounts can be opened from 174 countries, and payouts go to 80+ countries.",
+        easner: "Business accounts can be opened from 177 countries, and payouts go to 80+ countries.",
         other: "Payoneer says 190+ countries and territories and 70+ currencies.",
         sourceUrl: "https://www.payoneer.com/",
       },
@@ -825,7 +825,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Who can open an account",
-        easner: "Companies from 174 countries, subject to verification.",
+        easner: "Companies from 177 countries, subject to verification.",
         other: "The business must be registered in a country Airwallex supports. Its help centre lists 69 countries and territories.",
         sourceUrl: "https://help.airwallex.com/hc/en-gb/articles/4408591334937-Eligible-Countries-and-Territories",
       },
@@ -1034,7 +1034,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         dimension: "Where it works",
-        easner: "Businesses from 174 countries can open Easner Business, subject to verification.",
+        easner: "Businesses from 177 countries can open Easner Business, subject to verification.",
         other: "Square says card acceptance is available in the US, Canada, Australia, Japan, the UK, Ireland, France, and Spain.",
         sourceUrl: "https://squareup.com/help/us/en/article/4956-international-availability",
         easnerHref: "/business",
@@ -1051,7 +1051,7 @@ export const comparePages: ComparePage[] = [
       {
         question: "Is Easner Payment Links an alternative to Square Payment Links?",
         answer:
-          "For collecting payments without a website, yes. Both create a shareable payment page. Easner Payment Links settle into Easner Business and are open to businesses from 174 countries, subject to verification.",
+          "For collecting payments without a website, yes. Both create a shareable payment page. Easner Payment Links settle into Easner Business and are open to businesses from 177 countries, subject to verification.",
         links: [{"label": "Payment Links", "href": "/payment-links"}],
       },
     ],

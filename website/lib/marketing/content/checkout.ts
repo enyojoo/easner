@@ -1,5 +1,5 @@
 import type { AnswerDefinition, ProductPageContent } from "../types"
-import { BUSINESS_SIGNUP_URL, DEMO_SCREEN_CAPTION } from "../constants"
+import { BUSINESS_SIGNUP_URL } from "../constants"
 import { checkoutFeeFaqAnswer } from "../public-fee-copy"
 
 export const checkoutDefinition: AnswerDefinition = {
@@ -56,7 +56,6 @@ export const checkoutContent: ProductPageContent = {
       "Take card, Apple Pay, Google Pay and bank payments on your site, one-time or by subscription. Your business is the merchant of record, and your name is on the statement. Every payment lands in Easner Business.",
     visualSlot: "mkt-hero-checkout-01",
     altText: "An Easner hosted checkout page with Apple Pay, card and bank options beside the order summary",
-    visualCaption: DEMO_SCREEN_CAPTION,
     ctas: [
       { label: "Get started", href: BUSINESS_SIGNUP_URL, external: true, analyticsLocation: "checkout_hero" },
       { label: "See how it works", href: "#integration", analyticsLocation: "checkout_hero_integration" },
