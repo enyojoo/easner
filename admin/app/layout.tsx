@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Easner Website Admin",
   metadataBase: new URL("https://admin.easner.com"),
   icons: {
-    icon: "https://seeqjiebmrnolcyydewj.supabase.co/storage/v1/object/public/brand/Easner%20Favicon.svg",
+    icon: "/easner-favicon.svg",
   },
   robots: { index: false, follow: false, nocache: true },
 }

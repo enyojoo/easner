@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 import { LinkedText } from "@/components/marketing/linked-text"
 
 /** The dotted world map behind the CTA band, at 6% (design system: assets/textures/worldmap.svg). */
-const WORLD_MAP_TEXTURE = "https://seeqjiebmrnolcyydewj.supabase.co/storage/v1/object/public/brand/worldmap.svg"
+const WORLD_MAP_TEXTURE = "/worldmap.svg"
 
 interface CtaPanelProps {
   headline: ReactNode

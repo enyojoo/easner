@@ -2,7 +2,6 @@ import type { AnswerDefinition, FaqItem, HowToStep, IntegrationStep, ProductPage
 import {
   EASNER_CANONICAL_DEFINITION,
   EASNER_ONE_LINE_THESIS,
-  BRAND_BASE_URL,
   CONTACT_EMAIL,
   SUPPORT_EMAIL,
   CONTACT_PATH,
@@ -15,7 +14,7 @@ import { pricingPlans } from "./content/pricing"
 import { plainAnswer } from "./answer-text"
 
 const SITE_URL = "https://www.easner.com"
-const LOGO_URL = `${BRAND_BASE_URL}/Easner%20Logo.svg`
+const LOGO_URL = `${SITE_URL}/easner-logo.svg`
 
 export function organizationJsonLd() {
   return {
