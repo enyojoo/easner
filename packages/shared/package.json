@@ -35,6 +35,21 @@
       "require": "./src/affiliate-code.ts",
       "types": "./src/affiliate-code.ts"
     },
+    "./classify-channel": {
+      "import": "./src/classify-channel.ts",
+      "require": "./src/classify-channel.ts",
+      "types": "./src/classify-channel.ts"
+    },
+    "./attr-cookie": {
+      "import": "./src/attr-cookie.ts",
+      "require": "./src/attr-cookie.ts",
+      "types": "./src/attr-cookie.ts"
+    },
+    "./utm-convention": {
+      "import": "./src/utm-convention.ts",
+      "require": "./src/utm-convention.ts",
+      "types": "./src/utm-convention.ts"
+    },
     "./affiliate-kit-ui": {
       "import": "./src/components/PartnerKit.tsx",
       "require": "./src/components/PartnerKit.tsx",

@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "test:fees": "node --experimental-strip-types --test lib/marketing/fees.test.ts",
     "test:affiliates": "node --experimental-strip-types --test lib/marketing/affiliate-ref.test.ts lib/marketing/affiliates-page.test.ts",
+    "test:attribution": "node --experimental-strip-types --test lib/marketing/attribution.test.ts lib/marketing/attr-touch.test.ts",
+    "test:go": "node --experimental-strip-types --test lib/go-links.test.ts",
     "check:seo": "python3 scripts/check-seo.py",
     "build:fixtures": "BLOG_FIXTURES=1 next build --webpack",
     "check:seo:fixtures": "npm run build:fixtures && python3 scripts/check-seo.py",

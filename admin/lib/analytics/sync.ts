@@ -4,6 +4,7 @@
  */
 import { GSC_LAG_DAYS, type GscFetcher } from "./gsc.ts"
 import { addDays } from "./paths.ts"
+import { fetchFunnelCohorts, fetchFunnelDay } from "./funnel.ts"
 import { fetchPostHogDay, type HogQLRunner } from "./posthog.ts"
 import type { AnalyticsEnv } from "./env.ts"
 import type { GscRow, PostHogDay } from "./types.ts"
@@ -72,6 +73,8 @@ const KEYS: Record<string, string> = {
   blog_stats_daily: "post_id,date",
   site_search_daily: "date,path,query",
   blog_search_daily: "post_id,date,query",
+  analytics_funnel_daily: "day,model,channel,source,medium,campaign,content,attribution_status",
+  analytics_funnel_cohorts: "signup_week,channel",
 }
 
 export function gscRows(day: string, rows: GscRow[], ids: Map<string, string>) {
@@ -141,13 +144,23 @@ export async function runSync(
   const [phResult, gscResult] = await Promise.all([
     sourceRun("posthog", posthog, reason(env.posthog, "PostHog"), addDays(options.today, -1), async (day) => {
       const data = await fetchPostHogDay(posthog!, day)
-      return writeAll(store, postHogRows(data, ids))
+      const funnel = await fetchFunnelDay(posthog!, day)
+      return writeAll(store, { ...postHogRows(data, ids), analytics_funnel_daily: funnel })
     }),
     sourceRun("gsc", gsc, reason(env.gsc, "Search Console"), addDays(options.today, -GSC_LAG_DAYS), async (day) => {
       const rows = await gsc!(day)
       return writeAll(store, gscRows(day, rows, ids))
     }),
   ])
+
+  if (phResult.state === "ran" && posthog) {
+    try {
+      const cohorts = await fetchFunnelCohorts(posthog, options.today)
+      if (cohorts.length) await store.upsert("analytics_funnel_cohorts", cohorts, KEYS.analytics_funnel_cohorts)
+    } catch {
+      // App events may not exist yet; the Funnel tab stays honest about that.
+    }
+  }
 
   if (phResult.state === "ran" || gscResult.state === "ran") await store.prune(addDays(options.today, -RETENTION_DAYS))
   return { posthog: phResult, gsc: gscResult }

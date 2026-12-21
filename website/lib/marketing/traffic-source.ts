@@ -12,6 +12,9 @@ import {
   type UtmKey,
 } from "@/lib/marketing/attribution"
 import { posthog } from "@/lib/posthog"
+import { ATTR_COOKIE } from "@easner/shared/attr-cookie"
+import { attrCookieHeader, nextAttrCookie, readNamedCookie } from "@/lib/marketing/attr-touch"
+import { readRefFromSearch } from "@/lib/marketing/affiliate-ref"
 
 export { UTM_KEYS, type SessionUtms, type UtmKey }
 
@@ -82,14 +85,17 @@ export function currentAttribution(): SessionAttribution | null {
 export function registerTrafficSource() {
   if (typeof window === "undefined") return
 
+  const previous = readStored()
   const next = attributionFromVisit({
     search: window.location.search,
     referrer: document.referrer,
     href: window.location.href,
     pathname: window.location.pathname,
-    previous: readStored(),
+    previous,
+    hasAffiliateRef: Boolean(readRefFromSearch(window.location.search)),
   })
   writeStored(next)
+  writeAttrCookie(previous, next)
 
   for (const key of [...UTM_KEYS, ...CLICK_ID_KEYS]) {
     posthog.unregister?.(key)
@@ -103,6 +109,26 @@ export function registerTrafficSource() {
     initial_referrer: next.session_referrer,
     initial_referring_domain: next.session_referring_domain,
   })
+}
+
+function writeAttrCookie(previous: SessionAttribution | null, session: SessionAttribution) {
+  if (!canPersistAnalytics()) return
+  const today = new Date().toISOString().slice(0, 10)
+  const result = nextAttrCookie({
+    storedRaw: readNamedCookie(document.cookie, ATTR_COOKIE),
+    persist: true,
+    fromSession: previous === null && !window.location.search,
+    visit: {
+      search: window.location.search,
+      referrer: document.referrer,
+      pathname: window.location.pathname,
+      previous,
+      session,
+      today,
+    },
+  })
+  if (!result.write) return
+  document.cookie = attrCookieHeader(result.write, window.location.hostname, window.location.protocol === "https:")
 }
 
 /** Copy session attribution onto an event. Removes UTM keys this visit did not arrive with. */

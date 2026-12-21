@@ -1,3 +1,5 @@
+import { classifyChannel } from "@easner/shared/classify-channel"
+
 /** Session attribution. The boot script and the client store share this key. */
 export const SESSION_ATTR_KEY = "easner_session_attr"
 
@@ -46,15 +48,8 @@ export interface VisitInput {
   href: string
   pathname: string
   previous: SessionAttribution | null
+  hasAffiliateRef?: boolean
 }
-
-const AI_DOMAINS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "gemini.google.com", "copilot.microsoft.com", "claude.ai"]
-const SEARCH = ["google.", "bing.com", "duckduckgo.com", "ecosia.org", "yahoo.com", "brave.com", "baidu.com", "yandex."]
-const SOCIAL = [
-  "x.com", "twitter.com", "t.co", "linkedin.com", "lnkd.in", "facebook.com", "instagram.com", "whatsapp.com", "wa.me",
-  "reddit.com", "slack.com", "youtube.com", "tiktok.com", "threads.net", "telegram.org", "t.me",
-]
-const SHARE_NETWORKS = ["x", "twitter", "linkedin", "whatsapp", "facebook", "copy", "native"]
 
 function clip(value: string | null): string | undefined {
   const trimmed = value?.trim()
@@ -86,27 +81,9 @@ export function isSameSiteHost(hostname: string): boolean {
   return host === "" || host === "localhost" || host === "easner.com" || host.endsWith(".easner.com")
 }
 
-function matches(domain: string, list: string[]): boolean {
-  return list.some((entry) => (entry.endsWith(".") ? domain.includes(entry) : domain === entry || domain.endsWith(`.${entry}`)))
-}
-
 /** Same channel names the admin rollup uses, so event properties and the dashboard agree. */
-export function acquisitionChannel(referringDomain: string, utmSource?: string, utmMedium?: string): string {
-  const medium = (utmMedium ?? "").toLowerCase()
-  const source = (utmSource ?? "").toLowerCase()
-  const domain = referringDomain.toLowerCase().replace(/^www\./, "")
-
-  if (medium === "email" || source === "dispatch" || source === "newsletter" || source === "mailchimp") return "email"
-  if (["cpc", "ppc", "paid", "paidsocial", "paid_social", "display"].includes(medium)) return "paid"
-  if (medium === "share" || medium === "social" || (source && SHARE_NETWORKS.includes(source) && medium !== "")) return "social"
-  if (AI_DOMAINS.some((entry) => source === entry.split(".")[0]) || matches(domain, AI_DOMAINS)) return "ai"
-  if (domain && domain !== "$direct") {
-    if (matches(domain, SEARCH)) return "search"
-    if (matches(domain, SOCIAL)) return "social"
-    return "referral"
-  }
-  if (source) return "referral"
-  return "direct"
+export function acquisitionChannel(referringDomain: string, utmSource?: string, utmMedium?: string, hasAffiliateRef = false): string {
+  return classifyChannel(referringDomain, utmSource, utmMedium, hasAffiliateRef)
 }
 
 /** Fill source and medium when an ad click id arrived without UTMs, so the rollup can see paid traffic. */
@@ -178,7 +155,12 @@ export function attributionFromVisit(visit: VisitInput): SessionAttribution {
   return {
     ...landing,
     ...carried,
-    acquisition_channel: acquisitionChannel(landing.session_referring_domain, carried.utm_source, carried.utm_medium),
+    acquisition_channel: acquisitionChannel(
+      landing.session_referring_domain,
+      carried.utm_source,
+      carried.utm_medium,
+      Boolean(visit.hasAffiliateRef) || carried.utm_source === "affiliate",
+    ),
   }
 }
 

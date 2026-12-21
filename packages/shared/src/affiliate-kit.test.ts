@@ -23,8 +23,11 @@ test("parseAffiliateCodeInput accepts a bare code or a full link", () => {
 })
 
 test("buildAffiliateUrl always sets ref", () => {
-  assert.equal(buildAffiliateUrl("/", "ada"), "https://www.easner.com/?ref=ada")
-  assert.equal(buildAffiliateUrl("/business", "ada", "spring"), "https://www.easner.com/business?ref=ada&utm_campaign=spring")
+  assert.equal(buildAffiliateUrl("/", "ada"), "https://www.easner.com/?ref=ada&utm_source=affiliate&utm_medium=referral")
+  assert.equal(
+    buildAffiliateUrl("/business", "ada", "spring"),
+    "https://www.easner.com/business?ref=ada&utm_source=affiliate&utm_medium=referral&utm_campaign=spring",
+  )
 })
 
 test("kit text never mentions stablecoin, crypto, USDC, USDT or GENIUS", () => {

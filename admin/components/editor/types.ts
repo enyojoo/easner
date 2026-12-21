@@ -9,6 +9,7 @@ export type FocalPoint = { x: number; y: number }
 export type PostFull = {
   id: string
   slug: string
+  post_code: string | null
   status: PostStatus
   title: string
   excerpt: string | null
@@ -46,6 +47,7 @@ export type SettingsPatch = Partial<
   Pick<
     PostFull,
     | "slug"
+    | "post_code"
     | "cover_path"
     | "cover_alt"
     | "cover_focal_point"

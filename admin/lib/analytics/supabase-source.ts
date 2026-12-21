@@ -2,6 +2,7 @@
 
 /** The live analytics source: rollup tables and aggregate functions in Supabase, read as the signed-in member (RLS decides). */
 import { supabase } from "@/lib/supabase"
+import type { FunnelCohortRow, FunnelDailyRow } from "./funnel"
 import type { AnalyticsSource, AnalyticsStatus, BreakdownValue, DateRange, FeedbackRow, LiveNow, PageRow, SearchQueryRow, TodayPayload, TopPostRow, VitalAgg } from "./source"
 import type { BlogStatsRow, SiteStatsRow } from "./types"
 
@@ -139,6 +140,30 @@ export function createSupabaseSource(): AnalyticsSource {
     async vitals(range) {
       const rows = await rpc<Record<string, unknown>>("analytics_vitals", { p_from: range.from, p_to: range.to })
       return rows.map((r): VitalAgg => ({ path: String(r.path), metric: r.metric as VitalAgg["metric"], p75: n(r.p75), samples: n(r.samples) }))
+    },
+    async funnelDaily(range) {
+      const { data, error } = await supabase
+        .from("analytics_funnel_daily")
+        .select("day, model, channel, source, medium, campaign, content, attribution_status, visitors, signup_clicks, signups, verified, moved_money")
+        .gte("day", range.from)
+        .lte("day", range.to)
+        .limit(20000)
+      if (error) throw new Error(error.message)
+      return (data ?? []).map((r): FunnelDailyRow => ({
+        day: r.day, model: r.model, channel: r.channel, source: r.source, medium: r.medium, campaign: r.campaign, content: r.content,
+        attribution_status: r.attribution_status, visitors: n(r.visitors), signup_clicks: n(r.signup_clicks), signups: n(r.signups), verified: n(r.verified), moved_money: n(r.moved_money),
+      }))
+    },
+    async funnelCohorts() {
+      const { data, error } = await supabase
+        .from("analytics_funnel_cohorts")
+        .select("signup_week, channel, accounts, verified_14d, moved_14d, moved_30d")
+        .order("signup_week", { ascending: false })
+        .limit(200)
+      if (error) throw new Error(error.message)
+      return (data ?? []).map((r): FunnelCohortRow => ({
+        signup_week: r.signup_week, channel: r.channel, accounts: n(r.accounts), verified_14d: n(r.verified_14d), moved_14d: n(r.moved_14d), moved_30d: n(r.moved_30d),
+      }))
     },
   }
 }

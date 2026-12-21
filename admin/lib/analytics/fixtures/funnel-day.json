@@ -1,0 +1,22 @@
+{
+  "funnel_visitors": [
+    ["x", "social", "kit-v3", "en05-1222", "social", 40],
+    ["x", "social", "kit-v3", "en05-0105", "social", 10],
+    ["linkedin", "social", "blog", "b16", "social", 18],
+    [null, null, null, null, "direct", 25]
+  ],
+  "funnel_clicks": [
+    ["x", "social", "kit-v3", "en05-1222", "social", 4],
+    ["x", "social", "kit-v3", "en05-0105", "social", 1],
+    ["linkedin", "social", "blog", "b16", "social", 2]
+  ],
+  "funnel_app_last": [
+    ["social", "x", "social", "kit-v3", "en05-1222", "", 3, 2, 1],
+    ["social", "x", "social", "kit-v3", "en05-0105", "", 1, 0, 0],
+    ["", "", "", "", "", "no_cookie", 2, 1, 0]
+  ],
+  "funnel_app_first": [
+    ["search", "google", "", "", "", "", 4, 2, 1],
+    ["", "", "", "", "", "direct", 2, 1, 0]
+  ]
+}

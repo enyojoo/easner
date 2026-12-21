@@ -12,7 +12,7 @@ import { PageHeader } from "@/components/ui/page-header"
 import { SettingsSection } from "@/components/ui/settings-section"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
-import { affiliateDb } from "@/lib/affiliate"
+import { affiliateAdminPost, affiliateDb } from "@/lib/affiliate"
 import { affiliateKeys, useAffiliateSettings, type SettingsRow } from "@/lib/affiliate-queries"
 import { useAuth } from "@/lib/auth-context"
 import { errorMessage, formatListDate } from "@/lib/queries"
@@ -134,6 +134,14 @@ export default function AffiliateSettingsPage() {
     onError: (error) => toast.error(errorMessage(error, "Couldn’t publish the terms. Try again.")),
   })
 
+  const sendClarification = useMutation({
+    mutationFn: async () => affiliateAdminPost("/api/admin/clarification-email", {}),
+    onSuccess: (result: { sent?: number }) => {
+      toast.success(result.sent ? `Sent the clarification email to ${result.sent} affiliate${result.sent === 1 ? "" : "s"}.` : "Every approved affiliate already has this email.")
+    },
+    onError: (error) => toast.error(errorMessage(error, "Couldn’t send the clarification email.")),
+  })
+
   const addAsset = useMutation({
     mutationFn: async () => {
       const { error } = await affiliateDb().from("assets").insert({ kind: "copy", title: assetTitle.trim(), body: assetBody.trim(), published: true })
@@ -160,6 +168,22 @@ export default function AffiliateSettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Program settings" description="Commission, payouts, terms and the copy affiliates can post." />
+
+      <SettingsSection
+        title="Net revenue clarification"
+        description="Sends the existing net-revenue note to approved affiliates who have not been sent it. Each affiliate is emailed once."
+        action={
+          canManageAffiliateMoney ? (
+            <Button type="button" size="sm" disabled={sendClarification.isPending} onClick={() => sendClarification.mutate()}>
+              Send clarification email
+            </Button>
+          ) : (
+            <span className="text-xs text-muted-foreground">Only Owners send this.</span>
+          )
+        }
+      >
+        <p className="text-sm text-muted-foreground">If SES is not configured, nothing is sent.</p>
+      </SettingsSection>
 
       <SettingsSection
         title="Commission and payouts"

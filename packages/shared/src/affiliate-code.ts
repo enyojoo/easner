@@ -31,6 +31,8 @@ export function buildAffiliateUrl(path: string, code: string, utmCampaign?: stri
   const pathname = path.startsWith("/") ? path : `/${path}`
   const url = new URL(pathname === "/" ? "/" : pathname, AFFILIATE_SITE_ORIGIN)
   url.searchParams.set("ref", normalized)
+  url.searchParams.set("utm_source", "affiliate")
+  url.searchParams.set("utm_medium", "referral")
   if (utmCampaign?.trim()) url.searchParams.set("utm_campaign", utmCampaign.trim())
   return url.toString()
 }

@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/ui/page-header"
 import { CategoriesTab } from "@/components/settings/categories-tab"
 import { MediaTab } from "@/components/settings/media-tab"
 import { RedirectsTab } from "@/components/settings/redirects-tab"
+import { ShortLinksTab } from "@/components/settings/short-links-tab"
 import { settingsTabs, type SettingsTab } from "@/lib/nav-config"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/confirm-dialog"
@@ -260,7 +261,7 @@ const tabFromUrl = (raw: string | null): SettingsTab => (TAB_VALUES.includes(raw
 function SettingsChrome({ tab = "team", onChange }: { tab?: SettingsTab; onChange?: (tab: SettingsTab) => void }) {
   return (
     <>
-      <PageHeader title="Settings" description="Your team, redirects, media and categories." />
+      <PageHeader title="Settings" description="Your team, redirects, short links, media and categories." />
       <div className="overflow-x-auto">
         <FilterTabs<SettingsTab>
           ariaLabel="Settings sections"
@@ -315,6 +316,11 @@ function SettingsPageInner() {
       {visited.has("redirects") ? (
         <TabPane active={tab === "redirects"} label="Redirects">
           <RedirectsTab />
+        </TabPane>
+      ) : null}
+      {visited.has("short-links") ? (
+        <TabPane active={tab === "short-links"} label="Short links">
+          <ShortLinksTab />
         </TabPane>
       ) : null}
       {visited.has("media") ? (

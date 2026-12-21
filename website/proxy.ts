@@ -2,6 +2,8 @@ import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { REGION_COOKIE, regionForCountry, type AnalyticsRegion } from "@/lib/analytics-consent"
 import { getCategoryRedirects, getRedirects } from "@/lib/blog/redirects"
+import { resolveGoDestination } from "@/lib/go-links"
+import { getPublicShortLinks } from "@/lib/go-links-fetch"
 import { resolveAppPathResponse } from "@/lib/short-link-redirect"
 import { visitorCountry } from "@/lib/visitor-country"
 
@@ -77,6 +79,27 @@ async function categoryRedirectFor(slug: string): Promise<string | undefined> {
   return categoryRedirects.map.get(slug)
 }
 
+/** Short links, from `short_links_public`. Same one-minute copy as the blog redirects. */
+let shortLinks: { at: number; rows: Awaited<ReturnType<typeof getPublicShortLinks>> } | null = null
+async function goResponse(request: NextRequest): Promise<NextResponse | null> {
+  const { pathname } = request.nextUrl
+  if (pathname !== "/go" && !pathname.startsWith("/go/")) return null
+  if (!shortLinks || Date.now() - shortLinks.at > 60_000) {
+    try {
+      shortLinks = { at: Date.now(), rows: await getPublicShortLinks() }
+    } catch (error) {
+      console.error("[go] short links lookup failed", error)
+      shortLinks = { at: Date.now() - 50_000, rows: shortLinks?.rows ?? [] }
+    }
+  }
+  const target = resolveGoDestination(pathname, shortLinks.rows)
+  const url = request.nextUrl.clone()
+  const [path, query] = target.split("?")
+  url.pathname = path || "/"
+  url.search = query ? `?${query}` : ""
+  return NextResponse.redirect(url, 302)
+}
+
 async function blogResponse(request: NextRequest): Promise<NextResponse | null> {
   const { pathname, searchParams } = request.nextUrl
 
@@ -139,6 +162,9 @@ export async function proxy(request: NextRequest) {
 
   const appPathResponse = resolveAppPathResponse(request)
   if (appPathResponse) return appPathResponse
+
+  const go = await goResponse(request)
+  if (go) return withAnalyticsRegion(request, go)
 
   if (request.nextUrl.pathname === "/blog" || request.nextUrl.pathname.startsWith("/blog/")) {
     const response = await blogResponse(request)

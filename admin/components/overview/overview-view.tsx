@@ -256,7 +256,7 @@ function Kpis({ scope }: { scope: Scope }) {
     { label: "Views", value: formatCount(t.views), change: changeText(t.views, p.views) },
     { label: "Readers", value: formatCount(t.readers), change: changeText(t.readers, p.readers) },
     { label: "Avg. read depth", value: t.depth === null ? "n/a" : `${Math.round(t.depth)}%`, change: pointsText(t.depth, p.depth) },
-    { label: "Sign-ups from the blog", value: formatCount(t.signups), change: changeText(t.signups, p.signups) },
+    { label: "Sign-up clicks", value: formatCount(t.signups), change: changeText(t.signups, p.signups) },
   ]
   return (
     <section aria-label="Key numbers" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -367,7 +367,7 @@ function TopPosts({ scope, posts }: { scope: Scope; posts: OverviewPost[] }) {
               <TableHead className="w-px whitespace-nowrap text-right">Views</TableHead>
               <TableHead className="w-px whitespace-nowrap text-right">Read depth</TableHead>
               <TableHead className="w-px whitespace-nowrap text-right">CTA clicks</TableHead>
-              <TableHead className="w-px whitespace-nowrap pr-6 text-right">Sign-ups</TableHead>
+              <TableHead className="w-px whitespace-nowrap pr-6 text-right">Sign-up clicks</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

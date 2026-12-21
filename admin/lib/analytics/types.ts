@@ -17,7 +17,7 @@ export type Dimension =
   | "share_click"
   | "share_visit"
 
-export type Channel = "search" | "ai" | "social" | "email" | "paid" | "referral" | "direct"
+export type Channel = "search" | "ai" | "social" | "email" | "paid" | "referral" | "direct" | "outbound" | "affiliate"
 
 export type VitalMetric = "LCP" | "INP" | "CLS" | "FCP"
 

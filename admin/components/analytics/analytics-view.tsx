@@ -18,6 +18,8 @@ import { FilterBar, activeDimension, hasBreakdowns, nextFilterPatch, readFilters
 import { HelpfulSection, LocationSection, SearchSection, SharesSection, SourcesSection, TechSection, VitalsSection } from "@/components/analytics/sections"
 import { BarList, Kpi, Section, SectionTitle, TrafficChart } from "@/components/analytics/parts"
 import { PageSheet } from "@/components/analytics/page-sheet"
+import { FunnelTab } from "@/components/analytics/funnel-tab"
+import { lastUtcWeek } from "@/lib/analytics/funnel"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
   PERIODS, fillDays, formatCount, formatDay, formatDuration, formatPercent, formatRange, parseRange, previousRange, readDepthPercent, sumDaily,
@@ -30,10 +32,11 @@ import { usePosts } from "@/lib/queries"
 import { isoDay } from "@/lib/analytics/paths"
 import { BLOG_PATH, SITE_PATH } from "@/lib/analytics/types"
 
-type Tab = "website" | "blog"
+type Tab = "website" | "blog" | "funnel"
 const TABS = [
   { value: "website" as const, label: "Website" },
   { value: "blog" as const, label: "Blog" },
+  { value: "funnel" as const, label: "Funnel" },
 ]
 
 /** Connect state: what is missing and how to fix it. Never shows a key. */
@@ -487,11 +490,15 @@ function AnalyticsInner() {
   const [today] = useState(() => isoDay(new Date()))
   const status = useAnalyticsStatus()
 
-  const tab: Tab = params.get("tab") === "blog" ? "blog" : "website"
+  const tab: Tab = params.get("tab") === "blog" ? "blog" : params.get("tab") === "funnel" ? "funnel" : "website"
   const isToday = params.get("period") === "today"
   const parsed = useMemo(() => parseRange({ period: params.get("period"), from: params.get("from"), to: params.get("to") }, today), [params, today])
   const period = parsed.period
-  const range = useMemo<DateRange>(() => (isToday ? { from: today, to: today } : parsed.range), [isToday, today, parsed.range])
+  const range = useMemo<DateRange>(() => {
+    if (isToday) return { from: today, to: today }
+    if (tab === "funnel" && !params.get("period") && !params.get("from")) return lastUtcWeek(today)
+    return parsed.range
+  }, [isToday, today, parsed.range, tab, params])
   const [openPage, setOpenPage] = useState<PageRow | null>(null)
   const ctx = useAnalyticsContext()
   const todayQuery = useToday(isToday)
@@ -527,10 +534,10 @@ function AnalyticsInner() {
               variant="pills"
               ariaLabel="Period"
               tabs={[{ value: "today" as const, label: "Today" }, ...PERIODS.map((x) => ({ value: x.value, label: x.label }))]}
-              value={isToday ? "today" : ((period === "custom" ? "" : period) as Period)}
+              value={isToday ? "today" : tab === "funnel" && !params.get("period") && !params.get("from") ? ("" as Period) : ((period === "custom" ? "" : period) as Period)}
               onChange={(value) => push({ period: value === "30d" ? null : value, from: null, to: null })}
             />
-            <RangePicker range={range} active={!isToday && period === "custom"} onApply={(r) => push({ period: null, from: r.from, to: r.to })} />
+            <RangePicker range={range} active={!isToday && (period === "custom" || (tab === "funnel" && !params.get("period") && !params.get("from")))} onApply={(r) => push({ period: null, from: r.from, to: r.to })} />
           </div>
         }
       />
@@ -572,6 +579,8 @@ function AnalyticsInner() {
               <>
                 {tab === "website" ? (
                   <WebsiteTab range={range} filters={isToday ? { country: "", device: "", source: "", page: "" } : filters} compare={compare} onOpenPage={setOpenPage} today={isToday} />
+                ) : tab === "funnel" ? (
+                  <FunnelTab range={range} />
                 ) : (
                   <BlogTab range={range} compare={compare} />
                 )}

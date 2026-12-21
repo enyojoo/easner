@@ -32,6 +32,9 @@ import { deriveFields } from "@/lib/blog/derive"
 import { aeoChecks } from "@/lib/blog/aeo"
 import { CopyField } from "@/components/ui/copy-field"
 import { slugLocked, validateSlug } from "@/lib/blog/slug"
+import { isShortCode } from "@easner/shared/utm-convention"
+import { longUrl, shortUrl } from "@/lib/short-links"
+import { usePostShortLinks } from "@/lib/queries-short-links"
 import { bioToText } from "@/lib/queries-pages"
 import { cn } from "@/lib/utils"
 
@@ -142,6 +145,20 @@ export function PostTab({
   onPostedDate: (day: string) => void
 }) {
   const locked = slugLocked({ publishedAt: post.published_at, role: viewer.role, status: post.status })
+  const codeLocked = Boolean(post.published_at) || !(viewer.role === "owner" || viewer.role === "editor") || readOnly
+  const [codeDraft, setCodeDraft] = useState(post.post_code ?? "")
+  const [syncedCode, setSyncedCode] = useState(post.post_code ?? "")
+  if ((post.post_code ?? "") !== syncedCode) {
+    setSyncedCode(post.post_code ?? "")
+    setCodeDraft(post.post_code ?? "")
+  }
+  const shareLinks = usePostShortLinks(post.id)
+  const codeOk = !codeDraft || isShortCode(codeDraft)
+  const commitCode = () => {
+    const next = codeDraft.trim().toLowerCase()
+    if (!next || next === post.post_code || !isShortCode(next) || codeLocked) return
+    patch({ post_code: next })
+  }
   const [slugDraft, setSlugDraft] = useState(post.slug)
   const [pendingSlug, setPendingSlug] = useState<string | null>(null)
   const [syncedSlug, setSyncedSlug] = useState(post.slug)
@@ -202,6 +219,54 @@ export function PostTab({
           </div>
           {!slugCheck.ok ? <p className="text-xs font-medium text-destructive-text">{slugCheck.reason}</p> : null}
         </div>
+      </Section>
+
+      <Section
+        title="Post code"
+        hint={
+          post.published_at
+            ? "Locked after the first publish, so posted links keep working."
+            : viewer.role === "writer"
+              ? "Editors and owners can change this before the first publish."
+              : "Lowercase letters, digits and hyphens. Locks after the first publish."
+        }
+      >
+        <Input
+          aria-label="Post code"
+          className="font-mono text-xs"
+          value={codeDraft}
+          disabled={codeLocked}
+          aria-invalid={!codeOk}
+          onChange={(event) => setCodeDraft(event.target.value.toLowerCase())}
+          onBlur={commitCode}
+          onKeyDown={(event) => event.key === "Enter" && commitCode()}
+        />
+        {!codeOk ? <p className="text-xs font-medium text-destructive-text">Use lowercase letters, digits and hyphens.</p> : null}
+      </Section>
+
+      <Section
+        title="Share links"
+        hint={post.published_at ? "These links open the live post with that channel’s tags." : "These links start working when the post goes live. Until then they open the blog."}
+      >
+        {shareLinks.isLoading ? <p className="text-sm text-muted-foreground">Loading links…</p> : null}
+        {(shareLinks.data ?? []).map((link) => {
+          const code = link.code
+          const channel = link.channel
+          const path = `/blog/${post.slug}`
+          return (
+            <div key={link.id} className="grid gap-2 rounded-md border border-border p-3">
+              <p className="text-sm font-medium text-foreground">{channel ?? "No channel"}</p>
+              <CopyField label={`${channel ?? "plain"} short link`} value={shortUrl(code, channel)} />
+              <CopyField
+                label={`${channel ?? "plain"} long link`}
+                value={longUrl(path, channel ? { utm_source: link.utm_source ?? undefined, utm_medium: link.utm_medium ?? undefined, utm_campaign: link.utm_campaign ?? undefined, utm_content: link.utm_content ?? undefined } : null)}
+              />
+            </div>
+          )
+        })}
+        {!shareLinks.isLoading && !(shareLinks.data ?? []).length ? (
+          <p className="text-sm text-muted-foreground">Share links appear after the post is saved.</p>
+        ) : null}
       </Section>
 
       <Section title="Category" hint="One category per post. There are no tags.">

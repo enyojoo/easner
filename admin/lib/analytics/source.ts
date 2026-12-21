@@ -1,4 +1,5 @@
 /** What the dashboard reads. The production source is Supabase (supabase-source.ts); the dev harness swaps in sample data. */
+import type { FunnelCohortRow, FunnelDailyRow } from "./funnel.ts"
 import type { BlogStatsRow, BreakdownRow, Dimension, SiteStatsRow, VitalMetric } from "./types.ts"
 
 export interface DateRange {
@@ -101,4 +102,6 @@ export interface AnalyticsSource {
   live(): Promise<LiveNow | null>
   /** Today so far, straight from PostHog. */
   today(): Promise<TodayPayload>
+  funnelDaily(range: DateRange): Promise<FunnelDailyRow[]>
+  funnelCohorts(): Promise<FunnelCohortRow[]>
 }

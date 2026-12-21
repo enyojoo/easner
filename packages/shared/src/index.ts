@@ -55,3 +55,28 @@ export {
   rewriteKitText,
 } from "./affiliate-kit"
 export type { KitPlanRow } from "./affiliate-kit"
+export { AI_DOMAINS, CHANNEL_CASES, classifyChannel, isAiDomain } from "./classify-channel"
+export type { AcquisitionChannel } from "./classify-channel"
+export {
+  ATTR_COOKIE,
+  ATTR_MAX_AGE_SECONDS,
+  applyTouch,
+  cleanTouch,
+  decodeAttrCookie,
+  encodeAttrCookie,
+  fitAttrCookie,
+} from "./attr-cookie"
+export type { AttrCookieValue, AttrTouch } from "./attr-cookie"
+export {
+  CONTENT_CODE,
+  SHORT_CODE,
+  UTM_CAMPAIGNS,
+  UTM_MEDIUMS,
+  UTM_SOURCES,
+  defaultUtmsForChannel,
+  destinationPathError,
+  isShortCode,
+  taggedPath,
+  utmFieldError,
+} from "./utm-convention"
+export type { UtmFields } from "./utm-convention"

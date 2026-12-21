@@ -19,12 +19,13 @@ export const adminNavLinks: NavItem[] = [
   { name: "Settings", href: "/settings", icon: Settings, keywords: ["team", "members", "invite", "roles"] },
 ]
 
-export type SettingsTab = "team" | "redirects" | "media" | "categories"
+export type SettingsTab = "team" | "redirects" | "short-links" | "media" | "categories"
 
 /** The tabs of Settings (`/settings?tab=`). Jump to lists them too. */
 export const settingsTabs: Array<{ value: SettingsTab; label: string; href: string; keywords: string[] }> = [
   { value: "team", label: "Team", href: "/settings", keywords: ["members", "invite", "roles"] },
   { value: "redirects", label: "Redirects", href: "/settings?tab=redirects", keywords: ["301", "slugs"] },
+  { value: "short-links", label: "Short links", href: "/settings?tab=short-links", keywords: ["go", "utm", "campaign"] },
   { value: "media", label: "Media", href: "/settings?tab=media", keywords: ["images", "uploads"] },
   { value: "categories", label: "Categories", href: "/settings?tab=categories", keywords: ["topics"] },
 ]

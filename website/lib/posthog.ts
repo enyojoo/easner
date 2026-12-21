@@ -110,6 +110,7 @@ function clearAnalyticsStorage() {
       name.startsWith("__ph") ||
       name.startsWith("easner_outbound_") ||
       name === "easner_ref" ||
+      name === "easner_attr" ||
       name === "easner_ph_id" ||
       name.startsWith("utm_")
     if (!isAnalytics) continue

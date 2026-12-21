@@ -20,7 +20,7 @@ import type {
 } from "@/components/editor/types"
 
 export const POST_COLUMNS =
-  "id, slug, status, title, excerpt, cover_path, cover_alt, cover_focal_point, og_image_path, content, draft_content, has_unpublished_changes, category_id, product_page, featured, seo_title, seo_description, canonical_url, noindex, focus_keyword, summary, content_modified_at, word_count, reading_minutes, published_at, scheduled_for, created_at, updated_at, created_by, claims_flagged, claims_matches, blog_post_authors(author_id, position)"
+  "id, slug, post_code, status, title, excerpt, cover_path, cover_alt, cover_focal_point, og_image_path, content, draft_content, has_unpublished_changes, category_id, product_page, featured, seo_title, seo_description, canonical_url, noindex, focus_keyword, summary, content_modified_at, word_count, reading_minutes, published_at, scheduled_for, created_at, updated_at, created_by, claims_flagged, claims_matches, blog_post_authors(author_id, position)"
 
 type RawPost = Omit<PostFull, "authorIds" | "claims_matches"> & {
   claims_matches: string[] | null

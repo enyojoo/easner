@@ -1,5 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
+import { CHANNEL_CASES, classifyChannel } from "@easner/shared/classify-channel"
 import { classifySource } from "./classify.ts"
 import { normalizePath, postSlugFromPath, addDays } from "./paths.ts"
 import { isAuthorizedCron } from "./cron-auth.ts"
@@ -16,6 +17,10 @@ test("classifySource", () => {
   assert.equal(classifySource("mail.google.com", "dispatch", "email"), "email")
   assert.equal(classifySource("www.google.com", "google", "cpc"), "paid")
   assert.equal(classifySource("$direct", "partner-x", ""), "referral")
+  for (const row of CHANNEL_CASES) {
+    assert.equal(classifySource(row.domain, row.source, row.medium, row.ref), row.channel)
+    assert.equal(classifyChannel(row.domain, row.source, row.medium, row.ref), classifySource(row.domain, row.source, row.medium, row.ref))
+  }
 })
 
 test("paths", () => {

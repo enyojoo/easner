@@ -13,6 +13,8 @@ const ROLLUP_TABLES: Array<[string, string]> = [
   ["blog_stats_daily", "date"],
   ["blog_search_daily", "date"],
   ["analytics_sync_log", "day"],
+  ["analytics_funnel_daily", "day"],
+  ["analytics_funnel_cohorts", "signup_week"],
 ]
 
 export function createSupabaseStore(url: string, secretKey: string): AnalyticsStore {

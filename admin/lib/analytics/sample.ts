@@ -4,6 +4,7 @@
  * sums them the way the SQL functions do, so the UI runs the same code path as production.
  */
 import { addDays } from "./paths.ts"
+import type { FunnelCohortRow, FunnelDailyRow } from "./funnel.ts"
 import type { AnalyticsSource, BreakdownValue, DateRange, FeedbackRow, PageRow, SearchQueryRow, TopPostRow, VitalAgg } from "./source.ts"
 import { BLOG_PATH, SITE_PATH, type BlogStatsRow, type BreakdownRow, type Dimension, type SiteStatsRow, type VitalMetric } from "./types.ts"
 
@@ -56,6 +57,8 @@ export interface SampleData {
   siteSearch: Array<{ date: string; path: string; query: string; impressions: number; clicks: number; position: number }>
   blogSearch: Array<{ post_id: string; date: string; query: string; impressions: number; clicks: number; position: number }>
   feedback: FeedbackRow[]
+  funnel: FunnelDailyRow[]
+  cohorts: FunnelCohortRow[]
 }
 
 const DAYS = 400
@@ -156,7 +159,41 @@ export function generateSampleData(today: string, seed = 20261117): SampleData {
     feedback.push({ post_id: post.id, helpful: true, reason: null, votes: Math.round(40 * post.weight + 3) })
     reasons.forEach((reason, r) => feedback.push({ post_id: post.id, helpful: false, reason, votes: index === 2 ? 4 + r : r === 0 ? 1 : r === 3 ? 2 : 0 }))
   })
-  return { today, site, breakdowns, blog, vitals, siteSearch, blogSearch, feedback }
+  const funnel: FunnelDailyRow[] = []
+  const contents: Array<[string, string, string, string, string]> = [
+    ["social", "x", "social", "kit-v3", "en05-1222"],
+    ["social", "x", "social", "kit-v3", "en05-0105"],
+    ["social", "linkedin", "social", "blog", "b16"],
+    ["email", "newsletter", "email", "blog", "b16"],
+    ["direct", "", "", "", ""],
+  ]
+  for (let i = 60; i >= 0; i--) {
+    const date = addDays(today, -1 - i)
+    for (const model of ["first", "last"] as const) {
+      for (const [channel, source, medium, campaign, content] of contents) {
+        const visitors = jitter(channel === "direct" ? 40 : 18)
+        funnel.push({
+          day: date, model, channel, source, medium, campaign, content,
+          attribution_status: channel === "direct" ? "direct" : "",
+          visitors, signup_clicks: Math.round(visitors * 0.08), signups: Math.round(visitors * 0.04),
+          verified: Math.round(visitors * 0.025), moved_money: Math.round(visitors * 0.012),
+        })
+      }
+      funnel.push({
+        day: date, model, channel: "", source: "", medium: "", campaign: "", content: "",
+        attribution_status: "no_cookie", visitors: 0, signup_clicks: 0, signups: jitter(3), verified: jitter(1), moved_money: 0,
+      })
+    }
+  }
+  const cohorts: FunnelCohortRow[] = []
+  for (let w = 1; w <= 8; w++) {
+    const signup_week = addDays(today, -7 * w)
+    for (const channel of ["social", "search", "email", "direct"]) {
+      const accounts = jitter(channel === "direct" ? 20 : 12)
+      cohorts.push({ signup_week, channel, accounts, verified_14d: Math.round(accounts * 0.6), moved_14d: Math.round(accounts * 0.3), moved_30d: Math.round(accounts * 0.4) })
+    }
+  }
+  return { today, site, breakdowns, blog, vitals, siteSearch, blogSearch, feedback, funnel, cohorts }
 }
 
 const inRange = (date: string, r: DateRange) => date >= r.from && date <= r.to
@@ -248,6 +285,8 @@ export function createSampleSource(today: string, seed?: number): AnalyticsSourc
         }).filter((p) => p.views > 0).sort((a, b) => b.views - a.views),
       })
     },
+    funnelDaily: (range) => wait(data.funnel.filter((r) => inRange(r.day, range))),
+    funnelCohorts: () => wait(data.cohorts),
     vitals: (range) => {
       const map = new Map<string, { path: string; metric: VitalMetric; w: number; samples: number }>()
       for (const v of data.vitals) {

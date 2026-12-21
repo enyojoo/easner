@@ -65,6 +65,8 @@ export const useFeedback = (postId?: string) => useRollup(["feedback", postId ??
 export const useVitals = (range: DateRange) => useRollup(["vitals", r(range)], (s) => s.vitals(range))
 export const usePageSearch = (range: DateRange, path: string, enabled = true) =>
   useRollup(["page-search", path, r(range)], (s) => s.pageSearch(range, path), enabled && path !== "")
+export const useFunnelDaily = (range: DateRange) => useRollup(["funnel-daily", r(range)], (s) => s.funnelDaily(range))
+export const useFunnelCohorts = () => useRollup(["funnel-cohorts"], (s) => s.funnelCohorts())
 
 /** Today so far, from PostHog (refreshed every 10 minutes on the server; kept in the cache between visits). */
 export function useToday(enabled: boolean) {

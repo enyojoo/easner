@@ -25,6 +25,7 @@ function samplePost(doc: PostFull["draft_content"], over: Partial<PostFull> = {}
   return {
     id: "harness-post",
     slug: "draft-harness",
+    post_code: "b1",
     status: "draft",
     title: "",
     excerpt: null,
