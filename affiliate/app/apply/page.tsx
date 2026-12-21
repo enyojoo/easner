@@ -65,7 +65,7 @@ export default function ApplyPage() {
     <AuthFrame>
       <AuthCard
         title="Apply to the Easner affiliate program"
-        description="Earn 20% of what the businesses you refer pay Easner, for 12 months. We review every application within 48 hours."
+        description="Earn 20% of net revenue from each referred account, for 12 months. We review every application within 48 hours."
         className="max-w-lg"
       >
         <form

@@ -5,13 +5,51 @@ import {
   clawback,
   commissionCents,
   holdAvailableAt,
+  integerCents,
   monthInWindow,
+  netRevenueCents,
   payoutAmount,
   windowEndMonth,
 } from "./commission.ts"
 
-test("Ease Plus worked example: $149.00 net → $29.80 commission", () => {
-  assert.equal(commissionCents(14900, 2000), 2980)
+test("net revenue takes out partner costs and provider costs", () => {
+  assert.equal(
+    netRevenueCents({
+      planFees: 4900,
+      easnerFees: 10000,
+      refunds: 0,
+      chargebacks: 0,
+      partnerCosts: 2500,
+      providerFees: 2400,
+    }),
+    10000,
+  )
+  assert.equal(commissionCents(10000, 2000), 2000)
+})
+
+test("net revenue never goes below zero", () => {
+  assert.equal(
+    netRevenueCents({
+      planFees: 1000,
+      easnerFees: 0,
+      refunds: 400,
+      chargebacks: 0,
+      partnerCosts: 500,
+      providerFees: 200,
+    }),
+    0,
+  )
+})
+
+test("a missing partner-cost figure is not treated as zero", () => {
+  assert.equal(integerCents(undefined), null)
+  assert.equal(integerCents(12.5), null)
+  assert.equal(integerCents(0), 0)
+  assert.equal(integerCents(2500), 2500)
+})
+
+test("$100.00 net revenue → $20.00 commission", () => {
+  assert.equal(commissionCents(10000, 2000), 2000)
 })
 
 test("commission rounds down to the cent", () => {

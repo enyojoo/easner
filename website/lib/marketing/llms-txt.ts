@@ -227,7 +227,7 @@ export function buildLlmsTxt(blogLines: string[] = [], mode: "index" | "full" = 
     `- [Blog](${SITE}/blog): Guides and product updates.`,
     `- [Developer docs](https://docs.easner.com/llms.txt): API, Checkout and Connect documentation, with test keys.`,
     `- [Contact](${SITE}/contact): Sales, partnerships and booking a call.`,
-    `- [Affiliate program](${SITE}/affiliates): Earn 20% of what referred businesses pay Easner, for 12 months.`,
+    `- [Affiliate program](${SITE}/affiliates): Earn 20% of net revenue from each referred account, for 12 months.`,
     "",
     "## Optional",
     "",

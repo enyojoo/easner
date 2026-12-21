@@ -7,6 +7,11 @@ export async function GET(request: Request) {
   if (!isAuthorizedCron(request.headers.get("authorization"), process.env.CRON_SECRET?.trim() || null)) {
     return Response.json({ error: "Not allowed." }, { status: 401 })
   }
-  const run = await draftCommissionRun()
-  return Response.json({ ok: true, run })
+  try {
+    const run = await draftCommissionRun()
+    return Response.json({ ok: true, run })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Couldn’t draft the commission run."
+    return Response.json({ error: message }, { status: 409 })
+  }
 }

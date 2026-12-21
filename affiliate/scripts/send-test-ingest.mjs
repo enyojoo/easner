@@ -23,8 +23,9 @@ const event = {
   easner_fees: 10000,
   refunds: 0,
   chargebacks: 0,
-  provider_fees: 0,
-  net: 14900,
+  provider_fees: 2400,
+  partner_costs: 2500,
+  net: 10000,
 }
 
 const rawBody = JSON.stringify(event)

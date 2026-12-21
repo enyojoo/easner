@@ -107,6 +107,7 @@ export interface SolutionContent {
   body: string
   visualSlot: string
   altText: string
+  visualCaption?: string
   bullets?: string[]
   reverse?: boolean
 }

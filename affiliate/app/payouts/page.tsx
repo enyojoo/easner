@@ -154,7 +154,7 @@ export default function PayoutsPage() {
       <div className="mt-8 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-foreground">Monthly credits</h2>
-          <p className="text-[13px] text-muted-foreground">One credit per approved commission month. Credits are paid out once they’re available.</p>
+          <p className="text-[13px] text-muted-foreground">Each month’s commission is 20% of net revenue. One credit per approved month, paid out once it’s available.</p>
         </div>
         {affiliate ? (
           <p className="flex items-center gap-2 text-[13px] text-muted-foreground">

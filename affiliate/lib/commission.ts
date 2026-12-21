@@ -5,6 +5,42 @@ export const DEFAULT_COMMISSION_MONTHS = 12
 export const DEFAULT_HOLD_DAYS = 60
 export const DEFAULT_MIN_PAYOUT_CENTS = 2000
 
+export const PARTNER_COSTS_UNAVAILABLE =
+  "Partner costs are not available yet. Commission is not paid on the old figure."
+
+export type RevenueParts = {
+  planFees: number
+  easnerFees: number
+  refunds: number
+  chargebacks: number
+  partnerCosts: number
+  providerFees: number
+}
+
+/** Integer USD cents, including zero. Missing or fractional values are not a cost figure. */
+export function integerCents(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) ? value : null
+}
+
+/**
+ * Net revenue for one referred account and month.
+ * Plan fees plus Easner transaction fees, minus refunds, chargebacks, partner costs and provider costs.
+ * Never below zero.
+ */
+export function netRevenueCents(parts: RevenueParts): number {
+  for (const value of Object.values(parts)) {
+    if (!Number.isInteger(value)) throw new Error("revenue parts must be integer cents")
+  }
+  const net =
+    parts.planFees +
+    parts.easnerFees -
+    parts.refunds -
+    parts.chargebacks -
+    parts.partnerCosts -
+    parts.providerFees
+  return Math.max(0, net)
+}
+
 export function commissionCents(netCents: number, rateBps: number): number {
   if (!Number.isInteger(netCents) || !Number.isInteger(rateBps)) {
     throw new Error("netCents and rateBps must be integers")

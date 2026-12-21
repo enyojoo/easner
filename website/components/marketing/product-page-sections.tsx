@@ -98,6 +98,7 @@ export function ProductPageSections({ content, beforeFaq }: ProductPageSectionsP
           bullets={section.bullets}
           visualSlot={section.visualSlot}
           altText={section.altText}
+          visualCaption={section.visualCaption}
           reverse={index % 2 === 1}
           variant="content"
         />

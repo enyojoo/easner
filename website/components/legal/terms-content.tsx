@@ -349,7 +349,7 @@ export function TermsPolicyPage() {
           <li>Introduced a company that wants white-label, API or Ease Gold? We pay a one-time finder&apos;s fee when it signs. Talk to us first.</li>
         </ul>
         <p className="text-web-body leading-relaxed mb-4">
-          Net revenue is plan fees plus Easner transaction fees, minus refunds, chargebacks, and passthrough provider fees. The 12 months start in the month of the first fee. The rate on a referral is the rate in effect when that referral qualifies. One level only. You cannot refer yourself or a business you control.
+          Net revenue is what Easner earns from the referred account after partner costs, provider costs, refunds and chargebacks are taken out. It is never below zero for a month. The 12 months start in the month of the first fee. The rate on a referral is the rate in effect when that referral qualifies. One level only. You cannot refer yourself or a business you control.
         </p>
         <p className="text-web-body leading-relaxed mb-4">You agree that:</p>
         <ul className="list-disc pl-6 space-y-2 text-web-body mb-4">

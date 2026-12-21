@@ -34,7 +34,7 @@ The public page is https://www.easner.com/affiliates. It is in the site menu, si
 
 Admin (`admin.easner.com`) needs `NEXT_PUBLIC_AFFILIATE_ORIGIN=https://affiliate.easner.com` so approve-run and finder-fee calls reach this app. Locally use `http://localhost:3020`.
 
-The SQL in `sql/20261218120000_affiliate.sql` is the committed schema. Apply it on the easner-website Supabase project and expose the `affiliate` schema in the API settings.
+The SQL in `sql/20261218120000_affiliate.sql` is the committed schema. Apply it, then `sql/20261221150000_affiliate_net_revenue.sql`, on the easner-website Supabase project and expose the `affiliate` schema in the API settings. Commission is not drafted, approved or paid until each revenue month includes `partner_costs`.
 
 Do not switch production to a live Connect key, approve a live run, or send a live payout from this PR. Founders do that.
 

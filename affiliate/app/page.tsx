@@ -86,7 +86,7 @@ export default function DashboardPage() {
 
       <h2 className="mt-8 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Earnings</h2>
       <dl className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Earned" value={money(totals?.earned)} hint="All commission so far." />
+        <Stat label="Earned" value={money(totals?.earned)} hint="20% of net revenue so far." />
         <Stat label="On hold" value={money(totals?.hold)} hint="Released after the hold period." />
         <Stat label="Available" value={money(totals?.available)} hint="Goes out in the next monthly payout." />
         <Stat label="Paid" value={money(totals?.paid)} hint="Sent to your Easner account." />

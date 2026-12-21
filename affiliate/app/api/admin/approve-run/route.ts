@@ -10,6 +10,11 @@ export async function POST(request: Request) {
   if (member?.role !== "owner") return Response.json({ error: "Owners only." }, { status: 403 })
   const body = (await request.json()) as { month?: string }
   if (!body.month) return Response.json({ error: "month is required" }, { status: 400 })
-  const run = await approveCommissionRun(body.month, user.id)
-  return Response.json({ ok: true, run })
+  try {
+    const run = await approveCommissionRun(body.month, user.id)
+    return Response.json({ ok: true, run })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Couldn’t approve the run."
+    return Response.json({ error: message }, { status: 409 })
+  }
 }

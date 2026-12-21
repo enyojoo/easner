@@ -1,12 +1,45 @@
 import "server-only"
-import { applyNegativeBalance, clawback, commissionCents, holdAvailableAt, monthInWindow, previousMonth } from "@/lib/commission"
+import {
+  PARTNER_COSTS_UNAVAILABLE,
+  applyNegativeBalance,
+  clawback,
+  commissionCents,
+  holdAvailableAt,
+  monthInWindow,
+  previousMonth,
+} from "@/lib/commission"
 import { batchCredits, connectConfigured, reverseCredit } from "@/lib/connect"
 import { affiliateAdmin } from "@/lib/server/secret"
 import { captureAffiliateEvent } from "@/lib/server/posthog"
 
+export async function partnerCostsReadyForMonth(month: string): Promise<boolean> {
+  const db = affiliateAdmin()
+  if (!db) throw new Error("Supabase is not configured")
+  const { data, error } = await db.from("revenue_months").select("id").eq("month", month).eq("partner_costs_known", false).limit(1)
+  if (error) throw error
+  return (data ?? []).length === 0
+}
+
+export async function assertPartnerCostsReady(month: string) {
+  if (!(await partnerCostsReadyForMonth(month))) {
+    throw new Error(PARTNER_COSTS_UNAVAILABLE)
+  }
+}
+
+/** True when any stored revenue month is missing partner costs, so a payout would rest on the old figure. */
+export async function partnerCostsReadyForPayments(): Promise<boolean> {
+  const db = affiliateAdmin()
+  if (!db) throw new Error("Supabase is not configured")
+  const { data, error } = await db.from("revenue_months").select("id").eq("partner_costs_known", false).limit(1)
+  if (error) throw error
+  return (data ?? []).length === 0
+}
+
 export async function draftCommissionRun(month = previousMonth()) {
   const db = affiliateAdmin()
   if (!db) throw new Error("Supabase is not configured")
+
+  await assertPartnerCostsReady(month)
 
   const { data: existing } = await db.from("commission_runs").select("id, status").eq("month", month).maybeSingle()
   if (existing?.status === "approved") return existing
@@ -24,7 +57,13 @@ export async function draftCommissionRun(month = previousMonth()) {
   for (const referral of referrals ?? []) {
     if (!referral.first_fee_month || !referral.window_end || !referral.rate_bps) continue
     if (!monthInWindow(month, referral.first_fee_month, referral.window_end)) continue
-    const { data: revenue } = await db.from("revenue_months").select("net_cents").eq("referral_id", referral.id).eq("month", month).maybeSingle()
+    const { data: revenue } = await db
+      .from("revenue_months")
+      .select("net_cents, partner_costs_known")
+      .eq("referral_id", referral.id)
+      .eq("month", month)
+      .maybeSingle()
+    if (revenue && revenue.partner_costs_known === false) throw new Error(PARTNER_COSTS_UNAVAILABLE)
     const net = revenue?.net_cents ?? 0
     const amount = commissionCents(net, referral.rate_bps)
     await db.from("commission_lines").insert({
@@ -46,6 +85,8 @@ export async function approveCommissionRun(month: string, actorId: string) {
   const { data: run } = await db.from("commission_runs").select("*").eq("month", month).maybeSingle()
   if (!run) throw new Error("No draft run for that month")
   if (run.status === "approved") return run
+
+  await assertPartnerCostsReady(month)
 
   if (connectConfigured()) await sendRunCredits(run.id, month)
 
@@ -148,7 +189,13 @@ export async function clawbackRestatedMonth(referralId: string, month: string) {
 
   const { data: referral } = await db.from("referrals").select("id, affiliate_id, rate_bps").eq("id", referralId).maybeSingle()
   if (!referral?.rate_bps) return
-  const { data: revenue } = await db.from("revenue_months").select("net_cents").eq("referral_id", referralId).eq("month", month).maybeSingle()
+  const { data: revenue } = await db
+    .from("revenue_months")
+    .select("net_cents, partner_costs_known")
+    .eq("referral_id", referralId)
+    .eq("month", month)
+    .maybeSingle()
+  if (revenue && revenue.partner_costs_known === false) return
   const { data: line } = await db
     .from("commission_lines")
     .select("id, amount_cents")

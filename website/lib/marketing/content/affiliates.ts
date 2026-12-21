@@ -1,9 +1,11 @@
 import type { FaqItem, ProductPageContent } from "../types"
 
+const commissionLine =
+  "Earn 20% of net revenue from each referred account, for 12 months. Paid monthly in US dollars, straight into your own Easner account."
+
 export const affiliatesMetadata = {
   title: "Easner Affiliate Program",
-  description:
-    "Earn 20% of what the businesses you refer pay Easner, for 12 months. Paid monthly in US dollars, straight into your own Easner account.",
+  description: commissionLine,
 }
 
 export const affiliatesProgramTerms = "Program terms apply, and Easner can change or end the program with notice."
@@ -11,6 +13,11 @@ export const affiliatesProgramTerms = "Program terms apply, and Easner can chang
 export const AFFILIATE_APPLY_URL = "https://affiliate.easner.com/apply"
 
 const affiliatesFaq: FaqItem[] = [
+  {
+    question: "What is net revenue?",
+    answer:
+      "It's what Easner earns from the account after the costs of our banking partners and payment providers, refunds and chargebacks are taken out. You earn 20% of it for 12 months.",
+  },
   {
     question: "Can I join if I live outside the US?",
     answer: "Yes, wherever you can open an Easner account. You'll need one to join, because that's where we pay you.",
@@ -24,6 +31,10 @@ const affiliatesFaq: FaqItem[] = [
     answer: "You sign a W-9 or W-8BEN once in the Easner app before your first payment.",
   },
   {
+    question: "When do I get paid?",
+    answer: "Paid monthly, 60 days after the month closes, from $20. Earnings arrive in your Easner account through Easner Connect.",
+  },
+  {
     question: "How is this different from becoming a white-label partner?",
     answer:
       "Affiliates share a link and Easner serves the customer. White-label partners run Easner under their own brand. See the White-label page.",
@@ -33,7 +44,7 @@ const affiliatesFaq: FaqItem[] = [
 
 export const affiliatesContent: ProductPageContent = {
   metadata: affiliatesMetadata,
-  lastReviewed: "2026-12-18",
+  lastReviewed: "2026-12-21",
   keyFacts: [
     { label: "Commission", value: "20% of net revenue from each referred account for 12 months" },
     { label: "Tracking", value: "90-day tracking window from the last click on your link" },
@@ -48,8 +59,7 @@ export const affiliatesContent: ProductPageContent = {
   ],
   hero: {
     h1: "Easner Affiliate Program",
-    subhead:
-      "Earn 20% of what the businesses you refer pay Easner, for 12 months. Paid monthly in US dollars, straight into your own Easner account.",
+    subhead: commissionLine,
     visualSlot: "mkt-hero-business-01",
     altText: "Easner Business total balance with recent activity: an invoice paid, a local transfer and a payroll run",
     visualCaption: "The businesses you refer run on Easner Business.",
@@ -73,7 +83,7 @@ export const affiliatesContent: ProductPageContent = {
     {
       title: "Earn.",
       description:
-        "When someone you referred opens an Easner account and pays their first fee, you earn 20% of what they pay Easner for the next 12 months.",
+        "When someone you referred opens an Easner account and pays their first fee, you earn 20% of the net revenue Easner makes from that account for 12 months.",
     },
     {
       title: "Get paid.",
@@ -92,7 +102,8 @@ export const affiliatesContent: ProductPageContent = {
         "Don't give financial advice or fill in anyone's sign-up for them.",
       ],
       visualSlot: "mkt-ui-connect-app",
-      altText: "The Earnings screen in the Easner app: paid this year, who pays you, and recent payments",
+      altText: "Example of the Earnings screen in the Easner app: paid this year, who pays you, and recent payments",
+      visualCaption: "Example. Not a real account or payment.",
     },
   ],
   segmentsHeadline: "Who it's for",
@@ -118,19 +129,17 @@ export const affiliatesContent: ProductPageContent = {
       description: "Who know a business that should be on Easner",
     },
   ],
-  tierNote:
-    "Example: a business on Ease Plus that sends $20,000 a month pays Easner about $149 a month. You'd earn about $29.80 a month, or about $358 over 12 months.",
+  tierNote: "If Easner makes $100 in net revenue from an account you referred in a month, you earn $20.",
   definition: {
     term: "Easner Affiliate Program",
     question: "What is the Easner Affiliate Program?",
-    answer:
-      "Earn 20% of what the businesses you refer pay Easner, for 12 months. Paid monthly in US dollars, straight into your own Easner account.",
+    answer: commissionLine,
   },
   faq: affiliatesFaq,
   complianceNote: affiliatesProgramTerms,
   ctaBand: {
     headline: "Easner Affiliate Program",
-    subhead: "Earn 20% of what the businesses you refer pay Easner, for 12 months.",
+    subhead: "Earn 20% of net revenue from each referred account, for 12 months.",
     ctas: [{ label: "Apply now", href: AFFILIATE_APPLY_URL, analyticsLocation: "affiliates_footer" }],
   },
 }

@@ -19,7 +19,7 @@ export const KIT_DISCLOSURE =
   'Every post with your link needs "#ad" or "I earn a commission if you sign up" next to it.'
 
 export const KIT_INTRO =
-  "Copy, links and posts you can use in a review, a newsletter or a client email today."
+  "Copy, links and posts you can use in a review, a newsletter or a client email today. You earn 20% of net revenue from each referred account for 12 months."
 
 export const KIT_LINK_HINT =
   "Paste your own link or code, and every piece below updates to use it. Approved affiliates find their link in the affiliate portal."

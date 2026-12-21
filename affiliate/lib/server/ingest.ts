@@ -1,6 +1,6 @@
 import "server-only"
 import { isAffiliateCode, normalizeAffiliateCode } from "@easner/shared"
-import { commissionCents, monthFromIso, windowEndMonth } from "@/lib/commission"
+import { commissionCents, integerCents, monthFromIso, netRevenueCents, windowEndMonth } from "@/lib/commission"
 import { affiliateAdmin } from "@/lib/server/secret"
 import { captureAffiliateEvent } from "@/lib/server/posthog"
 import { clawbackRestatedMonth } from "@/lib/server/commission-run"
@@ -20,6 +20,7 @@ type IngestEvent = {
   refunds?: number
   chargebacks?: number
   provider_fees?: number
+  partner_costs?: number
   net?: number
   closed_at?: string
   reason?: string
@@ -109,26 +110,43 @@ async function onRevenue(event: IngestEvent) {
   const { data: referral } = await db.from("referrals").select("*").eq("account_id", event.account_id).maybeSingle()
   if (!referral || referral.status === "dropped" || referral.status === "fraud" || referral.status === "closed") return
 
-  const net =
-    event.net ??
-    (event.plan_fees ?? 0) + (event.easner_fees ?? 0) - (event.refunds ?? 0) - (event.chargebacks ?? 0) - (event.provider_fees ?? 0)
+  const planFees = integerCents(event.plan_fees) ?? 0
+  const easnerFees = integerCents(event.easner_fees) ?? 0
+  const refunds = integerCents(event.refunds) ?? 0
+  const chargebacks = integerCents(event.chargebacks) ?? 0
+  const providerFees = integerCents(event.provider_fees) ?? 0
+  const partnerCosts = integerCents(event.partner_costs)
+  const partnerCostsKnown = partnerCosts !== null && partnerCosts >= 0
+  // Compute from the parts. A single `net` from banking is ignored, and a missing partner-cost figure is not treated as zero.
+  const net = partnerCostsKnown
+    ? netRevenueCents({
+        planFees,
+        easnerFees,
+        refunds,
+        chargebacks,
+        partnerCosts,
+        providerFees,
+      })
+    : 0
 
   await db.from("revenue_months").upsert(
     {
       referral_id: referral.id,
       month: event.month,
-      plan_fees_cents: event.plan_fees ?? 0,
-      easner_fees_cents: event.easner_fees ?? 0,
-      refunds_cents: event.refunds ?? 0,
-      chargebacks_cents: event.chargebacks ?? 0,
-      provider_fees_cents: event.provider_fees ?? 0,
+      plan_fees_cents: planFees,
+      easner_fees_cents: easnerFees,
+      refunds_cents: refunds,
+      chargebacks_cents: chargebacks,
+      provider_fees_cents: providerFees,
+      partner_costs_cents: partnerCosts,
+      partner_costs_known: partnerCostsKnown,
       net_cents: net,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "referral_id,month" },
   )
 
-  if (!referral.first_fee_month && net > 0) {
+  if (!referral.first_fee_month && planFees + easnerFees > 0) {
     await db.from("referrals").update({ first_fee_month: event.month, updated_at: new Date().toISOString() }).eq("id", referral.id)
   }
   await maybeQualify(referral.id)

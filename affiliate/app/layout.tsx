@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
 
 const description =
-  "Earn 20% of what the businesses you refer pay Easner, for 12 months. Paid monthly in US dollars, straight into your own Easner account."
+  "Earn 20% of net revenue from each referred account, for 12 months. Paid monthly in US dollars, straight into your own Easner account."
 
 export const metadata: Metadata = {
   title: { default: "Easner Affiliates", template: "%s – Easner Affiliates" },

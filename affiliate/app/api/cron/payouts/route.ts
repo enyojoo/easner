@@ -1,6 +1,8 @@
 import { isAuthorizedCron } from "@/lib/cron-auth"
 import { createPayout, getPayeeBalance } from "@/lib/connect"
 import { payoutAmount } from "@/lib/commission"
+import { PARTNER_COSTS_UNAVAILABLE } from "@/lib/commission"
+import { partnerCostsReadyForPayments } from "@/lib/server/commission-run"
 import { affiliateAdmin } from "@/lib/server/secret"
 
 export const dynamic = "force-dynamic"
@@ -11,6 +13,9 @@ export async function GET(request: Request) {
   }
   const db = affiliateAdmin()
   if (!db) return Response.json({ error: "unavailable" }, { status: 503 })
+  if (!(await partnerCostsReadyForPayments())) {
+    return Response.json({ error: PARTNER_COSTS_UNAVAILABLE }, { status: 409 })
+  }
   const { data: settings } = await db.from("settings").select("min_payout_cents").eq("id", 1).maybeSingle()
   const minimum = settings?.min_payout_cents ?? 2000
   const month = new Date().toISOString().slice(0, 7)

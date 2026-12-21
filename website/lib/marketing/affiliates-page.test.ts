@@ -19,3 +19,15 @@ test("affiliates page uses the product page shell and is public", () => {
   assert.match(sitemap, /\/affiliates/)
   assert.doesNotMatch(sitemap, /affiliatesPageEnabled/)
 })
+
+test("affiliates copy pays 20% of net revenue, not what the customer pays", () => {
+  const copy = readFileSync(join(root, "lib/marketing/content/affiliates.ts"), "utf8")
+  const terms = readFileSync(join(root, "components/legal/terms-content.tsx"), "utf8")
+  assert.match(copy, /20% of the net revenue Easner makes from that account/)
+  assert.match(copy, /If Easner makes \$100 in net revenue/)
+  assert.match(copy, /What is net revenue\?/)
+  assert.doesNotMatch(copy, /what they pay Easner/)
+  assert.doesNotMatch(copy, /\$149/)
+  assert.doesNotMatch(copy, /\$29\.80/)
+  assert.match(terms, /partner costs, provider costs, refunds and chargebacks/)
+})

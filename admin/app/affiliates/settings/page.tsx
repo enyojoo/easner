@@ -192,7 +192,7 @@ export default function AffiliateSettingsPage() {
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Commission rate" hint="Percent of what a referral pays Easner." error={errors.rate_bps}>
+            <Field label="Commission rate" hint="Percent of net revenue from a referred account." error={errors.rate_bps}>
               <Input {...field("rate")} />
             </Field>
             <Field label="Paid for" hint="Months of commission from a referral’s first fee." error={errors.commission_months}>
