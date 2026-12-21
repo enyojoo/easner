@@ -135,7 +135,7 @@ export function SolutionsByAudience() {
             Built for how you move money
           </Headline>
           <p className={cn("mx-auto mt-3 max-w-3xl text-web-body sm:mt-4", MARKETING_BODY_TEXT)}>
-            Run your business, pay the people on your app, manage your own money, or build on Easner. Choose the account or integration that fits.
+            Run your business, take payments on your website, pay the people on your app, manage your own money, or build on Easner. Choose the account or integration that fits.
           </p>
         </div>
       </div>

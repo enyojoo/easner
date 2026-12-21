@@ -16,6 +16,7 @@ import {
   Users2,
 } from "lucide-react"
 import Image, { type StaticImageData } from "next/image"
+import checkoutPhoto from "@/assets/Checkout.jpg"
 import connectPhoto from "@/assets/Connect.jpg"
 import developerPhoto from "@/assets/Developer.jpg"
 import freelancerPhoto from "@/assets/Freelancer.jpg"
@@ -36,6 +37,7 @@ interface VisualSlotProps {
 
 /** People photos for the homepage audience tabs: they keep a human feel beside the product screens elsewhere. */
 const PERSONA_PHOTOS: Record<string, { src: StaticImageData; position: string }> = {
+  "mkt-persona-checkout": { src: checkoutPhoto, position: "50% 38%" },
   "mkt-persona-connect": { src: connectPhoto, position: "50% 40%" },
   "mkt-persona-diaspora": { src: freelancerPhoto, position: "50% 38%" },
   "mkt-persona-sme": { src: smePhoto, position: "70% 50%" },

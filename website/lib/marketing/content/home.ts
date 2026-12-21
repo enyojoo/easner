@@ -101,6 +101,15 @@ export const solutionsPersonas = [
     ctas: [{ label: "Explore Business Banking", href: "/business", analyticsLocation: "homepage_persona_sme" }] satisfies Cta[],
   },
   {
+    id: "checkout",
+    label: "Checkout",
+    headline: "Accept payments on your website.",
+    body: "Take card, Apple Pay, Google Pay and bank payments on your site, one-time or by subscription. Your business is the merchant of record, and every payment lands in Easner Business.",
+    visualSlot: "mkt-persona-checkout",
+    altText: "A person paying online with a card and phone at a desk beside a computer",
+    ctas: [{ label: "Explore Checkout", href: "/checkout", analyticsLocation: "homepage_persona_checkout" }] satisfies Cta[],
+  },
+  {
     id: "connect",
     label: "Easner Connect",
     headline: "Pay the people who earn on your app.",
