@@ -54,8 +54,10 @@ export const businessContent: ProductPageContent = {
     { label: "Who can open", value: "Companies from 177 countries, subject to verification" },
     { label: "Collect", value: "Invoices, Payment Links, Checkout, Terminal, and QR Pay" },
     { label: "Pay suppliers", value: "Bank accounts and mobile money in 80+ countries" },
-    { label: "Pricing", value: "See plans and fees", href: "/pricing" },
-    { label: "Cost", value: "No exchange-rate markup. The fees on our pricing page are the whole cost.", href: "/pricing" },
+    {
+      label: "Pricing",
+      value: "See [plans and fees](/pricing). No exchange-rate markup. The fees on our pricing page are the whole cost.",
+    },
   ],
   lastReviewed: "2026-12-14",
   integrationStepsHeadline: "How it works",
