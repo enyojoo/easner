@@ -47,7 +47,7 @@ if (!send) process.exit(0)
 
 const accessKeyId = process.env.AWS_ACCESS_KEY_ID?.trim()
 const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY?.trim()
-const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim()
+const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim() || "hello@easner.com"
 if (!accessKeyId || !secretAccessKey || !from) {
   console.error("SES is not configured.")
   process.exit(1)

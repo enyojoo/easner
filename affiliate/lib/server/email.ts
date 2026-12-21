@@ -18,13 +18,13 @@ function sesClient(): SESv2Client | null {
 export function affiliateEmailConfigured() {
   const accessKeyId = process.env.AWS_ACCESS_KEY_ID?.trim()
   const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY?.trim()
-  const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim()
+  const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim() || "hello@easner.com"
   return Boolean(accessKeyId && secretAccessKey && from)
 }
 
 export async function sendAffiliateEmail(to: string, subject: string, text: string) {
   const ses = sesClient()
-  const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim()
+  const from = process.env.AFFILIATE_EMAIL_FROM?.trim() || process.env.ADMIN_EMAIL_FROM?.trim() || "hello@easner.com"
   if (!ses || !from) return { ok: false as const, reason: "unconfigured" }
   const configurationSet = process.env.SES_CONFIGURATION_SET?.trim()
   await ses.send(

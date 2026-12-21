@@ -86,7 +86,7 @@ export async function sendInviteEmail(input: InviteEmail): Promise<SendResult> {
     return { ok: false, reason: "not-configured", message: "Email isn’t set up: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY are missing." }
   }
   const { html, text } = renderInvite(input)
-  const from = process.env.ADMIN_EMAIL_FROM?.trim() || "noreply@easner.com"
+  const from = process.env.ADMIN_EMAIL_FROM?.trim() || "hello@easner.com"
   const fromName = process.env.ADMIN_EMAIL_FROM_NAME?.trim() || "Easner Website Admin"
   const configurationSet = process.env.SES_CONFIGURATION_SET?.trim()
   try {

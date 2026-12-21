@@ -318,13 +318,17 @@ $$;
 alter table public.short_link_channels enable row level security;
 alter table public.short_links enable row level security;
 
+drop policy if exists "Members read short link channels" on public.short_link_channels;
 create policy "Members read short link channels" on public.short_link_channels
   for select to authenticated using (public.is_admin_member());
+drop policy if exists "Owners change short link channels" on public.short_link_channels;
 create policy "Owners change short link channels" on public.short_link_channels
   for all to authenticated using (public.is_admin_owner()) with check (public.is_admin_owner());
 
+drop policy if exists "Members read short links" on public.short_links;
 create policy "Members read short links" on public.short_links
   for select to authenticated using (public.is_admin_member());
+drop policy if exists "Editors write short links" on public.short_links;
 create policy "Editors write short links" on public.short_links
   for all to authenticated using (public.is_blog_editor()) with check (public.is_blog_editor());
 
@@ -365,8 +369,10 @@ create table if not exists public.analytics_funnel_cohorts (
 alter table public.analytics_funnel_daily enable row level security;
 alter table public.analytics_funnel_cohorts enable row level security;
 
+drop policy if exists "Members read funnel daily" on public.analytics_funnel_daily;
 create policy "Members read funnel daily" on public.analytics_funnel_daily
   for select to authenticated using (public.is_admin_member());
+drop policy if exists "Members read funnel cohorts" on public.analytics_funnel_cohorts;
 create policy "Members read funnel cohorts" on public.analytics_funnel_cohorts
   for select to authenticated using (public.is_admin_member());
 
