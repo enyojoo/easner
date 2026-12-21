@@ -1,5 +1,6 @@
 import { TERMS_CLARIFICATION_EMAIL, TERMS_CLARIFICATION_SUBJECT } from "@/lib/terms"
-import { sendAffiliateEmail } from "@/lib/server/email"
+import { deliverClarificationEmails } from "@/lib/clarification-email"
+import { affiliateEmailConfigured, sendAffiliateEmail } from "@/lib/server/email"
 import { affiliateAdmin, secretClient, userFromRequest } from "@/lib/server/secret"
 
 export async function POST(request: Request) {
@@ -18,20 +19,22 @@ export async function POST(request: Request) {
     .is("clarification_email_sent_at", null)
   if (error) return Response.json({ error: error.message }, { status: 500 })
 
-  let sent = 0
-  for (const affiliate of affiliates ?? []) {
-    if (!affiliate.email) continue
-    const result = await sendAffiliateEmail(affiliate.email, TERMS_CLARIFICATION_SUBJECT, TERMS_CLARIFICATION_EMAIL)
-    if (!result.ok) return Response.json({ error: "SES is not configured. Nothing was sent.", sent: 0 }, { status: 503 })
-    const { error: stampError } = await db
-      .from("affiliates")
-      .update({ clarification_email_sent_at: new Date().toISOString() })
-      .eq("id", affiliate.id)
-      .is("clarification_email_sent_at", null)
-    if (stampError) return Response.json({ error: stampError.message, sent }, { status: 500 })
-    sent += 1
-  }
+  const result = await deliverClarificationEmails({
+    configured: affiliateEmailConfigured(),
+    affiliates: affiliates ?? [],
+    send: (to) => sendAffiliateEmail(to, TERMS_CLARIFICATION_SUBJECT, TERMS_CLARIFICATION_EMAIL),
+    stamp: async (id) => {
+      const { error: stampError } = await db
+        .from("affiliates")
+        .update({ clarification_email_sent_at: new Date().toISOString() })
+        .eq("id", id)
+        .is("clarification_email_sent_at", null)
+      if (stampError) throw new Error(stampError.message)
+    },
+  })
 
-  await db.from("audit_log").insert({ actor: user.id, action: "clarification_email", detail: { sent } })
-  return Response.json({ ok: true, sent })
+  if (!result.ok) return Response.json({ error: result.error, sent: result.sent }, { status: result.status })
+
+  await db.from("audit_log").insert({ actor: user.id, action: "clarification_email", detail: { sent: result.sent } })
+  return Response.json({ ok: true, sent: result.sent })
 }

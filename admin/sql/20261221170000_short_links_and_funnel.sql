@@ -166,7 +166,8 @@ set search_path = public
 as $$
 begin
   if new.post_code is distinct from old.post_code then
-    if old.published_at is not null then
+    -- A published post may receive its first code (migration backfill). After that the code is locked.
+    if old.published_at is not null and old.post_code is not null then
       raise exception 'The post code locks after the first publish.';
     end if;
     -- Migration backfill and the service role have no signed-in editor.
