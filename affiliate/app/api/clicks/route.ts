@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { isAffiliateCode, normalizeAffiliateCode } from "@easner/shared"
 import { affiliateAdmin } from "@/lib/server/secret"
+import { visitorIp } from "@/lib/visitor-ip"
 
 const ALLOWED = new Set([
   "https://www.easner.com",
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
   const { data: affiliate } = await db.from("affiliates").select("id, status").eq("code", code).eq("status", "approved").maybeSingle()
   if (!affiliate) return Response.json({ error: "inactive" }, { status: 404, headers })
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "0.0.0.0"
+  const ip = visitorIp(request.headers) || "0.0.0.0"
   const ua = request.headers.get("user-agent") || ""
   const salt = process.env.CLICK_HASH_SALT?.trim() || "dev-click-salt"
   const ipUaHash = createHash("sha256").update(`${salt}:${ip}:${ua}`).digest("hex")

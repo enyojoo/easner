@@ -6,7 +6,7 @@ import { registerTrafficSource, stampEventProperties, clearSessionAttribution } 
 
 const PERSISTENT = "localStorage+cookie" as const
 
-/** Same-origin proxy. `next.config.mjs` forwards this to `NEXT_PUBLIC_POSTHOG_HOST`. */
+/** Same-origin proxy. `/ingest` stamps the visitor IP, then forwards to PostHog. */
 const BROWSER_API_HOST = "/ingest"
 
 function posthogUiHost(ingestHost: string): string {

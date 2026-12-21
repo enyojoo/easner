@@ -1,7 +1,7 @@
 /**
  * Analytics consent for EU/UK visitors.
  *
- * `proxy.ts` sets `easner_region` from Vercel's geo header. In the `consent` region PostHog starts in
+ * `proxy.ts` sets `easner_region` from the visitor country. In the `consent` region PostHog starts in
  * memory-only mode (no cookies, localStorage or sessionStorage) so anonymous page views still count,
  * and only switches to persistent tracking once the visitor accepts. Everywhere else tracking is full.
  *

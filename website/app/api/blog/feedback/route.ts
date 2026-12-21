@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { NextResponse, type NextRequest } from "next/server"
 import { blogSource } from "@/lib/blog/config"
 import { rest } from "@/lib/blog/supabase"
+import { visitorIp } from "@/lib/visitor-ip"
 
 /**
  * POST /api/blog/feedback: "Was this helpful?" (WebPostFeedback). Writes `blog_feedback` with the service role.
@@ -55,7 +56,7 @@ export async function POST(request: NextRequest) {
   }
   const why = helpful ? null : ((reason as string | undefined) ?? null)
 
-  const ip = (request.headers.get("x-forwarded-for")?.split(",")[0] ?? request.headers.get("x-real-ip") ?? "unknown").trim()
+  const ip = visitorIp(request.headers) ?? "unknown"
   const day = new Date().toISOString().slice(0, 10)
   const salt = sha(`${process.env.BLOG_FEEDBACK_SECRET ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "dev"}|${day}`)
   if (limited(sha(`${salt}|${ip}`))) return NextResponse.json({ error: "Too many requests" }, { status: 429 })

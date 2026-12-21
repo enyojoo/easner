@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server"
 import { NextResponse } from "next/server"
 import { captureDownloadRedirect } from "@/lib/download-analytics"
+import { visitorIp } from "@/lib/visitor-ip"
 import {
   appendSearchParams,
   detectPlatform,
@@ -41,6 +42,7 @@ export function resolveAppPathResponse(request: NextRequest): NextResponse | nul
         src,
         entry_host: host,
         entry_path: pathname,
+        ip: visitorIp(request.headers),
       })
       return NextResponse.redirect(target, 302)
     }

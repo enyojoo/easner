@@ -3,10 +3,13 @@ import type { NextRequest } from "next/server"
 import { REGION_COOKIE, regionForCountry, type AnalyticsRegion } from "@/lib/analytics-consent"
 import { getCategoryRedirects, getRedirects } from "@/lib/blog/redirects"
 import { resolveAppPathResponse } from "@/lib/short-link-redirect"
+import { visitorCountry } from "@/lib/visitor-country"
 
 /**
- * Analytics region from Vercel's geo header. Locally there is no header, so dev defaults to "open";
+ * Analytics region from the visitor country. Locally there is no header, so dev defaults to "open";
  * pass `?geo=DE` (or any ISO country) in development to emulate a visitor from that country.
+ * Behind the Google load balancer, Vercel's country header is the proxy, so `visitorCountry`
+ * reads the stamped visitor country instead.
  */
 function resolveAnalyticsRegion(request: NextRequest): AnalyticsRegion {
   if (process.env.NODE_ENV !== "production") {
@@ -16,7 +19,7 @@ function resolveAnalyticsRegion(request: NextRequest): AnalyticsRegion {
     if (existing === "consent" || existing === "open") return existing
     return "open"
   }
-  return regionForCountry(request.headers.get("x-vercel-ip-country"))
+  return regionForCountry(visitorCountry(request.headers))
 }
 
 function withAnalyticsRegion(request: NextRequest, response: NextResponse): NextResponse {
