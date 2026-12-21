@@ -12,7 +12,7 @@ create policy revenue_read on affiliate.revenue_months for select to authenticat
 insert into affiliate.terms_versions (version, body)
 select
   2,
-  $terms$Easner Affiliate Program terms (version 2)
+  $terms$Easner Affiliate Program terms
 
 The terms, in plain words
 - 20% of net revenue from each referred account for 12 months

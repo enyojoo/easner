@@ -1,5 +1,5 @@
-/** Version 2 terms, matching affiliate.terms_versions. Used when the database is not reachable. */
-export const TERMS_V2 = `Easner Affiliate Program terms (version 2)
+/** Current affiliate terms, matching affiliate.terms_versions. Used when the database is not reachable. */
+export const TERMS_V2 = `Easner Affiliate Program terms
 
 The terms, in plain words
 - 20% of net revenue from each referred account for 12 months
