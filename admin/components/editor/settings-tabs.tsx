@@ -33,8 +33,7 @@ import { aeoChecks } from "@/lib/blog/aeo"
 import { CopyField } from "@/components/ui/copy-field"
 import { slugLocked, validateSlug } from "@/lib/blog/slug"
 import { isShortCode } from "@easner/shared/utm-convention"
-import { longUrl, shortUrl } from "@/lib/short-links"
-import { usePostShortLinks } from "@/lib/queries-short-links"
+import { shortUrl } from "@/lib/short-links"
 import { bioToText } from "@/lib/queries-pages"
 import { cn } from "@/lib/utils"
 
@@ -152,7 +151,6 @@ export function PostTab({
     setSyncedCode(post.post_code ?? "")
     setCodeDraft(post.post_code ?? "")
   }
-  const shareLinks = usePostShortLinks(post.id)
   const codeOk = !codeDraft || isShortCode(codeDraft)
   const commitCode = () => {
     const next = codeDraft.trim().toLowerCase()
@@ -245,28 +243,14 @@ export function PostTab({
       </Section>
 
       <Section
-        title="Share links"
-        hint={post.published_at ? "These links open the live post with that channel’s tags." : "These links start working when the post goes live. Until then they open the blog."}
+        title="Share link"
+        hint={post.published_at ? "This link opens the live post on any platform." : "This link starts working when the post goes live. Until then it opens the blog."}
       >
-        {shareLinks.isLoading ? <p className="text-sm text-muted-foreground">Loading links…</p> : null}
-        {(shareLinks.data ?? []).map((link) => {
-          const code = link.code
-          const channel = link.channel
-          const path = `/blog/${post.slug}`
-          return (
-            <div key={link.id} className="grid gap-2 rounded-md border border-border p-3">
-              <p className="text-sm font-medium text-foreground">{channel ?? "No channel"}</p>
-              <CopyField label={`${channel ?? "plain"} short link`} value={shortUrl(code, channel)} />
-              <CopyField
-                label={`${channel ?? "plain"} long link`}
-                value={longUrl(path, channel ? { utm_source: link.utm_source ?? undefined, utm_medium: link.utm_medium ?? undefined, utm_campaign: link.utm_campaign ?? undefined, utm_content: link.utm_content ?? undefined } : null)}
-              />
-            </div>
-          )
-        })}
-        {!shareLinks.isLoading && !(shareLinks.data ?? []).length ? (
-          <p className="text-sm text-muted-foreground">Share links appear after the post is saved.</p>
-        ) : null}
+        {post.post_code ? (
+          <CopyField label="share link" value={shortUrl(post.post_code)} />
+        ) : (
+          <p className="text-sm text-muted-foreground">The share link appears after the post is saved.</p>
+        )}
       </Section>
 
       <Section title="Category" hint="One category per post. There are no tags.">
