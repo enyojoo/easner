@@ -147,15 +147,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </nav>
       </aside>
 
-      <div className="ml-64 flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="ml-64 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-16 min-h-16 shrink-0 items-center gap-4 border-b border-border/60 bg-background/80 px-8 backdrop-blur">
           <JumpToTrigger onClick={openJump} />
-          <div className="flex-1" />
+          <div className="min-w-0 flex-1" />
           <AccountMenu />
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto w-full max-w-[1440px] px-8 pb-10 pt-6">{children}</div>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="mx-auto w-full min-w-0 max-w-[1440px] px-8 pb-10 pt-6">{children}</div>
         </main>
       </div>
 

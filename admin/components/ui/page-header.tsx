@@ -37,7 +37,7 @@ export function PageHeader({ title, description, actions, backHref, onBack, back
   ) : null
 
   return (
-    <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
+    <div className={cn("flex min-w-0 flex-wrap items-end justify-between gap-4", className)}>
       <div className="flex min-w-0 items-start gap-3">
         {back}
         <div className="min-w-0">
@@ -45,7 +45,7 @@ export function PageHeader({ title, description, actions, backHref, onBack, back
           {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
         </div>
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
   )
 }

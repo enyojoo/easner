@@ -363,10 +363,10 @@ function TopPosts({ scope, posts }: { scope: Scope; posts: OverviewPost[] }) {
           <TableHeader>
             <TableRow>
               <TableHead className="pl-6">Post</TableHead>
-              <TableHead className="w-px whitespace-nowrap">Category</TableHead>
+              <TableHead className="hidden w-px whitespace-nowrap xl:table-cell">Category</TableHead>
               <TableHead className="w-px whitespace-nowrap text-right">Views</TableHead>
-              <TableHead className="w-px whitespace-nowrap text-right">Read depth</TableHead>
-              <TableHead className="w-px whitespace-nowrap text-right">CTA clicks</TableHead>
+              <TableHead className="hidden w-px whitespace-nowrap text-right xl:table-cell">Read depth</TableHead>
+              <TableHead className="hidden w-px whitespace-nowrap text-right xl:table-cell">CTA clicks</TableHead>
               <TableHead className="w-px whitespace-nowrap pr-6 text-right">Sign-up clicks</TableHead>
             </TableRow>
           </TableHeader>
@@ -377,21 +377,21 @@ function TopPosts({ scope, posts }: { scope: Scope; posts: OverviewPost[] }) {
               const author = meta?.authors?.[0]?.name
               return (
                 <TableRow key={post.post_id} className="relative">
-                  <TableCell className="pl-6">
+                  <TableCell className="max-w-0 pl-6">
                     <div className="flex min-w-0 items-center gap-3">
                       <Cover post={meta} index={i} />
                       <div className="min-w-0">
-                        <Link href={`/posts/${post.post_id}`} className="block max-w-[420px] truncate text-sm font-medium leading-5 text-foreground after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring">
+                        <Link href={`/posts/${post.post_id}`} className="block truncate text-sm font-medium leading-5 text-foreground after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring">
                           {post.title || "Untitled"}
                         </Link>
                         <p className="truncate text-xs leading-4 text-muted-foreground">{[author, shortDate(post.published_at)].filter(Boolean).join(" · ")}</p>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{post.category_name ?? "No category"}</TableCell>
+                  <TableCell className="hidden whitespace-nowrap xl:table-cell">{post.category_name ?? "No category"}</TableCell>
                   <TableCell className="text-right tabular-nums">{formatCount(post.views)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{depth === null ? "n/a" : `${Math.round(depth)}%`}</TableCell>
-                  <TableCell className="text-right tabular-nums">{post.views ? formatPercent(post.cta_clicks / post.views, 1) : "n/a"}</TableCell>
+                  <TableCell className="hidden text-right tabular-nums xl:table-cell">{depth === null ? "n/a" : `${Math.round(depth)}%`}</TableCell>
+                  <TableCell className="hidden text-right tabular-nums xl:table-cell">{post.views ? formatPercent(post.cta_clicks / post.views, 1) : "n/a"}</TableCell>
                   <TableCell className="pr-6 text-right font-semibold tabular-nums">{formatCount(post.signups)}</TableCell>
                 </TableRow>
               )
@@ -673,7 +673,7 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
   const s = status.data
 
   return (
-    <div className="grid content-start gap-6">
+    <div className="grid min-w-0 content-start gap-6 [&>*]:min-w-0">
       <AffiliatesCard />
 
       <PageHeader

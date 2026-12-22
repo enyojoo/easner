@@ -58,7 +58,9 @@ export function FilterTabs<T extends string = string>({
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
       className={cn(
-        pills ? "inline-flex items-center gap-1 rounded-full bg-muted p-1" : "flex items-center gap-1 shadow-[inset_0_-1px_0_var(--border)]",
+        pills
+          ? "flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-2xl bg-muted p-1"
+          : "flex max-w-full min-w-0 items-center gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--border)]",
         className,
       )}
     >

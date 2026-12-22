@@ -13,6 +13,8 @@ type CopyFieldProps = {
   mono?: boolean
   /** Compact inline chip (case headers) instead of the labelled 48px box. */
   inline?: boolean
+  /** Keep the copy button’s accessible name, and hide the visible label. */
+  hideLabel?: boolean
   className?: string
 }
 
@@ -26,7 +28,7 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 /** A value people copy into another app. The box is the button: "Copy {label}". */
-export function CopyField({ label, value, mono = true, inline = false, className }: CopyFieldProps) {
+export function CopyField({ label, value, mono = true, inline = false, hideLabel = false, className }: CopyFieldProps) {
   const [copied, setCopied] = React.useState(false)
   const raw = value?.trim() ?? ""
 
@@ -73,7 +75,7 @@ export function CopyField({ label, value, mono = true, inline = false, className
 
   return (
     <div className={cn("grid gap-1.5", className)}>
-      <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
+      {hideLabel ? null : <span className="text-[13px] font-medium text-muted-foreground">{label}</span>}
       <button
         type="button"
         onClick={() => void copy()}

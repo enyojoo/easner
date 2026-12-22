@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
  */
 const cardVariants = cva(
   [
-    "flex flex-col gap-6 bg-card text-card-foreground",
+    "flex min-w-0 flex-col gap-6 bg-card text-card-foreground",
     "rounded-xl border border-border/60",
     "transition-[box-shadow,border-color] duration-200",
   ].join(" "),

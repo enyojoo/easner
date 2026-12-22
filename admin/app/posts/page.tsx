@@ -180,7 +180,7 @@ function PostsPageInner() {
   const quickViewPost = quickViewId ? (posts.find((post) => post.id === quickViewId) ?? null) : null
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <PageHeader
         title="Posts"
         description="Write, review and publish posts for easner.com/blog."
@@ -195,7 +195,7 @@ function PostsPageInner() {
       />
 
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <SearchField
             value={search}
             onChange={setSearch}

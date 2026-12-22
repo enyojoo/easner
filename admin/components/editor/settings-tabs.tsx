@@ -244,10 +244,10 @@ export function PostTab({
 
       <Section
         title="Share link"
-        hint={post.published_at ? "This link opens the live post on any platform." : "This link starts working when the post goes live. Until then it opens the blog."}
+        hint={post.published_at ? undefined : "This link starts working when the post goes live. Until then it opens the blog."}
       >
         {post.post_code ? (
-          <CopyField label="share link" value={shortUrl(post.post_code)} />
+          <CopyField hideLabel label="share link" value={shortUrl(post.post_code)} />
         ) : (
           <p className="text-sm text-muted-foreground">The share link appears after the post is saved.</p>
         )}
