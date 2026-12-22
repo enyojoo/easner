@@ -31,3 +31,9 @@ test("affiliates copy pays 20% of net revenue, not what the customer pays", () =
   assert.doesNotMatch(copy, /\$29\.80/)
   assert.match(terms, /partner costs, provider costs, refunds and chargebacks/)
 })
+
+test("affiliate apply links from the website open in a new tab", () => {
+  const copy = readFileSync(join(root, "lib/marketing/content/affiliates.ts"), "utf8")
+  assert.match(copy, /href: AFFILIATE_APPLY_URL, external: true, analyticsLocation: "affiliates_hero"/)
+  assert.match(copy, /href: AFFILIATE_APPLY_URL, external: true, analyticsLocation: "affiliates_footer"/)
+})

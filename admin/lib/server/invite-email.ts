@@ -59,7 +59,7 @@ export function renderInvite(input: InviteEmail): { html: string; text: string }
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px;"><tr><td style="border-radius:10px;background-color:#007ACC;"><a href="${url}" style="display:inline-block;padding:14px 28px;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;">Sign in</a></td></tr></table>
 <div style="background-color:#F8F6F0;border:1px solid #E9E4D8;border-left:3px solid #007ACC;padding:20px 22px;border-radius:0 12px 12px 0;">
 <h3 style="margin:0 0 8px;font-size:15px;line-height:1.4;font-weight:600;color:#0F1110;">How signing in works</h3>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#3D403D;">Enter this email address (${escapeHtml(input.to)}) on the sign-in page and we send a 6-digit code. The first time, you also set up an authenticator app, which keeps the admin secure.</p>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#3D403D;">Enter this email address (${escapeHtml(input.to)}) on the sign-in page and we send a 6-digit code.</p>
 </div>
 </td></tr>
 <tr><td align="center" style="padding:28px 32px 32px;border-top:1px solid #E9E4D8;text-align:center;">
@@ -72,7 +72,7 @@ ${input.inviterName} invited you to the Easner Website Admin as ${/^[aeiou]/i.te
 
 Sign in: ${input.signInUrl}
 
-Enter this email address (${input.to}) on the sign-in page and we send a 6-digit code. The first time, you also set up an authenticator app.
+Enter this email address (${input.to}) on the sign-in page and we send a 6-digit code.
 
 If you weren't expecting this, you can ignore this email.`
   return { html, text }

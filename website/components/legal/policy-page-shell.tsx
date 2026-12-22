@@ -1,9 +1,36 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useEffect, type ReactNode } from "react"
 import { SupportChatTrigger } from "@/components/marketing/support-chat-trigger"
 import { MarketingLink } from "@/components/marketing/marketing-link"
 import { trackLinkClick } from "@/lib/marketing/analytics"
+
+function scrollToCurrentHash() {
+  const id = decodeURIComponent(window.location.hash.replace(/^#/, ""))
+  if (!id) return
+  const target = document.getElementById(id)
+  if (!target) return
+  const scrollMarginTop = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0
+  const top = target.getBoundingClientRect().top + window.scrollY - scrollMarginTop
+  window.scrollTo({ top, behavior: "auto" })
+}
+
+function PolicyHashScroll() {
+  useEffect(() => {
+    const run = () => scrollToCurrentHash()
+    run()
+    let attempts = 0
+    const retry = () => {
+      attempts += 1
+      run()
+      if (attempts < 6) window.requestAnimationFrame(retry)
+    }
+    window.requestAnimationFrame(retry)
+    window.addEventListener("hashchange", run)
+    return () => window.removeEventListener("hashchange", run)
+  }, [])
+  return null
+}
 
 export const POLICY_LAST_UPDATED = "August 12, 2026"
 
@@ -36,6 +63,7 @@ export function PolicyPageShell({
 }) {
   return (
     <section className="pb-16 pt-10 md:pb-24 md:pt-14">
+      <PolicyHashScroll />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <article className="overflow-hidden rounded-[1.75rem] border border-web-hairline bg-white/90 shadow-panel">
           <header className="border-b border-web-hairline px-6 py-8 sm:px-10">

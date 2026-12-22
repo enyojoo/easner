@@ -64,7 +64,7 @@ export const affiliatesContent: ProductPageContent = {
     altText: "Easner Business total balance with recent activity: an invoice paid, a local transfer and a payroll run",
     visualCaption: "The businesses you refer run on Easner Business.",
     ctas: [
-      { label: "Apply in 2 minutes", href: AFFILIATE_APPLY_URL, analyticsLocation: "affiliates_hero" },
+      { label: "Apply in 2 minutes", href: AFFILIATE_APPLY_URL, external: true, analyticsLocation: "affiliates_hero" },
     ],
   },
   solution: {
@@ -140,6 +140,6 @@ export const affiliatesContent: ProductPageContent = {
   ctaBand: {
     headline: "Easner Affiliate Program",
     subhead: "Earn 20% of net revenue from each referred account, for 12 months.",
-    ctas: [{ label: "Apply now", href: AFFILIATE_APPLY_URL, analyticsLocation: "affiliates_footer" }],
+    ctas: [{ label: "Apply now", href: AFFILIATE_APPLY_URL, external: true, analyticsLocation: "affiliates_footer" }],
   },
 }

@@ -8,8 +8,8 @@ import { useAuth } from "@/lib/auth-context"
 
 /**
  * Mounts the shell once, from the root layout, for every admin route (Office's OfficeShellGate): the sidebar persists
- * across navigations and only the content swaps. Anyone not fully signed in (no session, not on the team, or no MFA
- * yet) goes to /auth/login, which shows the right step.
+ * across navigations and only the content swaps. Anyone not fully signed in (no session, or not on the team)
+ * goes to /auth/login, which shows the right step.
  */
 export function AdminShellGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? ""

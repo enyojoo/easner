@@ -73,7 +73,7 @@ export function InviteDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <DialogHeader>
             <DialogTitle>Invite a member</DialogTitle>
             <DialogDescription>
-              They sign in at admin.easner.com with a code sent to this email, then set up an authenticator app.
+              They sign in at admin.easner.com with a code sent to this email.
             </DialogDescription>
           </DialogHeader>
           <Field label="Work email">

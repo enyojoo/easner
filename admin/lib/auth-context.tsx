@@ -6,29 +6,20 @@ import { supabase } from "@/lib/supabase"
 import { isAdminRole, type AdminRole } from "@/lib/roles"
 import { clearBrowserQueryClient } from "@/lib/query/query-client"
 import { clearAllAdminBrowserState, probeStoredAdminUserId } from "@/lib/query/web-persist"
-import {
-  currentSessionEndReason,
-  endSessionClock,
-  markSessionActive,
-  markSessionStarted,
-  type SessionEndReason,
-} from "@/lib/session-timeout"
 
 /**
  * Who is signed in and what they may do. Office's auth-context pattern, for the admin's own sign-in:
- * email code (OTP) → admin_members allowlist → required MFA (aal2).
+ * email code (OTP) → admin_members allowlist.
  *
  * - signed-out: no session.
  * - no-access: signed in, but not on the team (and no pending invite for this email).
- * - needs-mfa: on the team; the session is not MFA-verified yet. The database grants nothing until it is.
- * - ready: on the team with an aal2 session.
+ * - ready: on the team.
  */
-export type AdminAccess = "loading" | "signed-out" | "no-access" | "needs-mfa" | "ready"
+export type AdminAccess = "loading" | "signed-out" | "no-access" | "ready"
 
 type ResolvedAccess = {
   access: Exclude<AdminAccess, "loading">
   role: AdminRole | null
-  hasVerifiedFactor: boolean
 }
 
 /**
@@ -36,17 +27,11 @@ type ResolvedAccess = {
  * email into membership on the first sign-in, and returns the caller's role either way.
  */
 async function resolveAccess(session: Session | null): Promise<ResolvedAccess> {
-  if (!session?.user) return { access: "signed-out", role: null, hasVerifiedFactor: false }
+  if (!session?.user) return { access: "signed-out", role: null }
   const { data: roleData, error } = await supabase.rpc("accept_admin_invite")
   const role = !error && isAdminRole(roleData) ? roleData : null
-  if (!role) return { access: "no-access", role: null, hasVerifiedFactor: false }
-  const [{ data: aal }, { data: factors }] = await Promise.all([
-    supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
-    supabase.auth.mfa.listFactors(),
-  ])
-  const hasVerifiedFactor = (factors?.totp ?? []).some((factor) => factor.status === "verified")
-  if (aal?.currentLevel === "aal2" && hasVerifiedFactor) return { access: "ready", role, hasVerifiedFactor }
-  return { access: "needs-mfa", role, hasVerifiedFactor }
+  if (!role) return { access: "no-access", role: null }
+  return { access: "ready", role }
 }
 
 /**
@@ -85,8 +70,6 @@ export interface AuthContextType {
   user: User | null
   role: AdminRole | null
   access: AdminAccess
-  /** The member has a verified authenticator (so the MFA step is "enter a code", not "set one up"). */
-  hasVerifiedFactor: boolean
   /**
    * True once Supabase has resolved the stored session. During the cached fast boot `access` is "ready" while
    * `user` is still null: that means "hydrating", not "signed out".
@@ -96,7 +79,7 @@ export interface AuthContextType {
   sessionUserId: string | null
   /** Admin queries may run (ready, or fast-boot cached). */
   adminQueriesEnabled: boolean
-  /** Re-reads membership and MFA level (after a code is verified). */
+  /** Re-reads membership after a code is verified. */
   refresh: () => Promise<AdminAccess>
   signOut: () => Promise<void>
 }
@@ -105,7 +88,6 @@ export const AuthContext = createContext<AuthContextType>({
   user: null,
   role: null,
   access: "loading",
-  hasVerifiedFactor: false,
   sessionResolved: false,
   sessionUserId: null,
   adminQueriesEnabled: false,
@@ -122,7 +104,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [role, setRole] = useState<AdminRole | null>(null)
   const [access, setAccess] = useState<AdminAccess>("loading")
-  const [hasVerifiedFactor, setHasVerifiedFactor] = useState(false)
   const [sessionResolved, setSessionResolved] = useState(false)
   const userIdRef = useRef<string | null>(null)
   const generationRef = useRef(0)
@@ -136,7 +117,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (generationRef.current !== 0) return
     setRole(cached)
     setAccess("ready")
-    setHasVerifiedFactor(true)
   }, [])
 
   const sync = useCallback(async (session: Session | null): Promise<AdminAccess> => {
@@ -146,13 +126,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(nextUser)
     setSessionResolved(true)
     const resolved = await resolveAccess(session)
-    // A newer auth event won: a stale aal1 answer must not demote a just-verified session.
+    // A newer auth event won: a stale membership check must not overwrite it.
     if (generation !== generationRef.current) return resolved.access
     if (nextUser) writeCachedRole(nextUser.id, resolved.access === "ready" ? resolved.role : null)
-    // No session left (expired refresh token, signed out elsewhere): the next sign-in starts a fresh clock.
-    if (resolved.access === "signed-out") endSessionClock(null)
     setRole(resolved.role)
-    setHasVerifiedFactor(resolved.hasVerifiedFactor)
     setAccess(resolved.access)
     return resolved.access
   }, [])
@@ -184,9 +161,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return sync(session)
   }, [sync])
 
-  const endSession = useCallback(async (reason: SessionEndReason | null) => {
+  const endSession = useCallback(async () => {
     const userId = userIdRef.current
-    endSessionClock(reason)
     if (userId) writeCachedRole(userId, null)
     await supabase.auth.signOut({ scope: "local" })
     clearAllAdminBrowserState(userId)
@@ -199,43 +175,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  const signOut = useCallback(() => endSession(null), [endSession])
-
-  // Session limits (OffBlogAuth): 8 hours after sign-in, or 60 minutes without activity. Activity in any tab counts;
-  // the check runs every 30 seconds and when the tab comes back into view.
-  useEffect(() => {
-    if (access !== "ready") return
-    const expired = currentSessionEndReason()
-    if (expired) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- a session past its limit signs out as soon as it's seen.
-      void endSession(expired)
-      return
-    }
-    markSessionStarted()
-    let lastMark = Date.now()
-    const onActivity = () => {
-      const now = Date.now()
-      if (now - lastMark < 15_000) return
-      lastMark = now
-      markSessionActive(now)
-    }
-    const check = () => {
-      const reason = currentSessionEndReason()
-      if (reason) void endSession(reason)
-    }
-    const events = ["pointerdown", "keydown", "scroll", "wheel"] as const
-    for (const name of events) window.addEventListener(name, onActivity, { passive: true })
-    const onVisible = () => {
-      if (document.visibilityState === "visible") check()
-    }
-    document.addEventListener("visibilitychange", onVisible)
-    const timer = window.setInterval(check, 30_000)
-    return () => {
-      for (const name of events) window.removeEventListener(name, onActivity)
-      document.removeEventListener("visibilitychange", onVisible)
-      window.clearInterval(timer)
-    }
-  }, [access, endSession])
+  const signOut = useCallback(() => endSession(), [endSession])
 
   const sessionUserId = user?.id ?? bootUserId
   const adminQueriesEnabled = access === "ready" && Boolean(sessionUserId)
@@ -245,14 +185,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       role,
       access,
-      hasVerifiedFactor,
       sessionResolved,
       sessionUserId,
       adminQueriesEnabled,
       refresh,
       signOut,
     }),
-    [user, role, access, hasVerifiedFactor, sessionResolved, sessionUserId, adminQueriesEnabled, refresh, signOut],
+    [user, role, access, sessionResolved, sessionUserId, adminQueriesEnabled, refresh, signOut],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

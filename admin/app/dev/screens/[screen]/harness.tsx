@@ -111,7 +111,7 @@ function seed(empty: boolean): QueryClient {
 function authValue(role: AdminRole): AuthContextType {
   return {
     user: { id: ME, email: "ada@easner.com", user_metadata: { name: "Ada Okafor" } } as unknown as AuthContextType["user"],
-    role, access: "ready", hasVerifiedFactor: true, sessionResolved: true, sessionUserId: ME, adminQueriesEnabled: true,
+    role, access: "ready", sessionResolved: true, sessionUserId: ME, adminQueriesEnabled: true,
     refresh: async () => "ready", signOut: async () => {},
   }
 }

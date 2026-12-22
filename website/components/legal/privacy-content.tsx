@@ -277,7 +277,7 @@ export function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section id="cookies">
+      <section id="cookies" className="scroll-mt-24">
         <h2 className="font-display text-2xl font-bold text-web-ink mb-4">9. Cookies</h2>
         <p className="text-web-body leading-relaxed mb-4">
           We use cookies and similar technologies on our website and dashboard for authentication, preferences, security, and analytics.

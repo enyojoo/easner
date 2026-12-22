@@ -131,7 +131,7 @@ function TeamSection() {
   return (
     <SettingsSection
       title="Team"
-      description="Who can sign in to the admin, and what they can do. Everyone signs in with an email code and an authenticator app."
+      description="Who can sign in to the admin, and what they can do. Everyone signs in with an email code."
       action={
         canManageTeam ? (
           <Button type="button" variant="primary" size="sm" onClick={() => setInviteOpen(true)}>
