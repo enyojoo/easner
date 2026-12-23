@@ -1,18 +1,19 @@
 -- Affiliate program: schema, settings, terms v1, auth-hook allowlist, RLS.
 -- Lives in the easner-website project. Never the banking database.
+-- Safe to run more than once. Existing tables, terms, settings and assets are left as they are.
 
 create schema if not exists affiliate;
 
 grant usage on schema affiliate to anon, authenticated, service_role;
 
-create table affiliate.terms_versions (
+create table if not exists affiliate.terms_versions (
   id uuid primary key default gen_random_uuid(),
   version integer not null unique,
   body text not null,
   published_at timestamptz not null default now()
 );
 
-create table affiliate.settings (
+create table if not exists affiliate.settings (
   id integer primary key default 1 check (id = 1),
   rate_bps integer not null default 2000 check (rate_bps >= 0 and rate_bps <= 10000),
   window_days integer not null default 90 check (window_days > 0),
@@ -25,7 +26,7 @@ create table affiliate.settings (
   updated_at timestamptz not null default now()
 );
 
-create table affiliate.affiliates (
+create table if not exists affiliate.affiliates (
   id uuid primary key default gen_random_uuid(),
   email text not null,
   name text not null,
@@ -51,26 +52,35 @@ create table affiliate.affiliates (
   updated_at timestamptz not null default now()
 );
 
-create unique index affiliates_email_lower on affiliate.affiliates (lower(email));
-create unique index affiliates_code_lower on affiliate.affiliates (lower(code)) where code is not null;
-create index affiliates_status_idx on affiliate.affiliates (status);
-create index affiliates_linked_account_idx on affiliate.affiliates (linked_account_id) where linked_account_id is not null;
+create unique index if not exists affiliates_email_lower on affiliate.affiliates (lower(email));
+create unique index if not exists affiliates_code_lower on affiliate.affiliates (lower(code)) where code is not null;
+create index if not exists affiliates_status_idx on affiliate.affiliates (status);
+create index if not exists affiliates_linked_account_idx on affiliate.affiliates (linked_account_id) where linked_account_id is not null;
 
-alter table affiliate.affiliates
-  add constraint affiliates_code_format
-  check (code is null or code ~ '^[a-z0-9-]{3,32}$');
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'affiliates_code_format'
+      and conrelid = 'affiliate.affiliates'::regclass
+  ) then
+    alter table affiliate.affiliates
+      add constraint affiliates_code_format
+      check (code is null or code ~ '^[a-z0-9-]{3,32}$');
+  end if;
+end $$;
 
-create table affiliate.codes (
+create table if not exists affiliate.codes (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id) on delete cascade,
   code text not null check (code ~ '^[a-z0-9-]{3,32}$'),
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
-create unique index codes_active_lower on affiliate.codes (lower(code)) where active;
-create index codes_affiliate_idx on affiliate.codes (affiliate_id);
+create unique index if not exists codes_active_lower on affiliate.codes (lower(code)) where active;
+create index if not exists codes_affiliate_idx on affiliate.codes (affiliate_id);
 
-create table affiliate.clicks (
+create table if not exists affiliate.clicks (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id) on delete cascade,
   code text not null,
@@ -79,11 +89,11 @@ create table affiliate.clicks (
   ip_ua_hash text not null,
   created_at timestamptz not null default now()
 );
-create index clicks_affiliate_created_idx on affiliate.clicks (affiliate_id, created_at desc);
-create index clicks_hash_created_idx on affiliate.clicks (ip_ua_hash, created_at desc);
-create index clicks_created_idx on affiliate.clicks (created_at);
+create index if not exists clicks_affiliate_created_idx on affiliate.clicks (affiliate_id, created_at desc);
+create index if not exists clicks_hash_created_idx on affiliate.clicks (ip_ua_hash, created_at desc);
+create index if not exists clicks_created_idx on affiliate.clicks (created_at);
 
-create table affiliate.referrals (
+create table if not exists affiliate.referrals (
   id uuid primary key default gen_random_uuid(),
   account_id text not null unique,
   account_type text not null check (account_type in ('personal', 'business')),
@@ -101,10 +111,10 @@ create table affiliate.referrals (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index referrals_affiliate_idx on affiliate.referrals (affiliate_id);
-create index referrals_status_idx on affiliate.referrals (status);
+create index if not exists referrals_affiliate_idx on affiliate.referrals (affiliate_id);
+create index if not exists referrals_status_idx on affiliate.referrals (status);
 
-create table affiliate.revenue_months (
+create table if not exists affiliate.revenue_months (
   id uuid primary key default gen_random_uuid(),
   referral_id uuid not null references affiliate.referrals(id) on delete cascade,
   month text not null check (month ~ '^\d{4}-\d{2}$'),
@@ -118,7 +128,7 @@ create table affiliate.revenue_months (
   unique (referral_id, month)
 );
 
-create table affiliate.commission_runs (
+create table if not exists affiliate.commission_runs (
   id uuid primary key default gen_random_uuid(),
   month text not null unique check (month ~ '^\d{4}-\d{2}$'),
   status text not null default 'draft' check (status in ('draft', 'approved')),
@@ -127,7 +137,7 @@ create table affiliate.commission_runs (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.commission_lines (
+create table if not exists affiliate.commission_lines (
   id uuid primary key default gen_random_uuid(),
   run_id uuid not null references affiliate.commission_runs(id) on delete cascade,
   affiliate_id uuid not null references affiliate.affiliates(id),
@@ -138,10 +148,10 @@ create table affiliate.commission_lines (
   amount_cents integer not null,
   created_at timestamptz not null default now()
 );
-create index commission_lines_run_idx on affiliate.commission_lines (run_id);
-create index commission_lines_affiliate_idx on affiliate.commission_lines (affiliate_id);
+create index if not exists commission_lines_run_idx on affiliate.commission_lines (run_id);
+create index if not exists commission_lines_affiliate_idx on affiliate.commission_lines (affiliate_id);
 
-create table affiliate.credits (
+create table if not exists affiliate.credits (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id),
   run_id uuid references affiliate.commission_runs(id),
@@ -155,9 +165,9 @@ create table affiliate.credits (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index credits_affiliate_idx on affiliate.credits (affiliate_id);
+create index if not exists credits_affiliate_idx on affiliate.credits (affiliate_id);
 
-create table affiliate.payouts (
+create table if not exists affiliate.payouts (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id),
   idempotency_key text not null unique,
@@ -169,9 +179,9 @@ create table affiliate.payouts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index payouts_affiliate_idx on affiliate.payouts (affiliate_id);
+create index if not exists payouts_affiliate_idx on affiliate.payouts (affiliate_id);
 
-create table affiliate.finder_fees (
+create table if not exists affiliate.finder_fees (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id),
   amount_cents integer not null check (amount_cents > 0),
@@ -181,11 +191,20 @@ create table affiliate.finder_fees (
   created_at timestamptz not null default now()
 );
 
-alter table affiliate.credits
-  add constraint credits_finder_fee_fk
-  foreign key (finder_fee_id) references affiliate.finder_fees(id);
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'credits_finder_fee_fk'
+      and conrelid = 'affiliate.credits'::regclass
+  ) then
+    alter table affiliate.credits
+      add constraint credits_finder_fee_fk
+      foreign key (finder_fee_id) references affiliate.finder_fees(id);
+  end if;
+end $$;
 
-create table affiliate.ingest_events (
+create table if not exists affiliate.ingest_events (
   id uuid primary key default gen_random_uuid(),
   event_id text not null unique,
   type text not null,
@@ -194,7 +213,7 @@ create table affiliate.ingest_events (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.connect_events (
+create table if not exists affiliate.connect_events (
   id uuid primary key default gen_random_uuid(),
   event_id text not null unique,
   type text not null,
@@ -203,7 +222,7 @@ create table affiliate.connect_events (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.audit_log (
+create table if not exists affiliate.audit_log (
   id uuid primary key default gen_random_uuid(),
   actor uuid,
   action text not null,
@@ -211,7 +230,7 @@ create table affiliate.audit_log (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.assets (
+create table if not exists affiliate.assets (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('logo', 'copy')),
   title text not null,
@@ -221,7 +240,7 @@ create table affiliate.assets (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.link_sessions (
+create table if not exists affiliate.link_sessions (
   id uuid primary key default gen_random_uuid(),
   affiliate_id uuid not null references affiliate.affiliates(id) on delete cascade,
   connect_session_id text not null,
@@ -230,7 +249,7 @@ create table affiliate.link_sessions (
   created_at timestamptz not null default now()
 );
 
-create table affiliate.alerts (
+create table if not exists affiliate.alerts (
   id uuid primary key default gen_random_uuid(),
   kind text not null,
   affiliate_id uuid references affiliate.affiliates(id),
@@ -239,7 +258,8 @@ create table affiliate.alerts (
   seen_at timestamptz
 );
 
-insert into affiliate.terms_versions (version, body) values (
+insert into affiliate.terms_versions (version, body)
+select
   1,
   $terms$Easner Affiliate Program terms (version 1)
 
@@ -261,14 +281,19 @@ The rules
 Every post with your link needs "#ad" or "I earn a commission if you sign up".
 
 Program terms apply, and Easner can change or end the program with notice.$terms$
-);
+where not exists (select 1 from affiliate.terms_versions where version = 1);
 
 insert into affiliate.settings (id, current_terms_id)
-select 1, id from affiliate.terms_versions where version = 1;
+select 1, id from affiliate.terms_versions where version = 1
+on conflict (id) do nothing;
 
-insert into affiliate.assets (kind, title, body) values
-  ('copy', 'Disclosure', 'Every post with your link needs "#ad" or "I earn a commission if you sign up".'),
-  ('copy', 'Partner kit', 'Approved post copy lives in the partner kit on easner.com/affiliates and in this portal.');
+insert into affiliate.assets (kind, title, body)
+select 'copy', 'Disclosure', 'Every post with your link needs "#ad" or "I earn a commission if you sign up".'
+where not exists (select 1 from affiliate.assets where title = 'Disclosure');
+
+insert into affiliate.assets (kind, title, body)
+select 'copy', 'Partner kit', 'Approved post copy lives in the partner kit on easner.com/affiliates and in this portal.'
+where not exists (select 1 from affiliate.assets where title = 'Partner kit');
 
 -- Affiliates may create an auth user once a pending row exists for their email.
 create or replace function public.hook_before_user_created(event jsonb)
@@ -303,7 +328,7 @@ begin
 end
 $$;
 
-create function affiliate.current_affiliate_id()
+create or replace function affiliate.current_affiliate_id()
 returns uuid
 language sql
 stable
@@ -313,7 +338,7 @@ as $$
   select a.id from affiliate.affiliates a where a.auth_user_id = auth.uid()
 $$;
 
-create function affiliate.link_auth_user()
+create or replace function affiliate.link_auth_user()
 returns uuid
 language plpgsql
 security definer
@@ -341,7 +366,7 @@ revoke all on function affiliate.link_auth_user() from public;
 grant execute on function affiliate.current_affiliate_id() to authenticated, service_role;
 grant execute on function affiliate.link_auth_user() to authenticated, service_role;
 
-create function affiliate.protect_affiliate_row()
+create or replace function affiliate.protect_affiliate_row()
 returns trigger
 language plpgsql
 security definer
@@ -376,6 +401,7 @@ begin
 end
 $$;
 
+drop trigger if exists affiliates_protect_columns on affiliate.affiliates;
 create trigger affiliates_protect_columns
 before update on affiliate.affiliates
 for each row execute function affiliate.protect_affiliate_row();
@@ -414,34 +440,46 @@ grant select, insert, update, delete on all tables in schema affiliate to servic
 grant usage, select on all sequences in schema affiliate to service_role;
 
 -- terms, settings, assets: any signed-in affiliate or admin member
+drop policy if exists terms_read on affiliate.terms_versions;
 create policy terms_read on affiliate.terms_versions for select to authenticated
   using (public.is_admin_member() or affiliate.current_affiliate_id() is not null);
+drop policy if exists settings_read on affiliate.settings;
 create policy settings_read on affiliate.settings for select to authenticated
   using (public.is_admin_member() or affiliate.current_affiliate_id() is not null);
+drop policy if exists settings_owner_update on affiliate.settings;
 create policy settings_owner_update on affiliate.settings for update to authenticated
   using (public.is_admin_owner()) with check (public.is_admin_owner());
+drop policy if exists assets_read on affiliate.assets;
 create policy assets_read on affiliate.assets for select to authenticated
   using (
     public.is_admin_member()
     or (published and affiliate.current_affiliate_id() is not null)
   );
+drop policy if exists assets_editor_write on affiliate.assets;
 create policy assets_editor_write on affiliate.assets for all to authenticated
   using (public.is_blog_editor()) with check (public.is_blog_editor());
 
+drop policy if exists affiliates_read on affiliate.affiliates;
 create policy affiliates_read on affiliate.affiliates for select to authenticated
   using (auth_user_id = auth.uid() or public.is_admin_member());
+drop policy if exists affiliates_self_update on affiliate.affiliates;
 create policy affiliates_self_update on affiliate.affiliates for update to authenticated
   using (auth_user_id = auth.uid())
   with check (auth_user_id = auth.uid());
+drop policy if exists affiliates_editor_update on affiliate.affiliates;
 create policy affiliates_editor_update on affiliate.affiliates for update to authenticated
   using (public.is_blog_editor()) with check (public.is_blog_editor());
 
+drop policy if exists codes_read on affiliate.codes;
 create policy codes_read on affiliate.codes for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists clicks_read on affiliate.clicks;
 create policy clicks_read on affiliate.clicks for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists referrals_read on affiliate.referrals;
 create policy referrals_read on affiliate.referrals for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists revenue_read on affiliate.revenue_months;
 create policy revenue_read on affiliate.revenue_months for select to authenticated
   using (
     public.is_admin_member()
@@ -450,27 +488,38 @@ create policy revenue_read on affiliate.revenue_months for select to authenticat
       where r.id = referral_id and r.affiliate_id = affiliate.current_affiliate_id()
     )
   );
+drop policy if exists runs_read on affiliate.commission_runs;
 create policy runs_read on affiliate.commission_runs for select to authenticated
   using (public.is_admin_member() or affiliate.current_affiliate_id() is not null);
+drop policy if exists runs_owner_update on affiliate.commission_runs;
 create policy runs_owner_update on affiliate.commission_runs for update to authenticated
   using (public.is_admin_owner()) with check (public.is_admin_owner());
+drop policy if exists lines_read on affiliate.commission_lines;
 create policy lines_read on affiliate.commission_lines for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists credits_read on affiliate.credits;
 create policy credits_read on affiliate.credits for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists payouts_read on affiliate.payouts;
 create policy payouts_read on affiliate.payouts for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists finder_read on affiliate.finder_fees;
 create policy finder_read on affiliate.finder_fees for select to authenticated
   using (affiliate_id = affiliate.current_affiliate_id() or public.is_admin_member());
+drop policy if exists finder_owner_insert on affiliate.finder_fees;
 create policy finder_owner_insert on affiliate.finder_fees for insert to authenticated
   with check (public.is_admin_owner());
+drop policy if exists audit_admin_read on affiliate.audit_log;
 create policy audit_admin_read on affiliate.audit_log for select to authenticated
   using (public.is_admin_member());
+drop policy if exists alerts_admin on affiliate.alerts;
 create policy alerts_admin on affiliate.alerts for select to authenticated
   using (public.is_admin_member());
+drop policy if exists alerts_admin_update on affiliate.alerts;
 create policy alerts_admin_update on affiliate.alerts for update to authenticated
   using (public.is_admin_member()) with check (public.is_admin_member());
 
 -- Editors may insert terms versions; owners publish via settings.
+drop policy if exists terms_editor_insert on affiliate.terms_versions;
 create policy terms_editor_insert on affiliate.terms_versions for insert to authenticated
   with check (public.is_admin_owner());

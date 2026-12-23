@@ -7,6 +7,7 @@ import {
   formatMonth,
   fraudFlags,
   overviewTotals,
+  periodAffiliateCounts,
   suggestCode,
   summarizeAffiliate,
   type AffiliateActivity,
@@ -69,6 +70,24 @@ test("fraudFlags finds self-referrals, clusters and unusual ratios", () => {
   ]
   const kinds = fraudFlags(affiliates, { clicks, referrals }).map((flag) => `${flag.kind}:${flag.affiliateId}`).sort()
   assert.deepEqual(kinds, ["click_cluster:a", "self_referral:a", "unusual_ratio:b"])
+})
+
+test("periodAffiliateCounts keeps clicks and sign-ups inside the range", () => {
+  const counts = periodAffiliateCounts(
+    {
+      clicks: [
+        { affiliate_id: "a", ip_ua_hash: "x", created_at: "2026-11-10T12:00:00Z" },
+        { affiliate_id: "a", ip_ua_hash: "y", created_at: "2026-11-01T12:00:00Z" },
+        { affiliate_id: "b", ip_ua_hash: "z" },
+      ],
+      referrals: [
+        { id: "r1", affiliate_id: "a", account_id: null, account_type: "personal", country: null, status: "signed_up", dropped_reason: null, signed_up_at: "2026-11-12T00:00:00Z" },
+        { id: "r2", affiliate_id: "a", account_id: null, account_type: "personal", country: null, status: "signed_up", dropped_reason: null, signed_up_at: "2026-10-12T00:00:00Z" },
+      ],
+    },
+    { from: "2026-11-08", to: "2026-11-14" },
+  )
+  assert.deepEqual(counts, { clicks: 1, signups: 1 })
 })
 
 test("overviewTotals counts paid payouts only", () => {

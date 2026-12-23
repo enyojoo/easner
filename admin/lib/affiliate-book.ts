@@ -27,7 +27,7 @@ export type AffiliateAdminRow = {
   created_at: string
 }
 
-export type ClickRow = { affiliate_id: string; ip_ua_hash: string | null }
+export type ClickRow = { affiliate_id: string; ip_ua_hash: string | null; created_at?: string }
 export type ReferralAdminRow = {
   id: string
   affiliate_id: string
@@ -106,6 +106,33 @@ export function overviewTotals(activity: AffiliateActivity, pendingApplications:
     paid: activity.payouts.filter((row) => PAID.has(row.status)).reduce((sum, row) => sum + row.amount_cents, 0),
     pendingApplications,
   }
+}
+
+/** UTC calendar day of an ISO timestamp, or empty when the value is missing. */
+export function utcDay(iso: string | undefined): string {
+  return iso ? iso.slice(0, 10) : ""
+}
+
+export function dayInRange(iso: string | undefined, range: { from: string; to: string }): boolean {
+  const day = utcDay(iso)
+  return Boolean(day) && day >= range.from && day <= range.to
+}
+
+/** Affiliate clicks and sign-ups whose timestamps fall in `range`. */
+export function periodAffiliateCounts(
+  activity: Pick<AffiliateActivity, "clicks" | "referrals">,
+  range: { from: string; to: string },
+): { clicks: number; signups: number } {
+  return {
+    clicks: activity.clicks.filter((row) => dayInRange(row.created_at, range)).length,
+    signups: activity.referrals.filter((row) => dayInRange(row.signed_up_at, range)).length,
+  }
+}
+
+/** A load error that means PostgREST cannot see schema `affiliate`. */
+export function affiliateSchemaMissing(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? "")
+  return /invalid schema:\s*affiliate/i.test(message) || /schema must be one of/i.test(message)
 }
 
 export type FraudKind = "self_referral" | "fraud_closure" | "click_cluster" | "unusual_ratio"

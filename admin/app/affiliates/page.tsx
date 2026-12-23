@@ -8,6 +8,7 @@ import { formatUsdCents } from "@easner/shared"
 import { SimpleTableSkeleton } from "@/components/admin-skeletons"
 import { AffiliateQuickView } from "@/components/affiliates/affiliate-quick-view"
 import { AffiliateStatusBadge } from "@/components/affiliates/affiliate-status-badge"
+import { AffiliatesOverview } from "@/components/affiliates/affiliates-overview"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -15,7 +16,7 @@ import { FilterTabs } from "@/components/ui/filter-tabs"
 import { PageHeader } from "@/components/ui/page-header"
 import { SearchField } from "@/components/ui/search-field"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { countByStatus, filterAffiliates, fraudFlags, summarizeAffiliate, type AffiliateFilter } from "@/lib/affiliate-book"
+import { affiliateSchemaMissing, countByStatus, filterAffiliates, fraudFlags, summarizeAffiliate, type AffiliateFilter } from "@/lib/affiliate-book"
 import { useAffiliateActivity, useAffiliates } from "@/lib/affiliate-queries"
 import { formatListDate } from "@/lib/queries"
 
@@ -61,6 +62,8 @@ function AffiliatesList() {
     <div className="space-y-6">
       <PageHeader title="Affiliates" description="Everyone on the affiliate program: codes, standing, earnings and tax forms." />
 
+      <AffiliatesOverview />
+
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <SearchField value={query} onChange={(value) => setParams({ q: value })} placeholder="Search name, email or code" className="w-72" />
@@ -81,7 +84,14 @@ function AffiliatesList() {
         <Card padding="none" className="overflow-hidden">
           {!all ? (
             affiliates.isError ? (
-              <EmptyState title="Couldn’t load affiliates" message="Check your connection and reload the page." />
+              <EmptyState
+                title="Couldn’t load affiliates"
+                message={
+                  affiliateSchemaMissing(affiliates.error)
+                    ? "The affiliate schema is not exposed in Supabase yet. Run the affiliate SQL, then add affiliate to the API exposed schemas."
+                    : "Check your connection and reload the page."
+                }
+              />
             ) : (
               <SimpleTableSkeleton columns={COLUMNS} label="Loading affiliates" />
             )

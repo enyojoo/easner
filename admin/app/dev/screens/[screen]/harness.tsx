@@ -17,6 +17,10 @@ import MyProfilePage from "@/app/authors/me/page"
 import { MediaTab as MediaPage } from "@/components/settings/media-tab"
 import { CategoriesTab as CategoriesPage } from "@/components/settings/categories-tab"
 import SettingsPage from "@/app/settings/page"
+import AffiliatesPage from "@/app/affiliates/page"
+import { AffiliatesNav } from "@/components/affiliates/affiliates-nav"
+import { affiliateKeys } from "@/lib/affiliate-queries"
+import { SAMPLE_AFFILIATE_ACTIVITY, SAMPLE_AFFILIATE_ALERTS, SAMPLE_AFFILIATE_RUNS, SAMPLE_AFFILIATES } from "../../affiliate-sample"
 
 /**
  * Development harness for the screens that need signed-in data: the real page components, the real shell, and a
@@ -33,6 +37,16 @@ const SCREENS: Record<string, ComponentType> = {
   media: MediaPage,
   categories: CategoriesPage,
   settings: SettingsPage,
+  affiliates: AffiliatesScreen,
+}
+
+function AffiliatesScreen() {
+  return (
+    <div>
+      <AffiliatesNav />
+      <AffiliatesPage />
+    </div>
+  )
 }
 
 const ago = (days: number, hours = 0) => new Date(Date.now() - days * 86_400_000 - hours * 3_600_000).toISOString()
@@ -105,6 +119,10 @@ function seed(empty: boolean): QueryClient {
   set(pageKeys.media(), empty ? [] : MEDIA)
   set(pageKeys.mediaUsage(), empty ? [] : USAGE)
   set(pageKeys.postFlags(), posts.map((p): PostFlagRow => ({ id: p.id, title: p.title, slug: p.slug, status: p.status, created_by: p.created_by, updated_at: p.updated_at, published_at: p.published_at, scheduled_for: p.scheduled_for, claims_flagged: false, has_unpublished_changes: p.has_unpublished_changes })))
+  set(affiliateKeys.list(), empty ? [] : SAMPLE_AFFILIATES)
+  set(affiliateKeys.activity(), empty ? { clicks: [], referrals: [], lines: [], credits: [], payouts: [] } : SAMPLE_AFFILIATE_ACTIVITY)
+  set(affiliateKeys.runs(), empty ? [] : SAMPLE_AFFILIATE_RUNS)
+  set(affiliateKeys.alerts(), empty ? [] : SAMPLE_AFFILIATE_ALERTS)
   return client
 }
 

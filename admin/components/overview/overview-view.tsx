@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Calendar, CircleCheck, LayoutDashboard, MessageSquareWarning, Pencil, SearchCheck, Send, ShieldCheck, Sparkles, ThumbsDown, type LucideIcon } from "lucide-react"
+import { Calendar, CalendarClock, CircleCheck, Handshake, LayoutDashboard, MessageSquareWarning, Pencil, SearchCheck, Send, ShieldAlert, ShieldCheck, Sparkles, ThumbsDown, Wallet, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardBody } from "@/components/ui/card"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -11,19 +11,21 @@ import { FilterTabs, type FilterTab } from "@/components/ui/filter-tabs"
 import { PageHeader } from "@/components/ui/page-header"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { AffiliatesCard } from "@/components/overview/affiliates-card"
 import { ConnectState, RefreshNotice } from "@/components/analytics/analytics-view"
 import { HELPFUL_REASON_LABEL, SEO_PROBLEM_LABEL, type HelpfulTrend, type SeoProblem } from "@/lib/blog/seo-health"
 import { ViewsChart } from "@/components/overview/views-chart"
 import { fillDays, formatCount, formatDay, formatPercent, previousRange, rangeForPeriod, readDepthPercent, sumDaily, type Period } from "@/lib/analytics/aggregate"
 import { useAnalyticsStatus, useBreakdown, useDaily, usePages, useSearch, useTopPosts } from "@/lib/analytics/hooks"
-import { changeText, groupChannels, pointsText, publishDots, rollupCategories, type ChangeText } from "@/lib/analytics/overview"
+import { changeText, groupChannels, pointsText, publishDots, rollupCategories, withAffiliateSource, type ChangeText } from "@/lib/analytics/overview"
 import { addDays, isoDay } from "@/lib/analytics/paths"
 import type { DateRange, TopPostRow } from "@/lib/analytics/source"
 import { BLOG_PATH, SITE_PATH } from "@/lib/analytics/types"
 import { blogFileUrl } from "@/lib/supabase"
 import { cn } from "@/lib/utils"
 import type { PostFlagRow } from "@/lib/queries-pages"
+import { affiliateSchemaMissing, fraudFlags, periodAffiliateCounts } from "@/lib/affiliate-book"
+import { useAffiliateActivity, useAffiliates, useAlerts, useRuns } from "@/lib/affiliate-queries"
+import { isAdminRole, permissionsFor } from "@/lib/roles"
 
 const PERIODS: ReadonlyArray<FilterTab<Period>> = [
   { value: "7d", label: "7 days" },
@@ -172,6 +174,74 @@ function buildRows(
   return rows
 }
 
+function canSeeAffiliates(role: string | null): boolean {
+  return permissionsFor(isAdminRole(role) ? role : null).canReviewAffiliates
+}
+
+function buildAffiliateRows(
+  role: string | null,
+  affiliates: ReturnType<typeof useAffiliates>["data"],
+  activity: ReturnType<typeof useAffiliateActivity>["data"],
+  runs: ReturnType<typeof useRuns>["data"],
+  alerts: ReturnType<typeof useAlerts>["data"],
+): NeedsRow[] {
+  if (!canSeeAffiliates(role)) return []
+  const rows: NeedsRow[] = []
+  const pending = (affiliates ?? []).filter((row) => row.status === "pending")
+  if (pending.length) {
+    rows.push({
+      key: "affiliate-applications", icon: Handshake, tone: "work",
+      strong: plural(pending.length, "affiliate application", "affiliate applications"),
+      rest: pending.length === 1 ? " is waiting for review" : " are waiting for review",
+      detail: pending.slice(0, 2).map((row) => row.name).join(" · "),
+      action: pending.length === 1 ? "Open" : "Review", href: "/affiliates/applications",
+    })
+  }
+  if (affiliates && activity) {
+    const flags = fraudFlags(affiliates, activity)
+    if (flags.length) {
+      rows.push({
+        key: "affiliate-fraud", icon: ShieldAlert, tone: "work",
+        strong: plural(flags.length, "fraud flag", "fraud flags"),
+        rest: flags.length === 1 ? " needs a look" : " need a look",
+        detail: flags[0].detail,
+        action: "Review", href: "/affiliates/fraud",
+      })
+    }
+  }
+  const drafts = (runs ?? []).filter((run) => run.status === "draft")
+  if (drafts.length) {
+    rows.push({
+      key: "affiliate-runs", icon: CalendarClock, tone: "work",
+      strong: plural(drafts.length, "commission run", "commission runs"),
+      rest: drafts.length === 1 ? " is waiting for approval" : " are waiting for approval",
+      detail: drafts[0].month,
+      action: "Open", href: "/affiliates/runs",
+    })
+  }
+  const unseen = (alerts ?? []).filter((alert) => !alert.seen_at)
+  if (unseen.length) {
+    rows.push({
+      key: "affiliate-alerts", icon: Wallet, tone: "work",
+      strong: plural(unseen.length, "payout alert", "payout alerts"),
+      rest: unseen.length === 1 ? " is unseen" : " are unseen",
+      detail: unseen[0].message,
+      action: "Open", href: "/affiliates/payouts",
+    })
+  }
+  return rows
+}
+
+function AffiliateLoadNotice({ error }: { error: unknown }) {
+  return (
+    <p className="text-sm text-muted-foreground">
+      {affiliateSchemaMissing(error)
+        ? "Affiliate numbers didn’t load. The affiliate schema is not exposed in Supabase yet."
+        : "Affiliate numbers didn’t load. Check your connection and reload the page."}
+    </p>
+  )
+}
+
 function NeedsYou({ rows }: { rows: NeedsRow[] }) {
   if (rows.length === 0) return null
   return (
@@ -246,24 +316,45 @@ interface Scope {
   label: string
 }
 
-function Kpis({ scope }: { scope: Scope }) {
+function Kpis({ scope, role }: { scope: Scope; role: string | null }) {
   const now = useTopPosts(scope.range, 200)
   const before = useTopPosts(scope.prev, 200)
+  const activity = useAffiliateActivity()
+  const showAffiliates = canSeeAffiliates(role)
   const loading = now.isLoading || before.isLoading
+  const affiliateLoading = showAffiliates && activity.isLoading
   const t = useMemo(() => sumTop(now.data), [now.data])
   const p = useMemo(() => sumTop(before.data), [before.data])
-  const tiles: Array<{ label: string; value: string; change: ChangeText | null }> = [
-    { label: "Views", value: formatCount(t.views), change: changeText(t.views, p.views) },
-    { label: "Readers", value: formatCount(t.readers), change: changeText(t.readers, p.readers) },
-    { label: "Avg. read depth", value: t.depth === null ? "n/a" : `${Math.round(t.depth)}%`, change: pointsText(t.depth, p.depth) },
-    { label: "Sign-up clicks", value: formatCount(t.signups), change: changeText(t.signups, p.signups) },
+  const affiliateNow = useMemo(() => (activity.data ? periodAffiliateCounts(activity.data, scope.range) : null), [activity.data, scope.range])
+  const affiliatePrev = useMemo(() => (activity.data ? periodAffiliateCounts(activity.data, scope.prev) : null), [activity.data, scope.prev])
+  const tiles: Array<{ label: string; value: string; change: ChangeText | null; loading: boolean }> = [
+    { label: "Views", value: formatCount(t.views), change: changeText(t.views, p.views), loading },
+    { label: "Readers", value: formatCount(t.readers), change: changeText(t.readers, p.readers), loading },
+    { label: "Avg. read depth", value: t.depth === null ? "n/a" : `${Math.round(t.depth)}%`, change: pointsText(t.depth, p.depth), loading },
+    { label: "Sign-up clicks", value: formatCount(t.signups), change: changeText(t.signups, p.signups), loading },
   ]
+  if (showAffiliates) {
+    tiles.push(
+      {
+        label: "Affiliate clicks",
+        value: activity.isError ? "—" : formatCount(affiliateNow?.clicks ?? 0),
+        change: affiliateNow && affiliatePrev ? changeText(affiliateNow.clicks, affiliatePrev.clicks) : null,
+        loading: affiliateLoading,
+      },
+      {
+        label: "Affiliate sign-ups",
+        value: activity.isError ? "—" : formatCount(affiliateNow?.signups ?? 0),
+        change: affiliateNow && affiliatePrev ? changeText(affiliateNow.signups, affiliatePrev.signups) : null,
+        loading: affiliateLoading,
+      },
+    )
+  }
   return (
-    <section aria-label="Key numbers" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+    <section aria-label="Key numbers" className={cn("grid grid-cols-2 gap-4", showAffiliates ? "xl:grid-cols-3" : "xl:grid-cols-4")}>
       {tiles.map((tile, i) => (
         <Card key={tile.label} padding="md" className="min-w-0 gap-1.5 px-6">
           <p className={cn(overline, "truncate")}>{tile.label}</p>
-          {loading ? (
+          {tile.loading ? (
             <>
               <Skeleton className="h-8 w-20" />
               <Skeleton className="h-4 w-28" />
@@ -413,16 +504,18 @@ function Bar({ pct, tone = 0 }: { pct: number; tone?: number }) {
   )
 }
 
-const CHANNEL_TONE: Record<string, number> = { Google: 0, Direct: 1, Social: 2, "AI answers": 3, Email: 4, Other: 4 }
+const CHANNEL_TONE: Record<string, number> = { Google: 0, Direct: 1, Social: 2, "AI answers": 3, Email: 4, Affiliates: 2, Other: 4 }
 
-function Sources({ scope }: { scope: Scope }) {
+function Sources({ scope, role }: { scope: Scope; role: string | null }) {
   const query = useBreakdown(scope.range, BLOG_PATH, "source")
-  const rows = useMemo(() => groupChannels(query.data ?? []), [query.data])
+  const activity = useAffiliateActivity()
+  const affiliateClicks = canSeeAffiliates(role) && activity.data ? periodAffiliateCounts(activity.data, scope.range).clicks : 0
+  const rows = useMemo(() => withAffiliateSource(groupChannels(query.data ?? []), affiliateClicks), [query.data, affiliateClicks])
   const max = Math.max(1, ...rows.map((r) => r.visitors))
   const periodLabel = PERIODS.find((x) => x.value === scope.period)?.label ?? ""
   return (
     <Card padding="lg" className="gap-4 px-6" aria-labelledby="sources">
-      <Heading id="sources" title="Where readers come from" sub={`Blog visits, ${periodLabel}`} />
+      <Heading id="sources" title="Where readers come from" sub={canSeeAffiliates(role) ? `Blog visits and affiliate clicks, ${periodLabel}` : `Blog visits, ${periodLabel}`} />
       {query.isLoading ? (
         <Skeleton className="h-40 w-full" />
       ) : rows.length === 0 ? (
@@ -627,14 +720,14 @@ function Site({ scope }: { scope: Scope }) {
   )
 }
 
-function AnalyticsBlocks({ scope, posts, categories, today, now }: { scope: Scope; posts: OverviewPost[]; categories: Array<{ id: string; name: string }>; today: string; now: number }) {
+function AnalyticsBlocks({ scope, posts, categories, today, now, role }: { scope: Scope; posts: OverviewPost[]; categories: Array<{ id: string; name: string }>; today: string; now: number; role: string | null }) {
   return (
     <>
-      <Kpis scope={scope} />
+      <Kpis scope={scope} role={role} />
       <BlogViews scope={scope} posts={posts} />
       <TopPosts scope={scope} posts={posts} />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <Sources scope={scope} />
+        <Sources scope={scope} role={role} />
         <Searches today={today} />
       </div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
@@ -666,7 +759,17 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
     return { period, range, prev: previousRange(range), label: PERIODS.find((p) => p.value === period)?.label ?? "" }
   }, [period, today])
 
-  const rows = useMemo(() => buildRows(posts, role, userId, now, seoIssues, helpfulDrops), [posts, role, userId, now, seoIssues, helpfulDrops])
+  const affiliates = useAffiliates()
+  const activity = useAffiliateActivity()
+  const runs = useRuns()
+  const alerts = useAlerts()
+  const postRows = useMemo(() => buildRows(posts, role, userId, now, seoIssues, helpfulDrops), [posts, role, userId, now, seoIssues, helpfulDrops])
+  const affiliateRows = useMemo(
+    () => buildAffiliateRows(role, affiliates.data, activity.data, runs.data, alerts.data),
+    [role, affiliates.data, activity.data, runs.data, alerts.data],
+  )
+  const rows = useMemo(() => [...postRows, ...affiliateRows], [postRows, affiliateRows])
+  const affiliateError = canSeeAffiliates(role) && (affiliates.isError || activity.isError || runs.isError || alerts.isError)
   const firstLoad = postsProp === undefined && !error
   const minutes = updatedAt ? Math.max(0, Math.round((now - updatedAt) / 60000)) : null
   const updated = minutes === null ? "" : minutes === 0 ? "Updated just now." : `Updated ${minutes} min ago.`
@@ -674,8 +777,6 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
 
   return (
     <div className="grid min-w-0 content-start gap-6 [&>*]:min-w-0">
-      <AffiliatesCard />
-
       <PageHeader
         title="Overview"
         description={`What needs you, and what’s working. ${updated}`.trim()}
@@ -705,18 +806,23 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
           <Skeleton className="h-24 w-full rounded-xl" />
         </div>
       ) : posts.length === 0 ? (
-        <Card padding="none">
-          <EmptyState
-            icon={LayoutDashboard}
-            title="Write your first post"
-            message="Posts waiting for review and the state of your pipeline will show here."
-            actions={<Button asChild variant="primary" size="sm"><Link href="/posts/new">New post</Link></Button>}
-          />
-        </Card>
+        <>
+          <NeedsYou rows={affiliateRows} />
+          {affiliateError ? <AffiliateLoadNotice error={affiliates.error ?? activity.error} /> : null}
+          <Card padding="none">
+            <EmptyState
+              icon={LayoutDashboard}
+              title="Write your first post"
+              message="Posts waiting for review and the state of your pipeline will show here."
+              actions={<Button asChild variant="primary" size="sm"><Link href="/posts/new">New post</Link></Button>}
+            />
+          </Card>
+        </>
       ) : (
         <>
           {error ? <RefreshNotice onRetry={() => onRetry?.()} /> : null}
           <NeedsYou rows={rows} />
+          {affiliateError ? <AffiliateLoadNotice error={affiliates.error ?? activity.error} /> : null}
           {status.isLoading ? (
             <div className="grid gap-4" aria-busy="true" aria-label="Loading analytics">
               <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -727,7 +833,7 @@ function OverviewInner({ posts: postsProp, categories, role, userId, updatedAt, 
           ) : s?.state === "ready" ? (
             <>
               {status.isError ? <RefreshNotice onRetry={() => void status.refetch()} /> : null}
-              <AnalyticsBlocks scope={scope} posts={posts} categories={categories} today={today} now={now} />
+              <AnalyticsBlocks scope={scope} posts={posts} categories={categories} today={today} now={now} role={role} />
             </>
           ) : (
             <>

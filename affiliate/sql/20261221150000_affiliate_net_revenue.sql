@@ -1,4 +1,5 @@
 -- Net revenue also takes out partner costs. Existing months stay unknown until banking sends partner_costs.
+-- Safe to run more than once.
 
 alter table affiliate.revenue_months
   add column if not exists partner_costs_cents integer,

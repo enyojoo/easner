@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { axisIndexes, changeText, groupChannels, pointsText, publishDots, rollupCategories } from "./overview.ts"
+import { axisIndexes, changeText, groupChannels, pointsText, publishDots, rollupCategories, withAffiliateSource } from "./overview.ts"
 import type { TopPostRow } from "./source.ts"
 
 test("changeText: up, down, flat and no baseline", () => {
@@ -32,6 +32,13 @@ test("groupChannels: AI answers grouped, paid and referral are Other, fixed orde
   assert.deepEqual(rows.map((r) => r.channel), ["Google", "AI answers", "Direct", "Other"])
   assert.equal(rows[0].share, 40)
   assert.equal(rows.find((r) => r.channel === "Other")!.visitors, 10)
+})
+
+test("withAffiliateSource adds affiliate clicks without dropping blog channels", () => {
+  const rows = withAffiliateSource(groupChannels([{ value: "direct", visitors: 40, views: 0 }]), 10)
+  assert.deepEqual(rows.map((r) => r.channel), ["Direct", "Affiliates"])
+  assert.equal(rows.find((r) => r.channel === "Affiliates")!.visitors, 10)
+  assert.deepEqual(withAffiliateSource(groupChannels([{ value: "direct", visitors: 40, views: 0 }]), 0).map((r) => r.channel), ["Direct"])
 })
 
 test("rollupCategories: views from top posts, posts from the published list", () => {

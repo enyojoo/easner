@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth-context"
 
 /**
  * Affiliate data for the admin, cache first: every query is persisted on this device (`webPersist: "reduced"`), so
- * the Affiliates screens and the Overview card paint at once and freshen silently.
+ * the Affiliates screens and Overview paint at once and freshen silently.
  */
 export const affiliateKeys = {
   all: ["admin", "affiliates"] as const,
@@ -35,7 +35,7 @@ export async function fetchAffiliates(): Promise<AffiliateAdminRow[]> {
 export async function fetchActivity(): Promise<AffiliateActivity> {
   const db = affiliateDb()
   const [clicks, referrals, lines, credits, payouts] = await Promise.all([
-    db.from("clicks").select("affiliate_id, ip_ua_hash"),
+    db.from("clicks").select("affiliate_id, ip_ua_hash, created_at"),
     db.from("referrals").select("id, affiliate_id, account_id, account_type, country, status, dropped_reason, signed_up_at").order("signed_up_at", { ascending: false }),
     db.from("commission_lines").select("affiliate_id, run_id, amount_cents, referral_id"),
     db.from("credits").select("id, affiliate_id, amount_cents, status, month, created_at").order("created_at", { ascending: false }),

@@ -26,8 +26,8 @@ export function pointsText(current: number | null, previous: number | null): Cha
   return diff > 0 ? { text: `+${diff} pts`, tone: "up" } : { text: `−${Math.abs(diff)} pts`, tone: "down" }
 }
 
-/** The design's six channels. Paid and referral visits are "Other". */
-export const OVERVIEW_CHANNELS = ["Google", "AI answers", "Social", "Direct", "Email", "Other"] as const
+/** The design's channels. Paid and referral visits are "Other". Affiliates is added from click counts. */
+export const OVERVIEW_CHANNELS = ["Google", "AI answers", "Social", "Direct", "Email", "Affiliates", "Other"] as const
 export type OverviewChannel = (typeof OVERVIEW_CHANNELS)[number]
 
 const CHANNEL_OF: Record<string, OverviewChannel> = {
@@ -55,6 +55,18 @@ export function groupChannels(rows: BreakdownValue[]): ChannelRow[] {
   const sum = [...totals.values()].reduce((s, v) => s + v, 0)
   return OVERVIEW_CHANNELS.map((channel) => ({ channel, visitors: totals.get(channel) ?? 0, share: sum ? Math.round(((totals.get(channel) ?? 0) / sum) * 100) : 0 }))
     .filter((row) => row.visitors > 0)
+}
+
+/** Adds affiliate clicks as their own source. Blog channel counts stay as they are. */
+export function withAffiliateSource(rows: ChannelRow[], clicks: number): ChannelRow[] {
+  if (clicks <= 0) return rows
+  const next = rows.filter((row) => row.channel !== "Affiliates")
+  const sum = next.reduce((s, row) => s + row.visitors, 0) + clicks
+  const withClicks = [...next, { channel: "Affiliates" as const, visitors: clicks, share: 0 }]
+  return OVERVIEW_CHANNELS.map((channel) => {
+    const visitors = withClicks.find((row) => row.channel === channel)?.visitors ?? 0
+    return { channel, visitors, share: sum ? Math.round((visitors / sum) * 100) : 0 }
+  }).filter((row) => row.visitors > 0)
 }
 
 export interface CategoryRollup {

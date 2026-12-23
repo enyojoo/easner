@@ -2,12 +2,17 @@
 
 import { Suspense, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { AdminShell } from "@/components/layout/admin-shell"
 import { OverviewView, type OverviewPost } from "@/components/overview/overview-view"
 import { AnalyticsSourceProvider } from "@/lib/analytics/hooks"
 import { isoDay, addDays } from "@/lib/analytics/paths"
 import { SAMPLE_POSTS, createSampleSource } from "@/lib/analytics/sample"
 import type { AnalyticsSource } from "@/lib/analytics/source"
+import { affiliateKeys } from "@/lib/affiliate-queries"
+import { AuthContext, type AuthContextType } from "@/lib/auth-context"
+import type { AdminRole } from "@/lib/roles"
+import { SAMPLE_AFFILIATE_ACTIVITY, SAMPLE_AFFILIATE_ALERTS, SAMPLE_AFFILIATE_RUNS, SAMPLE_AFFILIATES } from "../affiliate-sample"
 
 /**
  * Development harness: the real Overview on deterministic sample data, inside a stand-in for the admin shell, no sign-in
@@ -46,7 +51,7 @@ const connectSource = (source: AnalyticsSource): AnalyticsSource => ({ ...source
 function Inner() {
   const params = useSearchParams()
   const view = params.get("view")
-  const role = params.get("role") ?? "owner"
+  const role = (["owner", "editor", "writer"].includes(params.get("role") ?? "") ? params.get("role") : "owner") as AdminRole
   const [today] = useState(() => isoDay(new Date()))
   const [source] = useState(() => {
     const sample = createSampleSource(today)
@@ -54,6 +59,19 @@ function Inner() {
   })
   const [posts] = useState(() => buildPosts(today))
   const [updatedAt] = useState(() => Date.now() - 4 * 60_000)
+  const [client] = useState(() => {
+    const next = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, gcTime: Infinity, retry: false, refetchOnMount: false, refetchOnWindowFocus: false, refetchOnReconnect: false } } })
+    next.setQueryData(affiliateKeys.list(), SAMPLE_AFFILIATES)
+    next.setQueryData(affiliateKeys.activity(), SAMPLE_AFFILIATE_ACTIVITY)
+    next.setQueryData(affiliateKeys.runs(), SAMPLE_AFFILIATE_RUNS)
+    next.setQueryData(affiliateKeys.alerts(), SAMPLE_AFFILIATE_ALERTS)
+    return next
+  })
+  const auth: AuthContextType = {
+    user: { id: "me", email: "ada@easner.com", user_metadata: { name: "Ada Okafor" } } as unknown as AuthContextType["user"],
+    role, access: "ready", sessionResolved: true, sessionUserId: "me", adminQueriesEnabled: true,
+    refresh: async () => "ready", signOut: async () => {},
+  }
   const page = (
     <OverviewView
       posts={view === "empty" ? [] : posts}
@@ -64,9 +82,13 @@ function Inner() {
     />
   )
   return (
-    <AnalyticsSourceProvider id="sample" source={source}>
-      {params.get("shell") === "1" ? <AdminShell>{page}</AdminShell> : <div className="mx-auto w-full max-w-[1440px] px-8 pb-10 pt-6">{page}</div>}
-    </AnalyticsSourceProvider>
+    <QueryClientProvider client={client}>
+      <AuthContext.Provider value={auth}>
+        <AnalyticsSourceProvider id="sample" source={source}>
+          {params.get("shell") === "1" ? <AdminShell>{page}</AdminShell> : <div className="mx-auto w-full max-w-[1440px] px-8 pb-10 pt-6">{page}</div>}
+        </AnalyticsSourceProvider>
+      </AuthContext.Provider>
+    </QueryClientProvider>
   )
 }
 

@@ -13,7 +13,7 @@ npm run dev:affiliate
 
 Open http://localhost:3020. Copy `.env.example` to `.env.local`.
 
-Apply the SQL in `sql/20261218120000_affiliate.sql` (also at `supabase/migrations/` locally). Expose the `affiliate` schema in the Supabase API settings.
+Apply the SQL in `sql/20261218120000_affiliate.sql` (also at `supabase/migrations/` locally). That file is safe to run more than once. Then apply `sql/20261221150000_affiliate_net_revenue.sql`, `sql/20261221170000_clarification_email.sql`, and `admin/sql/20261223170000_expose_affiliate_schema.sql`. Expose the `affiliate` schema in the Supabase API settings.
 
 ## Environment (Vercel project for affiliate.easner.com)
 
@@ -34,7 +34,7 @@ The public page is https://www.easner.com/affiliates. It is in the site menu, si
 
 Admin (`admin.easner.com`) needs `NEXT_PUBLIC_AFFILIATE_ORIGIN=https://affiliate.easner.com` so approve-run and finder-fee calls reach this app. Locally use `http://localhost:3020`.
 
-The SQL in `sql/20261218120000_affiliate.sql` is the committed schema. Apply it, then `sql/20261221150000_affiliate_net_revenue.sql`, on the easner-website Supabase project and expose the `affiliate` schema in the API settings. Commission is not drafted, approved or paid until each revenue month includes `partner_costs`.
+The SQL in `sql/20261218120000_affiliate.sql` is the committed schema. Apply it, then `sql/20261221150000_affiliate_net_revenue.sql`, `sql/20261221170000_clarification_email.sql`, and `admin/sql/20261223170000_expose_affiliate_schema.sql`, on the easner-website Supabase project and expose the `affiliate` schema in the API settings. Those files are safe to run more than once. Commission is not drafted, approved or paid until each revenue month includes `partner_costs`.
 
 Do not switch production to a live Connect key, approve a live run, or send a live payout from this PR. Founders do that.
 
