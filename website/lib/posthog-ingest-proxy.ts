@@ -1,6 +1,17 @@
+import { gunzipSync } from "node:zlib"
 import { visitorIp } from "@/lib/visitor-ip"
 
 const MAX_BODY = 1024 * 1024
+const MAX_UNPACKED = 8 * 1024 * 1024
+
+/** The JSON inside a gzip body, or null when it can't be read. */
+function gunzipText(buf: ArrayBuffer): string | null {
+  try {
+    return gunzipSync(new Uint8Array(buf), { maxOutputLength: MAX_UNPACKED }).toString("utf8")
+  } catch {
+    return null
+  }
+}
 
 function posthogOrigin(): string {
   try {
@@ -51,15 +62,23 @@ export async function proxyPosthogIngest(request: Request, path: string[]): Prom
   const method = request.method.toUpperCase()
   let body: ArrayBuffer | string | undefined
   let contentType = request.headers.get("content-type")
-  const contentEncoding = request.headers.get("content-encoding")
+  let contentEncoding = request.headers.get("content-encoding")
   if (method !== "GET" && method !== "HEAD") {
     const buf = await request.arrayBuffer()
     if (buf.byteLength > MAX_BODY) return new Response("Payload too large", { status: 413 })
     const encoding = (contentEncoding ?? "").trim().toLowerCase()
     const gzip = encoding === "gzip" || (buf.byteLength >= 2 && new Uint8Array(buf)[0] === 0x1f && new Uint8Array(buf)[1] === 0x8b)
-    if (ip && !gzip && (!encoding || encoding === "identity")) {
-      body = stampCaptureIp(new TextDecoder().decode(buf), ip)
-      contentType = contentType || "application/json"
+    // Browsers send capture bodies gzipped, and PostHog did not take the address from X-Forwarded-For
+    // here, so the IP has to go inside the event. Session replay (`/s/`) is large and stays as it is.
+    const text = !ip || path[0] === "s" ? null
+      : gzip ? gunzipText(buf)
+      : !encoding || encoding === "identity" ? new TextDecoder().decode(buf)
+      : null
+    if (ip && text !== null && /^\s*[{[]/.test(text)) {
+      body = stampCaptureIp(text, ip)
+      contentType = "application/json"
+      contentEncoding = null
+      url.searchParams.delete("compression")
     } else {
       body = buf
     }
